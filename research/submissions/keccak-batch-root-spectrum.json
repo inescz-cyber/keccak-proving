@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Every attainable collision set for power batching M Keccak-256 digest claims in a padded table",
+  "claim": "Let q=2130706433^5. For any field of size q, any M>0 messages and any injection of the M invocations into 2^h rows, compare 32 field columns to the bytes of EthLib KeccakBits.keccak256. Require zero dummy rows and at least one erroneous live cell. A challenge x passes when each column's live discrepancies sum to zero with weights x^i in invocation order. A set S is exactly the passing challenges of some such fixed table iff |S|<M. The proved maximum count is min(M-1,q), hence the sharp uniform collision probability is min(M-1,q)/q.",
+  "novelty": "The converse prescribes the entire exceptional set, not just its size. Adding coefficients of the monic product over S to each digest column realizes exactly S under any physical placement, including saturation when M exceeds q. Dummy rows do not increase the live degree.",
+  "prior_art": [
+    {
+      "reference": "Mathlib.Algebra.Polynomial.Roots and EthLib.Cryptography.Proofs.Models.KeccakBits",
+      "relationship": "Uses the standard univariate root bound and the pinned digest model. The table construction and simultaneous acceptance equivalence are proved here."
+    }
+  ],
+  "research_direction": "Annex C batched Keccak output lookup soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the converse by prescribing a monic discrepancy polynomial, extending its coefficient rows along the live embedding and checking all digest coordinates at once."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-batch-root-spectrum.json",
+    "reproduce": "Check Main.collisionSpectrum in the attached Lean 4.36 bundle with the policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof, witness construction and verification."
+  },
+  "limitations": "Only the power-RLC output lookup step. Claims are arbitrary extension-field elements, not range-checked bytes. No internal GKR transcript, PCS, Fiat-Shamir or end-to-end implementation soundness claim."
+}

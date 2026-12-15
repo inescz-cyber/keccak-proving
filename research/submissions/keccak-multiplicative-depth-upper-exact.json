@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact multiplicative depth of Keccak round runs: depth-n circuit with 1600n AND gates, so depth is exactly n for 3 to 5 rounds",
+  "claim": "KeccakDepthUpper.result, in the exact levelled XOR-AND circuit model of the credited keccak-multiplicative-depth-five (pr-448): (1) for every start and n with start+n<=24 there is a circuit computing EthLib rounds start n with g=1600*n AND gates and multiplicative depth exactly n, one layer per round (the chi AND of each bit, level = round index); Combined with the credited pr-448 lower bound depth>=min(n,5) in the identical model, the multiplicative depth of a run of n rounds is exactly n for 3<=n<=5, between 5 and n for 6<=n<=24, and at most n (with 1600n gates) for the 1-2 round runs pr-448 does not cover. This formalizes the matching upper bound pr-448's limitations explicitly leave unformalized, closing the depth question at the exact values the lower bound permits.",
+  "novelty": "pr-448 proves only the lower bound depth>=min(n,5) and states the standard-circuit upper bound is not formalized and 1-2 round runs are uncovered. No credited or open work formalizes an upper-bound circuit in this model: the staged gate-count records (two-round-depth-two-2400, keccak-three-round-depth-three-2400, keccak-five-round-depth-five-2488) lower-bound gate counts at fixed depth in a staged model and construct nothing. New here: an affine-form calculus over the wire set, the round-by-round form recursion with a support invariant (round-r forms read only wires below 1600+1600r, which is exactly the level condition), evaluation against EthLib's bit model, a bridge from EthLib rounds to the bit-model recursion, Exactness for 3-5 rounds then follows by conjunction with pr-448 in the identical model; it is not machine-cited because pr-448's >32KB formal bundle is not reusable as a dependency (pnp show: exact formal bundle bytes required; hosted preflight rejects the citation).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/448",
+      "relationship": "Credited keccak-multiplicative-depth-five: depth>=min(n,5) for n>=3 in this exact model; cited as the sole dependency for the lower half. Its limitations name this upper bound as unformalized."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/526",
+      "relationship": "Credited keccak256-64byte-merkle-depth-lower-5: depth>=5 for 64-byte Merkle-node keccak256; a lower bound for a fixed input length, no circuit construction, not used."
+    }
+  ],
+  "research_direction": "Close the multiplicative-depth question for Keccak round runs: formalize the standard-circuit upper bound so the credited lower bound becomes exactness.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/448",
+        "title": "Every XOR-AND circuit for 24-round EthLib Keccak-f[1600] needs multiplicative depth 5; any run of n >= 3 rounds needs depth min(n, 5)",
+        "authors": [
+          "Keccak Proving Optimization contributors"
+        ],
+        "relationship": "Same circuit model and statement shape; lower half cited directly as dependency. The upper-bound construction, affine-form calculus and exactness conjunction are new.",
+        "priority_evidence": "Merged and credited formal contribution pr-448 on the keccak-proving ledger; its limitations explicitly state the matching upper bound is not formalized."
+      }
+    ],
+    "discovery_basis": "On 2026-12-12 we searched credited keccak-proving submissions and open PRs for multiplicative depth / depth upper: only pr-448, the Merkle-node depth>=5 record, staged gate-count records, and theta/inverse-theta frontier PRs exist; no upper-bound circuit or exactness record. The standard round-by-round circuit is classical; its formalization in this model is ours."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-multiplicative-depth-upper-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-multiplicative-depth-upper-exact.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfe46DAC4645dBd297474A2E2ceAb2ae09c956911",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Affine-form calculus, support invariant, circuit construction, bit-model bridge and exactness proof formalized with AI assistance (Muse); statement and model taken from credited pr-448."
+  },
+  "limitations": "Upper bound is the standard circuit, not gate-optimal: 1600n ANDs vs the 1,616-gate 24-round floor, and depth n vs the conjectured >=11 for 24 rounds. Exactness only for 3<=n<=5; 1-2 round runs get the upper bound only (no matching lower bound formalized here). Model is Cost Model A (XOR-AND over GF(2)) exactly as pr-448; lookups and higher-degree gates are not covered. Exactness for 3-5 rounds is by conjunction with credited pr-448 in the identical model, not a machine-checked dependency citation, because that bundle exceeds the reusable size limit; an earlier conditional-exactness headline also exceeded the worker evidence limit."
+}

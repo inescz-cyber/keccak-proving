@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "When two Keccak faults are safer than one: exact shared-weight iota and state-link error across 24 transitions",
+  "claim": "Fix 25 Boolean states and 24 claimed 64-bit constants over a field of order q=2130706433^5. At each transition let E be the EthLib output, C the output using the claimed injection after chi, and S the next state. Test a uniform weight vector against (C-E)+t(S-C), with independent uniform scalar t and Boolean entries embedded before subtraction. If exactly one of the constant schedule and canonical state trajectory is wrong, acceptance is (2q-1)/q^2. If both are wrong it is exactly 1/q. For every trajectory the larger error is attained: flip the first constant bit on a valid trajectory, or use the canonical schedule on an invalid one. The theorem counts accepting samples by cross multiplication.",
+  "novelty": "A shared vector can lose an entire scalar slice. Booleanity forces that exceptional scalar to be zero or one on false claims, so simultaneous schedule and trajectory faults eliminate it. This classifies all fixed faults rather than adding two marginal error bounds.",
+  "prior_art": [
+    {
+      "reference": "EthLib KeccakBits and Annex C",
+      "relationship": "Uses the pinned bit permutation and constant schedule. Adds a shared-weight residual test at the injection and state interface, distinct from packed product sumchecks and sponge padding checks."
+    }
+  ],
+  "research_direction": "I-D: Annex C iota and state-link soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by counting scalar slices and cancelling Boolean injection masks. Compared against selected local track digest entries and pinned definitions only; no exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/iota-link-slices.json",
+    "reproduce": "Check Main.audit in the supplied Lean 4.36 bundle using the pinned policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted test design, Lean formalization and verification."
+  },
+  "limitations": "Standalone Annex C interface audit using full independent coordinate weights and recomputed pre-injection states. Does not establish that a deployed verifier samples this distribution, nor soundness of a complete GKR or Fiat-Shamir protocol."
+}

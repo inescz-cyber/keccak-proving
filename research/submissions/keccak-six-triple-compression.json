@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Twenty disjoint triples compress six-step Keccak differences from order 64 to 16",
+  "claim": "There are twenty disjoint triples of EthLib Keccak bit positions. Every sixteen-triple sublist gives a fourth-stage suffix difference of order 16 equal to a six-step difference of order 64, simultaneously at all base points, step indices and output bits. The theorem also certifies the unrestricted 1662 binary AND lower bound for six steps.",
+  "novelty": "The same twenty weight-three directions work for every sixteen-element selection. Two layers of pair contractions use groups of disjoint column-neutral packets. A sublist lifting lemma transports both forest certificates without enumerating the 4845 selections. This gives one shared twenty-dimensional suffix cube for this family of high-order differences.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #765, Six.floor6",
+      "relationship": "The numerical lower bound and sparse isolation trees are prior work. This proof adapts their polar contraction and circuit lemmas and adds a simultaneous compression certificate for a concrete family of disjoint triples."
+    }
+  ],
+  "research_direction": "I-B: unrestricted Keccak multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formal mathematical derivation and machine-checked Lean 4.36 verification of simultaneous order-64 to order-16 white-box difference compression across twenty disjoint weight-three packets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-six-triple-compression.json",
+    "reproduce": "Verify WhiteSix.whiteBox1662 with the Lean 4.36 Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization of simultaneous weight-three compression and integration with the existing six-step circuit proof."
+  },
+  "limitations": "The formal rank argument uses sparse isolation, not elimination on the twenty-dimensional cube. The compression identity does not itself certify the rank of that cube. The lower bound is for six steps only."
+}

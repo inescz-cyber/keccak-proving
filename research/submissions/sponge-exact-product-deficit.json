@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact Lemma-5 product sandwich for the Keccak-256 sponge capacity term: quantified deficit below the closed-form charge",
+  "claim": "SpongeExactProduct.result machine-checks the exact capacity-collision potential capPot M N = 1 - prod_{j=1}^N (1 - j/M) of Bertoni-Daemen-Peeters-Van Assche Lemma 5, for every capacity size M > 0 and call count N <= M/2. For Keccak-256, M = 2^512, so this covers every N <= 2^511, far beyond the birthday point N = 2^256. With S = N(N+1)/(2M) the closed-form charge of equation (6) and T = N(N+1)(2N+1)/(6M^2): (1) capPot M N <= S, strictly below S as soon as N >= 2; (2) 1 - exp(-S) <= capPot M N; (3) capPot M N <= 1 - exp(-(S+T)); (4) the closed form overcharges by at least exp(-(S+T)) - (1-S). At the Keccak-256 birthday point N = 2^256, S = 1/2 + 2^-257 and the deficit bound evaluates to about 0.107: the closed form charges roughly 0.5 where the exact product is roughly 0.393, a relative overcharge of about 27 percent at the security-relevant query count. The mechanism is the factorwise sandwich exp(-(x+x^2)) <= 1-x <= exp(-x) for x <= 1/2, summed exactly, plus a Weierstrass split of the first two factors for strictness.",
+  "novelty": "The credited Keccak-256 indifferentiability bundle (keccak256-indifferentiable-tight, PR #411) proves EthLib's Keccak256Indifferentiable with the closed-form bound spongeBound 1088 512 N and states in its limitations: the bound is the closed form (6), not the exact product of their Lemma 5; the capacity count is tight only to the closed form; the simulator never checks saturation. This bundle prices exactly that gap: it bounds the exact Lemma-5 product capPot 2^512 N on both sides for all N <= 2^511 and quantifies the closed form's overcharge, which is about 0.107 absolute at N = 2^256. Collision search on 2026-12-13 over open PR titles (exact product, capPot, Lemma 5, saturation, closed form, spongeBound) and credited slugs found only PR #411 itself and its downstream resistance corollary #689; no open or credited work bounds the exact product or its deficit.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution keccak256-indifferentiable-tight (PR #411)",
+      "relationship": "Proves Keccak-256 sponge indifferentiability with the closed-form Bertoni et al. bound; limitations explicitly state the bound is not the exact Lemma-5 product and the capacity count is tight only to the closed form. This bundle bounds that exact product and quantifies the deficit."
+    },
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, On the indifferentiability of the sponge construction (Eurocrypt 2008), Lemma 5 and equation (6)",
+      "relationship": "Lemma 5 gives the exact product form of the capacity-collision term; equation (6) is its closed-form relaxation charged in the credited bound."
+    }
+  ],
+  "research_direction": "Exact finite-query sponge security bounds for Keccak-256 beyond the closed-form Bertoni et al. charge",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Took the exact-product limitation of the credited indifferentiability bundle and derived the factorwise exp sandwich for capPot M N with exact first and second moment sums; compared against open and credited track titles on 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sponge-exact-product-deficit.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/sponge-exact-product-deficit.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The exact-product sandwich extends the credited indifferentiability bundle cited in prior art."
+  },
+  "limitations": "This bounds the capacity-collision term capPot in isolation; it does not reprove the indifferentiability game, does not construct the saturation-checking simulator the credited bundle also leaves open, and does not restate the full spongeBound with the exact term substituted, since that composition belongs to the credited bundle's game proof. The sandwich is proved for N <= M/2 (N <= 2^511 for Keccak-256); beyond that the factorwise quadratic correction no longer applies, although the closed form is already vacuous there. The deficit bound exp(-(S+T)) - (1-S) is a lower bound on the overcharge, not the exact deficit. Ideal-permutation model only; nothing about Keccak-f[1600] itself."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Inverse-prefix transport gives 1,684 AND gates for nine Keccak steps and bounds through thirteen",
+  "claim": "For any list of t at most five EthLib Keccak step indices followed by eight independently indexed steps, every unrestricted ordered binary AND circuit with free affine operands and readouts computing all 1600 bits on every input needs at least 1598 + ceil(256 / 3^t) gates. For nine through thirteen steps the bounds are 1684, 1627, 1608, 1602 and 1600.",
+  "novelty": "Precompose the shared circuit wires with a right inverse of the prefix. Each inverse step costs at most a factor of three in degree. Order-256 differences kill the early wires, while the eight-step forest still isolates every output. This forces 1600 independent late wires without evaluating any new states.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #724, IsolatedEight.result; RobustEight.affineFloor",
+      "relationship": "Repackages the eight-step packet forest, finite differences and shared-circuit width proof. The earlier numeric lower bound alone would not imply the longer bounds."
+    }
+  ],
+  "research_direction": "I-B: unrestricted Keccak multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Prove bounded-degree substitution by coordinate induction, certify a cubic inverse row and transport the isolating differences to the precomposed wires."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-inverse-prefix-9to13.json",
+    "reproduce": "Verify RobustEight.transport under Policy v7 with Lean 4.36 and the pinned EthLib and Mathlib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted inverse-prefix argument extending the RobustEight forest proof."
+  },
+  "limitations": "The proof uses unrestricted full-state inputs and all output bits. It does not cover a fixed padding domain, a truncated digest or the full 24-step permutation."
+}

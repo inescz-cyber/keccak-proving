@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi with implicit witness sharing: exact 38,400 gates and wires in one-sided binary R1CS",
+  "claim": "For every w dividing 64 and n independent tiles of 25 lanes by w bits, complete and sound one-sided GF(2) R1CS with affine chi readout exists iff both gate and witness budgets are at least 25wn. Each first factor is input-affine; second factors and right sides may mix all inputs and witnesses. Solutions need not be unique. Taking n=24(64/w) gives 38,400 of each; n=1 gives a reusable 25w-wire bank. The same field cell, sliced through a lane equivalence and composed with EthLib diffusion and iota, computes the full permutation.",
+  "novelty": "Polarizing the outputs forces the witness decoder onto every coordinate. At zero input, equal constraint responses of two decoder lifts let their difference translate a valid witness to another. Soundness makes the lifts agree after decoding, forcing an injection into gate space. This handles cyclic witness references without assuming a product list or a triangular solve. Zero-padded product witnesses attain both bounds together.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #553 (nonlocal Boolean trace R1CS) and #587 (odd-field correction readout)",
+      "relationship": "The former studies a broader trace relation and the latter a product readout. Here one factor is witness-free and the other can use the entire implicit witness bank."
+    }
+  ],
+  "research_direction": "Exact constraint and witness budgets for modular Keccak arithmetization",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared the supplied merged and queued result digest for chi, R1CS and witness sharing. This is a model-specific distinction, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sliced-chi-implicit-r1cs.json",
+    "reproduce": "Run pnp check research/submissions/sliced-chi-implicit-r1cs.json --lean for SliceBank.sharp."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted model design, Lean proof and verification."
+  },
+  "limitations": "Independent chi cuts, not a lower bound for reachable traces, arbitrary two-sided R1CS or final-output circuits. Wire counts exclude inputs and affine readouts; simultaneous slots are not peak memory."
+}

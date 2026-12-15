@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact shared-bank width for transpose64 bitslice index coding: 50,400 bits iff",
+  "claim": "For the 64-instance bitslice of a 25-lane Keccak state (25 matrices A lane : Fin 64 -> Fin 64 -> Bool, row and column), suppose holder i holds row i of every matrix (one full instance state, 25 words) plus a shared bank of m bits produced by an arbitrary, possibly nonlinear, encoder from the whole input, and must output column i of every matrix (the transposed word), for every input and every holder. The theorem Transpose64Bank.transpose64_shared_bank_index_coding proves this is possible if and only if m >= 50400 = 25 * 2016, where 2016 = 64*63/2 is the number of strict upper-triangular positions of one 64x64 matrix. The naive bank storing every off-diagonal bit needs 100,800 bits; pair-XOR coding (store A lane i j xor A lane j i for i<j) halves it, and the iff shows no encoder, linear or not, does better. All 25 lanes and 64 holders are literal in the statement; only helper lemmas generalize.",
+  "novelty": "Prior credited work prices the transpose64 butterfly depth (#6), formalizes leanVM GKR slicing through transpose64 (#170/#174), and assumes a transpose contract to prove initialization append locality (#255, halihalibt). None prices the shared information that must cross between holders for the transpose itself. The new content is the exact index-coding threshold under arbitrary nonlinear joint encoding: a lower bound by restricting to the 50,400-bit strict-upper-triangular subspace and recovering all 25 lanes simultaneously by descending holder induction (holder 63 first, whose row is then zero), forcing the bank to be injective there, plus a matching pair-XOR construction. This is a cost threshold, not a reordering identity: it differs from open #264 (within-stage reordering preserves execution, no bank, no lower bound), open #591 (factoring next-claim weights before the linear transpose, no shared-bank width), and #499 (trace-buffer allocation with transpose savings, no arbitrary-encoder iff).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/6",
+      "relationship": "Credited Goal1 result: witness transpose64 has optimal binary word (butterfly) depth. Prices depth of the transpose network; this work prices shared-bank width between row holders under arbitrary encoding, a different resource."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/170",
+      "relationship": "Credited leanVM Keccak GKR step formalizing transpose_bits slicing in product.rs. Establishes transpose64 as the GKR witness-layout step; no bank-width bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/174",
+      "relationship": "Credited leanVM Keccak GKR opening slicing with transpose64. Same layout context; no shared-bank cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/255",
+      "relationship": "Credited halihalibt result: leanVM initialization writes preserve append locality, assuming the transpose contract. This work instead prices that transpose step itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/264",
+      "relationship": "Open halihalibt lemma: within-stage reordering preserves transpose64 execution. An execution-preservation identity with no encoder/decoder bank model and no lower bound; distinguished from the iff threshold here."
+    }
+  ],
+  "research_direction": "Exact shared-information (index-coding) costs of Keccak witness-layout steps under arbitrary nonlinear encoding.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/6",
+        "title": "Witness transpose optimal binary word depth",
+        "authors": [
+          "Upstream contributors"
+        ],
+        "relationship": "Credited transpose64 depth result this width threshold complements.",
+        "priority_evidence": "Merged 2026-12-03, precedes this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/170",
+        "title": "leanVM Keccak GKR prover step 1 (transpose_bits)",
+        "authors": [
+          "Upstream contributors"
+        ],
+        "relationship": "Credited GKR slicing context for the 64-instance bitslice transpose.",
+        "priority_evidence": "Merged 2026-12-06, precedes this submission."
+      }
+    ],
+    "discovery_basis": "Audited credited transpose64 work (#6 depth, #170/#174 GKR slicing, #255 append locality assuming the transpose contract) and open PRs (251 open at submission): nearest are #264 (reordering identity), #591 (next-claim weight factoring before the linear transpose) and #499 (trace-buffer transpose savings), none of which bounds a shared bank under arbitrary encoding. The pair-XOR upper bound and upper-triangular injectivity lower bound were derived for this 25-lane/64-holder model and formalized self-containedly."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/transpose64-shared-bank-index-coding.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 and audit Transpose64Bank.transpose64_shared_bank_index_coding (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized the exact shared-bank threshold for halihalibt, self-contained core-only Lean (no imports), including the descending holder induction and a core pigeonhole argument."
+  },
+  "limitations": "The model is the abstract transpose step: 25 lane matrices, holder i holds its full row across lanes, one shared bank from an arbitrary encoder, exact recovery of every column. It does not model leanVM memory layout, GKR sumcheck rounds, or AND/XOR gate counts, and it does not claim the bank is realizable as a specific circuit with bounded depth; #6 prices butterfly depth separately. The encoder is unrestricted (any function), so the lower bound is information-theoretic and the pair-XOR construction is not claimed gate-optimal. State/lane structure is the literal 25x64x64 bitslice; no claim is made for other lane or instance counts, though helper lemmas are general."
+}

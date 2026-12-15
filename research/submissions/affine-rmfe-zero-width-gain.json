@@ -1,0 +1,52 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Affine RMFE packings gain exactly zero width: constant offsets normalize to additive packings at every k and d",
+  "claim": "AffineRmfe.result proves, in core Lean 4.36.0 with imports [], an exact invariance law for binary RMFE packing: for every channel count k, every binary packed space V and product space W (elementary abelian 2-groups), and every bilinear packing product star : V -> V -> W, an exact affine packing of k binary channels exists if and only if an exact additive packing exists. Affine means vanishing second difference, phi(x+y) = phi x + phi y + phi 0, so constant offsets phi 0, psi 0 are allowed; exact means psi (phi x star phi y) equals the coordinatewise AND of x and y for all channel vectors. The forward direction is explicit normalization L x := phi x + phi 0, M w := psi w + psi 0, proved additive and exact using exactness only at (x,y), (x,0), (0,y), (0,0) and bilinearity, the four boundary terms cancelling in characteristic two. Polynomial RMFE of width d, GF(2^m) field RMFE, and binary-tower packing are all instances, so affine width equals linear width d*(k) at every k and d with no exceptions: spending packed room on a constant-1 lane, or searching over affine encoders/decoders, can never beat a linear width lower bound, and every credited additive floor (e.g. width >= 107 at 64 channels, the 50..52 window at 32) applies verbatim to affine implementations.",
+  "novelty": "Checked 2026-12-13 against keccak-proving PRs: searches for 'affine RMFE', 'affine packing', 'constant offset', 'approximate RMFE' (0 hits), 'noisy packing' (only linear #49) and a title sweep of the 100 most recent PRs (#701-#800) found no affine/offset normalization; every RMFE record is a linear width bound or construction (d*(17), d*(20), 48/64-channel floors #795/#406, rate <= 3/7, shared-encoder degree). Nearest neighbours are different objects: #278 affine post-composition invariance of Keccak-f[1600] multiplicative complexity (circuit AND counts, not packing width), #629 affine width for joint absorption boundaries (a width lower bound, not encoder/decoder normalization), #462 optimal 32-in-52 linear packing. This is also structurally unlike the rejected post-quantum-signatures PR #907 (single-regime parameter evaluation): no parameter is evaluated; the statement is an iff over all k, d and bilinear products, attained in both directions, closing the affine/constant-lane loophole for all credited width lower bounds at once.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #406 (merged): Prove keccak-poly-rmfe-k64-lower-107: 64-channel binary packing needs width >= 107",
+      "relationship": "Credited additive width floor at k=64. This bundle proves such floors apply verbatim to affine encoders/decoders; it does not reprove the floor."
+    },
+    {
+      "reference": "keccak-proving PR #462: Optimal 32-in-52 binary polynomial packing with a 9-term sparse unit",
+      "relationship": "Linear packing construction at the top of the 50..52 window for k=32. Affine search cannot go below the linear optimum by this normalization."
+    },
+    {
+      "reference": "keccak-proving PR #278: Affine post-composition invariance of Keccak-f[1600] multiplicative complexity bounds",
+      "relationship": "Affine invariance for circuit AND-gate complexity, a different quantity; no RMFE encoder/decoder normalization or width statement."
+    },
+    {
+      "reference": "keccak-proving PR #795 (open): Unconditional binary polynomial RMFE width floors of 80 and 108 at 48 and 64 channels",
+      "relationship": "Open linear width floors; the affine loophole this bundle closes would otherwise apply to them as well."
+    },
+    {
+      "reference": "post-quantum-signatures PR #907 (rejected): leanSPHINCS WOTS+C target sum 136 grinding-budget optimum",
+      "relationship": "Same author's rejected first attempt: single-regime parameter evaluation without security argument. This bundle is the opposite shape: a general exact invariance law with a design-space-closing consequence."
+    }
+  ],
+  "research_direction": "RMFE binary channel packing width frontier: closing the affine/constant-lane loophole for all linear width lower bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Observation that credited RMFE width bounds assume additive encoder/decoder, leaving affine offsets (constant-1 lane) as an unexamined design-space loophole. Normalization L x = phi x + phi 0, M w = psi w + psi 0: additivity from vanishing second difference in characteristic two; exactness by expanding the shifted product via bilinearity and using exactness at (x,y), (x,0), (0,y), (0,0), boundary terms each mapping to psi 0 and cancelling in pairs. Formalized from scratch in core Lean: BinGroup axioms (assoc/comm/zero/self-inverse), Affine/Additive/Exact/Bilinear/DotZero definitions, normalization theorem, existence iff, and the Fin k -> Bool coordinatewise-AND channel instance. Duplicate check 2026-12-13 via gh search/issues on keccak-proving (affine RMFE, affine packing, constant offset, approximate RMFE, noisy packing, normalization) plus recent-PR title sweep; nearest records in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/affine-rmfe-zero-width-gain.json",
+    "reproduce": "pnp check research/submissions/affine-rmfe-zero-width-gain.json --lean under Policy v7; locally the artifact source compiles with Lean 4.36.0 (core only, imports []) in under a second on a throttled VM, zero sorry/admit/native_decide/axiom, no decide or finite enumeration. The theorem is AffineRmfe.result; supporting lemmas AffineRmfe.affine_exact_normalizes and AffineRmfe.binary_rmfe_affine_iff_additive are in the same source."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x4B7457E50B6226A0c973A96236cB50b82d124365",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: identification of the affine/constant-lane loophole in credited RMFE width bounds, normalization proof, core-Lean formalization (BinGroup model, iff theorem, binary channel instance), and duplicate check against open/credited keccak-proving records."
+  },
+  "limitations": "Exact packings only: approximate/noisy RMFE (decoding with bounded error) is not covered, and affine normalization there is a different question. The model is abstract (elementary abelian 2-groups, bilinear product, zero-annihilating channel product) rather than an import of the track's PolyRMFE definition; polynomial/field/tower packings instantiate it by their defining axioms, but that instantiation is argued in prose, not formalized against upstream types. The result closes a loophole in existing lower bounds; it does not itself improve any width bound or construction, and it says nothing about decoder circuit cost of the shifted maps beyond their existence at the same width."
+}

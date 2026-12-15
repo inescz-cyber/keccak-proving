@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer Fourier L1 norm exactly (105/32)^n: spectral norm of the layer graph indicator",
+  "claim": "Contribution.result proves that the Fourier L1 norm (spectral norm) of the Keccak chi layer graph indicator is exactly (105/32)^n, for every number n of chi rows and in particular for the 320-row Keccak-f[1600] chi layer. An assignment is the input and claimed output bits of the n rows; a sign monomial is a product over rows of parity signs (-1)^(U_r.x_r + V_r.y_r) in the input and output coordinates. Every representation of the layer graph indicator (1 on assignments where every row output equals chi of its input, 0 elsewhere) as a finite sum of real-coefficient sign monomials has coefficient L1 norm at least (105/32)^n, and the Fourier expansion attains exactly (105/32)^n. Hence any parity-basis representation of a chi layer checker, and any bounded-independence fooling bound routed through Fourier L1, must pay this exponential coefficient budget, and the Fourier expansion is optimal.",
+  "novelty": "Constraint-cost results for the chi layer price equation degree over finite fields, clause count and width, locality of static constraints, threshold-gate count, sign degree, and the span of cubic restrictions to the graph over GF(2), but not the Fourier L1 norm of the layer graph indicator. The frontier here is exact. The lower bound extracts every Fourier coefficient by orthogonality over all assignments, so the L1 norm of any representation is at least the sum of absolute Fourier coefficients, which tensorises over rows. The row spectrum sum is 3360/1024 = 105/32: for a fixed output mask V, the unnormalized row coefficients G(U,V) = sum_x (-1)^(U.x + V.chi(x)) satisfy G(U,V)^2 in {0, m_V^2} with m_V = 32 for V = 0, 16 for the ten singleton or adjacent-pair masks, and 8 for the remaining twenty-one masks, because the derivative of the quadratic phase V.chi(x) is affine with radical of size 32, 8, or 2 by mask class; Parseval sum_U G(U,V)^2 = 1024 then forces sum_U |G(U,V)| = 32, 64, or 128 respectively, totalling 32 + 10*64 + 21*128 = 3360. The matching construction is the Fourier expansion itself, verified by row Fourier inversion and tensorisation. Searches for Fourier L1, spectral norm, Fourier expansion, Walsh spectrum of the chi graph, and bounded independence formulations across open, closed and merged PRs found no such result.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1032: Keccak chi layer sign degree exactly 3: no quadratic threshold polynomial separates the graph, cubic does",
+      "relationship": "Prices the monomial degree of a single real polynomial sign-separating the chi layer graph. Here the representation is exact equality to the graph indicator in the parity (Fourier) basis, and the priced quantity is the coefficient L1 norm: at least (105/32)^n for every representation, attained by the Fourier expansion."
+    },
+    {
+      "reference": "keccak-proving PR #897: Exact influence spectrum and noise stability of one Keccak-f[1600] round bit",
+      "relationship": "Prices influence and noise stability of a single output bit of a full round. Here the function is the indicator of the whole chi layer graph in its input/output coordinates, and the priced quantity is its Fourier coefficient L1 norm, exact by orthogonality extraction, quadratic-phase radical classification, and Parseval."
+    },
+    {
+      "reference": "keccak-proving PR #1003: Cubic functions on the Keccak chi graph span everything, 176 monomials, dimension 32",
+      "relationship": "Prices the span of cubic polynomial restrictions to the chi row graph over GF(2). Here polynomials are real sign monomials in all layer coordinates, the target is the graph indicator itself rather than functions on the graph, and the exact optimum is the spectral norm (105/32)^n."
+    }
+  ],
+  "research_direction": "keccak: exact Fourier L1 / spectral norm of chi layer graph indicator -- coefficient budget for parity-basis checking and bounded-independence fooling",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph indicator has the Fourier L1 norm priced here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "The row spectrum was computed first: unnormalized row Fourier coefficients G(U,V) take values 32 once, +-16 forty times, +-8 336 times, and 0 otherwise, giving absolute sum 3360 and normalized L1 105/32 per row. The pattern was then explained without a table census: V.chi(x) is a quadratic phase, its derivative in direction d is affine with linear part B_V d where (B_V d)_j = V_{j-1} d_{j+1} xor V_{j-2} d_{j-1}; the radical {d : B_V d = 0} has size 32 for V = 0, 8 for singleton or adjacent-pair V, and 2 otherwise (the adjacency nullity of the corresponding subgraph of the 5-cycle). Hence G(U,V)^2 is 0 or 32 times the radical size, and Parseval over U fixes sum_U |G(U,V)| by mask class. Orthogonality over all layer assignments extracts each Fourier coefficient from any sign-monomial representation, giving the (105/32)^n lower bound by tensorisation; Fourier inversion per row gives the matching expansion. Formalized in Lean with Mathlib-only imports, no sorry or native_decide, no credited dependencies; the only finite checks are the radical-size classification over the 32 output masks. Duplication checked against open, closed and merged PRs for Fourier L1, spectral norm, Fourier expansion, Walsh spectrum and bounded independence formulations; distinct from sign degree, round-bit noise stability, and GF(2) cubic span."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-fourier-l1-norm.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-layer-fourier-l1-norm.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, row spectrum computation, quadratic-phase radical classification, orthogonality extraction and tensorisation argument, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is the exact Fourier L1 norm of one chi layer graph indicator in the input/output sign coordinates, for representations as finite sums of parity sign monomials with real coefficients. Approximate Fourier L1, Fourier entropy, coefficient bounds in the 0/1 monomial basis, the linear theta-rho-pi-iota layers, and multi-round encodings are not priced here."
+}

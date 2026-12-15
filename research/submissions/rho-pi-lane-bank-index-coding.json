@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Rho-pi lane-bank index coding over 24 cuts: exact shared-bank width 35,328 bits",
+  "claim": "For 24 independent Keccak rho-pi cuts (each a post-theta state of 25 lanes x 64 bits), consider a shared bank of m bits produced by an arbitrary, possibly nonlinear encoder of all 24 states, and 25 lane decoders per cut where decoder d holds only its own input lane A[r][d] plus the bank and must output the rho-pi output lane d, i.e. the lane pi^-1(d) rotated by the FIPS 202 rho offset of pi^-1(d) (the inverse-pi lane table and offset table are written explicitly in the theorem statement). The theorem rho_pi_lane_bank_index_coding proves such an encoder/decoder pair exists if and only if m >= 35,328 = 24 x 1,472 bits. Per cut this is 1,472 bits = 23 lanes, one full lane below the naive 1,536-bit scheme that stores 24 lanes: index coding along the pi 24-cycle (XOR links rot(A[c_i]) xor rot(A[c_{i+1}]) with telescoping recovery at c_0) is optimal, and no nonlinear joint coding across the 24 cuts can do better. This prices the shared witness/register bank needed to serve lane-local rho-pi consumers in a Keccak-f[1600] proving pipeline.",
+  "novelty": "Pi is the one Keccak step without a credited exact-cost bank result: theta has the row-bus bank (#584), rho alone has byte-broadcast (#578) and affine-grid (#606) widths, while pi only had a cycle census (#648, not credited). The new content is the joint rho-pi statement quantified over arbitrary nonlinear encoders and decoders with a shared bank across all 24 cuts, an iff threshold, and a coding gain (1,472 < 1,536 bits per cut) rather than a wiring count: the lower bound restricts to the subspace where lane 0 and the last pi-cycle lane vanish in every cut and runs a decoder-chain induction along the 24-cycle in all cuts simultaneously to show the bank is injective on a 35,328-bit subspace, then applies a core-only pigeonhole; the matching construction is the XOR chain along the cycle.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/584",
+      "relationship": "Credited exact 7,656-bit shared register bank for 24 Keccak diffusion layers (theta row-bus model). Same shared-bank cost model, different step and decoder side information: here decoders hold one full lane and must produce rho-pi output lanes, giving 35,328 bits."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/578",
+      "relationship": "Credited exact 364-bit shared witness for byte-local rho with nonlinear batch coding. Rho only and byte-local decoders; it does not move lanes, so it does not price the pi permutation or lane-holder decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/606",
+      "relationship": "Credited exactly 576 affine witness columns / 8,544 bits for rho across 24 rounds with global mixing. Restricted to affine witnesses for rho alone; here the encoder/decoders are arbitrary nonlinear functions and the target includes pi lane movement."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/648",
+      "relationship": "Pi lane-permutation cycle structure census (type 1+24, order 24), not credited. Pure structure with no cost model; this work uses the 24-cycle only as the coding graph and proves an exact bank-width threshold."
+    }
+  ],
+  "research_direction": "Exact shared-bank (index-coding) widths for lane-local consumers of Keccak-f[1600] round steps over 24 cuts.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202 Keccak rho/pi definitions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Definitional source for the rho offset table and pi lane permutation transcribed into the theorem statement.",
+        "priority_evidence": "Public standard; tables cross-checked against the pi 24-cycle [1,10,7,11,17,18,3,5,16,8,21,24,4,15,23,19,13,12,2,20,14,22,9,6] with lane 0 fixed."
+      }
+    ],
+    "discovery_basis": "Searched credited and open keccak-proving contributions for shared-bank / witness-width results on theta, rho and pi (notably #584, #578, #606, #648) and for lane-bank or index-coding formulations; no credited or open result prices a shared bank for lane-holder rho-pi decoders. The index-coding formulation, lower-bound subspace and XOR-chain construction were derived for this submission."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rho-pi-lane-bank-index-coding.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 (core only, no imports) and audit rho_pi_lane_bank_index_coding; expected axioms propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formulation, lower-bound and construction arguments, and the self-contained core-only Lean proof were produced by the contributor with AI assistance; FIPS 202 supplies only the rho/pi definitions."
+  },
+  "limitations": "The model prices bank width only: encoder and decoders are arbitrary functions with unbounded computation, so this is not an AND/XOR circuit bound and does not by itself lower the 24-round AND count. The 24 cuts are independent post-theta states; theta, chi and iota are outside the statement, and the rho-pi step is defined inline from the FIPS 202 tables rather than imported from EthLib, so composition with an EthLib round definition is not formalized here. Decoder side information is exactly one own lane; other side-information patterns (rows, bytes, columns) have different widths, as #578/#584 show."
+}

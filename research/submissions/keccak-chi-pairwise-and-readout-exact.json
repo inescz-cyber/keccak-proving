@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Complete pairwise-AND readout of the Keccak chi layer costs exactly 15 AND gates per row: 4,800 for the full layer (formal)",
+  "claim": "Contribution.result proves the exact unrestricted XOR-AND complexity of the complete quadratic readout of a Keccak chi layer. For n five-bit chi rows (n=320 for Keccak-f[1600]), the outputs are all 5n chi bits y_i = x_i + (1+x_{i+1})x_{i+2} over ZMod 2 together with all 10n within-row pairwise products y_i*y_j for i<j. A circuit is any finite ranked set of AND gates, each the product of two wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows free), with every output in the span of the gates and affine wires. For every budget m, such a circuit exists if and only if 15*n <= m. Hence the full 320-row layer needs exactly 4,800 AND gates for its complete pairwise-AND readout: the five chi products per row cannot be shared into the ten pair products at any saving, and no cross-row sharing helps. The root statement is anchored to the pinned EthLib Keccak lane width W=64: the full layer is 5*W=320 rows and the exact budget is 4,800.",
+  "novelty": "No credited or open record prices the complete set of within-row pairwise products of chi outputs. Credited chi-layer results price the 5n chi bits alone (exactly 5 per row), the second iterate chi^2 (7 per row, using only the five adjacent pair products y_{i+1}y_{i+2}), masked/gated/affine-family readouts of chi bits, and pr-596 gives a sufficiency count of pair columns for quadratic readouts across all 24 rounds, not an exact per-layer frontier. Here all ten pairs per row are read out jointly with the chi bits themselves, and the bound is exact in both directions for arbitrary depth and sharing: a second-difference probe matrix of rank 15 per row (explicit invertible 15x15 probe system) forces 15n gates, matching five chi products plus ten pair gates per row. The new content is that completing the quadratic readout exactly triples the chi-layer AND cost, with zero sharing discount.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited chi-layer exact AND results (chi-layer-exact-and-bijective; exact-keccak-round-and-complexity)",
+      "relationship": "Price the 5n chi output bits alone at exactly five AND gates per row. This result adds all ten within-row pairwise products per row as joint outputs and proves the exact joint cost is 15 per row, three times the chi layer alone."
+    },
+    {
+      "reference": "keccak-proving pr-596 exact mixed quadratic/cubic frontier (23,040 pair columns for 38,400 quadratic readouts)",
+      "relationship": "Gives a sufficiency construction for quadratic readouts across all 24 rounds. It does not prove a matching lower bound or the exact cost of the complete pairwise readout of a single chi layer, which is proved here as 15n."
+    },
+    {
+      "reference": "keccak-proving credited keccak-chi2-exact-direct-sum-2240 (MC of chi^2 is 7 per row)",
+      "relationship": "The second chi iterate uses only five adjacent pair products per row inside its outputs. Reading out all ten pairs explicitly, jointly with the chi bits, is a different output set whose exact cost is 15 per row, not 7."
+    },
+    {
+      "reference": "keccak-proving credited keccak-chi-affine-family-exact-and-frontier",
+      "relationship": "Prices chi readout on affine families of states. Here the state is single and fixed; the extra outputs are quadratic products of chi bits, and the exact frontier is driven by second-difference rank 15 per row."
+    }
+  ],
+  "research_direction": "Exact XOR-AND circuit complexity of Keccak-f[1600] chi-layer quadratic readouts",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the credited ledger (423 submission slugs on the research branch), all 496 open and 753 closed PR titles, and the pnp bricks index (370 bricks; pairwise and quadratic-readout queries) on 2026-12-14. No record states the exact AND cost of the complete within-row pairwise-AND readout of a chi layer; closest are pr-596 sufficiency for quadratic readouts and exact chi/chi^2 layer costs, distinguished in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-pairwise-and-readout-exact.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-pairwise-and-readout-exact.json for static diagnostics; the Lean source was verified locally with Lean 4.36.0 --trust=0 against the pinned Mathlib (EthLib lane-width anchor W=64), axioms exactly propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x36A13A134494ed64476BD5AbCe91298a098914E8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Chose the target after ledger/PR/bricks dedup, computed the second-difference probe rank and an explicit invertible probe system, wrote the Lean proof (span representation, pigeonhole lower bound, explicit 15-gate-per-row construction), and verified it locally."
+  },
+  "limitations": "The model is the XOR-AND multiplicative-complexity model with affine wires free; it does not price XOR gates, depth, fanout, lookup tables, or field multiplications in a GKR prover, and it concerns one chi layer (n rows), not the composed 24-round permutation. Pair products are within-row only; cross-row pair readouts are not priced here."
+}

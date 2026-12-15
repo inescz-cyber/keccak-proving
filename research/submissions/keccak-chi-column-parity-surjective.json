@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Chi erases column parity: every input and output parity plane occur together through one Keccak chi layer",
+  "claim": "KeccakChiColumnParity.chi_column_parity_surjective. For Keccak-f[1600] chi, with column parities C[x][z]=sum_y A[x][y][z] over ZMod 2 on the 320-bit parity plane Fin 5 -> Fin 64 -> ZMod 2 and chiLayer A x y z = A x y z + (1 + A (x+1) y z) * A (x+2) y z, every pair of parity planes is realised through one chi layer: for all C P there exists a state A with colParity A = C and colParity (chiLayer A) = P. Companions in the same source: chi_parity_formula (output parity at (x,z) is exactly C[x][z] + C[x+2][z] + sum_y A[x+1][y][z] * A[x+2][y][z], the inner product of the two neighbouring lanes), chi_parity_from_zero (a state with all column parities zero can produce any prescribed output parity plane), and chi_output_parity_surjective. Chi therefore imposes no deterministic constraint whatsoever between its input and output column parities: there is no parity trail through a chi layer.",
+  "novelty": "Theta reads exactly the column parities, so parity trails are the natural linear invariant to track through a Keccak round, and theta itself constrains them sharply (its correction image is the even-parity hyperplane). This result shows chi is the opposite extreme: the pair (input parity plane, output parity plane) ranges over all 2^640 combinations, with an explicit constructive witness per slice. Any trail, diffusion, or lower-bound argument that assumes a parity relation surviving chi is therefore unsound, and the exact formula identifies the sole mechanism (neighbouring-lane inner products) by which output parity is produced. The construction is sharp and elementary: two coordinates per lane realise arbitrary adjacent inner products around the 5-cycle via b0=(1,0), b1=(s0,1), b2=(1,s0+s1), b3=(s0+s1+s2,1), b4=(s4,s3+(s0+s1+s2)s4), and a single parity-correction coordinate coloured 2,3,2,3,4 fixes the input parities without touching those inner products.",
+  "prior_art": [
+    {
+      "reference": "Bertoni, Daemen, Peeters, Van Assche, Keccak specification / FIPS 202 SHA-3 standard: theta column parities C[x][z]=sum_y A[x][y][z], chi step A[x][y] ^= (~A[x+1][y]) & A[x+2][y]",
+      "relationship": "Defines the column parities and chi layer analysed here; the attainability characterisation is proved from first principles."
+    },
+    {
+      "reference": "The five column parities of a slice after chi need at least 20 products (credited on this track, chi-column-parities-lower-bound-20)",
+      "relationship": "Circuit lower bound for computing the five output column parities of one slice with products of affine forms. The present result is about attainability, not computation cost: which (input, output) parity plane pairs occur at all through chi (all of them), with an explicit state construction. Different quantity."
+    },
+    {
+      "reference": "The Keccak theta correction map has image exactly the even-parity hyperplane (this track, PR 1107)",
+      "relationship": "Theta's correction D is constrained to a 319-dimensional hyperplane. The present result is the chi counterpart and is unconstrained: input and output parity planes of chi are jointly arbitrary. Different step, opposite conclusion."
+    },
+    {
+      "reference": "Exact parity-zero differential trail frontier of one Keccak-f[1600] round (open on this track, PR 1115)",
+      "relationship": "Differential-trail probability for parity-zero differences through a full round. The present result is a deterministic attainability statement for a single chi layer with no probability and no difference: every (C,P) pair occurs. Different statement."
+    },
+    {
+      "reference": "Quadratic functions on the Keccak chi graph span exactly degree four: dimension 31, 25 quadratic equations (credited on this track, PR 974)",
+      "relationship": "Span of quadratic functions restricted to the chi graph. Independent of column parities; the present result concerns the parity planes before and after chi."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-column-parity-surjective.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi-column-parity-surjective.json --lean under Policy v7. Select KeccakChiColumnParity.chi_column_parity_surjective. Same source proves chi_parity_formula, chi_parity_from_zero and chi_output_parity_surjective. Locally verified Lean 4.36.0 + pinned Mathlib (lake env lean check.lean in work/lean-env): exit 0, #print axioms is [propext, Classical.choice, Quot.sound] for all four theorems, no sorry/native_decide/bv_decide."
+  },
+  "limitations": "This is a single chi layer on Keccak-f[1600] column parities: it does not characterise attainable full states after chi (chi is a bijection on rows), joint attainability across two or more rounds where rho/pi permute lanes between chi layers, or the number of states realising a given (C,P) pair (fibres are nonempty but not uniform). It rules out deterministic parity relations through one chi layer; probabilistic parity-trail biases are a separate question.",
+  "research_direction": "Keccak chi diffusion: input and output column parity planes are jointly arbitrary, no parity trail through chi",
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x33455e66A9072A680c89c99fd6B466dCA124120e",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Wrote the Lean formalization that chi erases column parity (Parity/State/colParity/chiLayer definitions, exact output-parity formula via neighbouring-lane inner products, explicit two-coordinate base b0=(1,0), b1=(s0,1), b2=(1,s0+s1), b3=(s0+s1+s2,1), b4=(s4,s3+(s0+s1+s2)s4) realising arbitrary adjacent inner products s0..s4 around the 5-cycle, single parity-correction coordinate coloured 2,3,2,3,4 so adjacent sheets never share it and inner products are untouched, assembling a state realising any prescribed input and output parity planes, zero-input-parity corollary)."
+  },
+  "provenance": {
+    "mode": "integration",
+    "discovery_basis": "Searched this track (repo MuncleUscles/keccak-proving, open and closed PRs) for chi parity plane attainable (0 hits), parity trail chi unconstrained (0), slug keccak-chi-column-parity-surjective (2 hits: PR 143 full Keccak-f bijection with theta parity inverse, PR 16 two-round AND lower bound; neither is chi parity attainability), chi column parity (20 hits: nearest PR 1115 parity-zero differential trail frontier, no attainability result), chi order/cycle/inverse/fixed points (covered by open PRs 620/859/868, avoided), theta parity bijection (PR 143, avoided). Credited research branch tree fetched in full (795 entries, not truncated): column-parity and surjective slug hits 0; nearest credited chi-column-parities-lower-bound-20 (20-product circuit lower bound for computing output parities, different quantity) and parity-cut/RMFE-parity slugs. No chi input/output parity attainability characterisation found.",
+    "sources": [
+      {
+        "authors": [
+          "Bertoni",
+          "Daemen",
+          "Peeters",
+          "Van Assche"
+        ],
+        "title": "Keccak specification / FIPS 202 SHA-3 standard",
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "relationship": "Defines the Keccak-f[1600] theta column parities and chi step analysed here; the joint attainability law is proved from first principles.",
+        "priority_evidence": "Standard definition of the chi step and column parities; no priority claimed for Keccak itself."
+      }
+    ]
+  }
+}

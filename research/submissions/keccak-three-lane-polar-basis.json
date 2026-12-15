@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two mixed differences on the first 192 bits isolate any of 1600 EthLib Keccak output coordinates",
+  "claim": "For every output coordinate there are two pairs of input positions among the first 192 bits, independent of the base state and step index, whose four-corner XOR differences of one EthLib Keccak step XOR to that output unit vector. Repeated positions are allowed. Thus the quadratic coefficient matrix has a right inverse of column weight at most two: its columns are the mixed differences and each unit is the sum of at most two such columns.",
+  "novelty": "The certificate gives more than full rank. Every output coefficient can be extracted locally from at most two pairs of singleton flips, uniformly over all padding, capacity and other fixed bits. Sparse lane routing checks both orientations of each product and cancels stray coordinates with a second pair. Translation recovers every bit position from 25 representatives. This rules out affine dependencies among the first nonlinear outputs even with only three free leading lanes.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving PR #106, leading 24-byte witness saturation",
+      "relationship": "The full-rank consequence is prior work. The result here is a uniform two-pair reconstruction identity for every output unit, checked against EthLib."
+    },
+    {
+      "reference": "Keccak-proving PRs #284 and #404, compressed Keccak-256 tail",
+      "relationship": "The 36992 construction saves gates at the other end of the permutation. The identity tests whether repeated theta corrections permit additional quadratic sharing at the input end."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-three-lane-polar-basis.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted sparse coefficient search, Lean formalization and verification."
+  },
+  "limitations": "The formal statement is the unit-vector identity, not a circuit lower bound for a digest. It neither improves 36992 nor excludes savings from changing intermediate functions across steps. The first 192.",
+  "research_direction": "Sparse polar certificates for Keccak",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the square-free quadratic coefficients for singleton columns and repaired the two exceptional lanes with shifted singleton responses. Proved the sparse routing and cancellation directly."
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Lane-torus directional Keccak chi exact AND frontier: 1600k+800e gates, antipodal half-price defect (formal)",
+  "claim": "keccak-proving territory, Keccak-f[1600] XOR-AND circuit bounds on the lane torus Z5 x Z64 (slice r, lane column x, bit position z). For a direction d=(a,b) let chi_d be the directional chi bit s(r,x,z) xor ((not s(r,x+a,z+b)) and s(r,x+2a,z+2b)) at every position; d=(1,0) is the standard Keccak chi layer and d=(0,1) is chi along the rho rotation axis. LaneDir.result proves in core Lean 4.36.0 (imports []) that for any family dir of k nonzero, non-antipodal directions, pairwise distinct up to sign (no two equal or negatives of each other), and e in {0,1}, an XOR-AND circuit with m AND gates, free affine operations, arbitrary depth, fanout and sharing across all directions and slices computes every chi_{dir t} bit, and when e=1 also every antipodal diameter bit chi_(0,32), if and only if 1600k+800e <= m. So each direction class costs exactly 1600 AND gates with no sharing saving across directions, while the antipodal direction (0,32), whose monomial pairs are diameters {p,p+(0,32)} repeated twice, costs exactly half price, 800 gates: a half-price defect with no analogue on the odd 5x5 slice torus. Both sides are sharp: second-difference probes isolate every monomial pair for the lower bound, and one product gate per monomial pair attains it. The root statement also identifies direction (1,0) bit-by-bit with the pinned EthLib.Cryptography.Hash.Keccak.chi layer on EthLib State lanes (chiDir_ethlib), so the priced standard chi is EthLib chi itself.",
+  "novelty": "Closest credited result is the bidirectional chi layer #1137 (chi along both axes of a 5x5 slice, exactly 50 AND gates per slice), and open PR #1210 treats directional chi on the odd 5x5 slice torus Z5 x Z5, where every antipodal direction class costs the same 25 gates per slice. The new step here is the actual Keccak lane geometry Z5 x Z64, mixing the chi axis with the rho rotation axis: the even 64-cycle creates a unique antipodal direction (0,32) equal to its own negative, whose output bits collapse in pairs to diameter products and cost exactly half price, while every other direction class still costs the full 1600 gates with zero sharing across classes. This joint frontier 1600k+800e, including the defect term, is not a parameter slice of the slice-torus results: the defect is forced by the parity of the lane cycle and disappears when 64 is replaced by 5.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited PR #1137: bidirectional Keccak chi layer, exactly 50 AND gates per 5x5 slice (chi along both slice axes jointly)",
+      "relationship": "Two axis directions on the odd slice torus Z5 x Z5. Here the torus is the lane geometry Z5 x Z64, the family is an arbitrary sign-distinct set of k directions mixing chi and rho axes, and the antipodal diameter direction has a half-price defect absent on the slice torus. The span/second-difference model follows #1137, credited here; the directional frontier and defect are new."
+    },
+    {
+      "reference": "keccak-proving open PR #1210: directional chi on the 5x5 state torus, exactly 25 AND gates per antipodal direction class per slice",
+      "relationship": "Arbitrary directions but on Z5 x Z5, where no nonzero direction is self-antipodal and every class costs equally. On Z5 x Z64 the class (0,32) is self-antipodal, its 1600 output bits take only 800 distinct diameter-product values, and the exact frontier acquires the 800e defect term proved here. Disclosed as the closest open work."
+    },
+    {
+      "reference": "keccak-proving credited PR #13: exact 1600-AND complexity of one Keccak round; standard chi layer exact 1600 AND gates",
+      "relationship": "The single direction d=(1,0), k=1, e=0 case of the frontier here. This result prices joint readout of many direction classes simultaneously and proves cross-direction sharing saves nothing, plus the antipodal defect."
+    },
+    {
+      "reference": "keccak-proving open PR #1252: joint AND cost of Keccak chi with rho-power partners; open PR #1125: permuted-input chi joint spectrum",
+      "relationship": "Joint chi under lane permutations / rho conjugates, where monomial pairs move between lanes. Here directions act inside the lane torus itself, including the rho-axis direction (0,1) and mixed directions (a,b), with an exact formula for arbitrary sign-distinct families and the diameter defect; neither open PR states this frontier."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND circuit bounds: exact directional chi frontier on the lane torus",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by isolating monomial pairs of directional chi bits on Z5 x Z64 with second-difference probes; the even lane cycle forces the antipodal direction (0,32) to repeat diameter products, giving the half-price term. Prior-art check 2026-12-14: keccak-proving credited ledger reviewed via pnp list pagination (offsets 0-800, credited claims including #13, #1137), bricks index queried, and GitHub open+merged PR titles searched for directional chi, lane torus, antipodal, bidirectional, rho partners and permuted-input topics; closest items are cited in prior_art, no lane-torus directional frontier found."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-lane-torus-directional-chi-exact-and-frontier.json",
+    "reproduce": "Check LaneDir.result in the pinned Lean 4.36.0 environment with the policy v7 formal verifier. Verified locally with lean --trust=0 (exit 0); #print axioms LaneDir.result gives exactly propext, Classical.choice, Quot.sound; no sorry, native_decide or bv_decide; imports [EthLib.Cryptography.Proofs.Hash.Keccak.Basic, Mathlib.Tactic.IntervalCases]; root statement anchored on EthLib.Cryptography.Hash.Keccak.chi/State.lane."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFfaF44971C7e861f2642d7eDF5C670C88bf18342",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived the exact joint AND frontier for directional chi on the Keccak lane torus Z5 x Z64, including the antipodal half-price defect, and formalised both directions in core Lean via second-difference monomial-pair isolation and an explicit product-gate construction. The XOR-span circuit model follows credited PR #1137."
+  },
+  "limitations": "Directions in the family must be nonzero, non-antipodal and pairwise distinct up to sign; the antipodal direction (0,32) is priced separately by the e term, and duplicate or sign-duplicate directions are free by readout, so the formula counts sign-classes. The result prices directional chi readout on the lane torus, not the full 24-round permutation, whose exact AND complexity remains open between the credited lower bounds and 38400. Saturation counting (160 sign-classes on Z5 x Z64, hence k<=159) is elementary counting not formalised in the Lean statement."
+}

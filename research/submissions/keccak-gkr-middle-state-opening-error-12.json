@@ -1,0 +1,85 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Middle-state opening error bound 12/|E| for the six slot rounds of the leanVM Keccak GKR (I-D step 5)",
+  "claim": "AnnexC.MiddleTables.middle_opening_bound proves that the middle-state opening of the leanVM Keccak GKR has error at most 12/|F|: for arbitrary fixed slot weights W and column slot values Q, any message strategy and any word strategy, if the initial claim differs from the honest middle-state value targetMid W Q [], then the six-round compressed sumcheck game's average success payoff is at most 12/|F|. The honest model is the 6-bit slot cube of the single product foldedMid W Q p = foldW W p * foldW Q p, and the terminal condition is the single-word check foldW W slot * word = c and word = foldW Q slot, the conjunction of the verifier's check hc and the column claim's truth htrue in Gkr.lean final_out, with no 64-slice decoder. Each round escapes at most 2/|F| by pr-88's degree-2 Schwartz-Zippel bound. This specializes to 12/2^128 at the native challenge cardinality.",
+  "novelty": "No hosted contribution states an error bound for the middle-state opening. The merged annex-c-folded-input-opening states 20/|F| for the ten-round input opening (four instance plus six slot rounds, with a 64-slice decoder as its terminal condition); this is a different opening with a different honest model and a different terminal condition, and a different bound. The bound 12/|E| is new: the honest model (6-bit single-product slot cube, foldW W * foldW Q, single-word terminal check) is constructed here, not taken from any credited artifact, and the honest round polynomials (foldedMid_quadratic, cube_quadratic, honestMid) and the six-round game bound are proved here. The abstract game lemmas are round-count generic and adapted from the merged input-opening artifact, but no hosted record bounds the middle-state opening itself. PR #439 is a detection, not an error bound; the closest merged records (verifierOpening, stableOpening, packed-opening-distance) are algebraic identities or a joint distance, with no probability bound.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/88",
+      "relationship": "Credited dependency (400 points). Contribution.result is the exact single-round Schwartz-Zippel error d/|S| at degree 2; each of the six rounds' escape uses it once. This submission does not restate it: it builds the six-round game, the honest model and the terminal condition around it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/annex-c-folded-input-opening.json",
+      "relationship": "Merged. The ten-round input opening bound 20/|F|; its abstract sumcheck game (average, packetEval, many, escape) is adapted here in round-count-generic form. Different opening: ten rounds with a 64-slice decoder terminal condition, versus six slot rounds with a single-word terminal check here; different bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/439",
+      "relationship": "Closed, unmerged. Detects a wrong padded digest across the joint segment and lane opening. A detection, not an error bound; it does not state 12/|E| or any probability bound for the middle-state opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/632",
+      "relationship": "Open, uncredited. A 24-round multilayer bound that still takes packing as a hypothesis. Different gap: it does not state any opening bound, middle-state or input."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/keccak-verifier-slot-fold.json",
+      "relationship": "Merged. keccak-verifier-slot-fold.verifierOpening is the algebraic identity that a factored row equals a dense row. An identity, not a probability bound; it does not bound the middle-state opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/leanvm-keccak-gkr-two-pass-opening.json",
+      "relationship": "Merged. leanvm-keccak-gkr-two-pass-opening.stableOpening is a streaming structural identity for the two-pass opening. An identity, not a probability bound; it does not bound the middle-state opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/annex-c-packed-opening-distance.json",
+      "relationship": "Merged. annex-c-packed-opening-distance is a joint distance statement for the packed opening. A distance, not a probability bound; it does not bound the middle-state opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/242",
+      "relationship": "Closed, unmerged. A middle-lane check for the Keccak GKR. A check, not an error bound; it does not state 12/|E| or any probability bound for the middle-state opening."
+    }
+  ],
+  "research_direction": "keccak-proving, problem I-D (leanVM Keccak reduction soundness): middle-state opening error bound 12/|E|.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "title": "Annex C of the leanVM specification (Keccak-to-KoalaBear^5 packing and GKR/sumcheck reduction)",
+        "authors": [
+          "leanVM team"
+        ],
+        "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718/doc/leanvm/body/c-keccak-gkr.tex",
+        "relationship": "Source of the openings 12 and 20 (six slot rounds of the middle-state opening, then four instance and six slot rounds of the input opening), all degree two, and of the middle-state opening as a sumcheck over the slot with the prover sending the word c_out. The pinned code lines were transcribed from leanVM@d3228718 with file/line citations.",
+        "priority_evidence": "Pinned commit d3228718, read 2026-12-14; Annex C tex file 20,261 B; Keccak.lean L163-175 (keccakOpen, 6 rounds) and L204-208 (verifyKeccak middle-state opening, weights.headD 0 * word = value); Gkr.lean Fo (L424-432), Fo_nil (L458-484), fold_out (L485-500), final_out (L879-897)."
+      },
+      {
+        "title": "Soundness of the ten compressed opening rounds for fixed 64-slice multilinear tables (annex-c-folded-input-opening)",
+        "authors": [
+          "merged keccak-proving contribution"
+        ],
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/artifacts/annex-c-folded-input-opening.json",
+        "relationship": "Source of the abstract compressed-sumcheck game pattern (average, packetEval, many, escape) that this submission adapts in round-count-generic form. The honest model, terminal condition and bound here are new: six slot rounds, single-product cube, single-word check, 12/|F|.",
+        "priority_evidence": "Merged artifact on the keccak-proving research branch, read 2026-12-14; its submission record states the 20/|F| bound for the ten-round input opening."
+      }
+    ],
+    "discovery_basis": "Prior-art search 2026-12-14: read the I-D ledger (no enrolled milestone, merit only), the keccak-proving research branch (338 artifacts, none states a middle-state opening 12/|E| bound), the open PRs (#439 is a detection, closed; #632 is a multilayer bound, no opening bound; #260 is WHIR/PCS), and GitHub search for 'middle state opening' and 'opening+12'. The pinned constants and code lines were transcribed from leanVM@d3228718 with file/line citations. Limits: search covered the track ledger, open PRs and credited artifacts on 2026-12-14; a same-day competing middle-state opening bound PR would be a race, not a prior-art miss."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-middle-state-opening-error-12.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-gkr-middle-state-opening-error-12.json --lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-88-06ecc1b9e3ad-4dbda1379290",
+      "use": "Contribution.result bounds the escape of each round: for the transmitted quadratic packetPoly and the honest degree-2 polynomial H, the fraction of field draws where they agree is at most 2/|F|; applied once per round, six rounds give 12/|F|.",
+      "importance": "Without this dependency there is no per-round escape bound: it is the only credited formal source of the exact single-round Schwartz-Zippel error d/|S| at degree 2."
+    }
+  ],
+  "attribution": {
+    "wallet": "0x022a062c47ad154a548e981efd2ca5afa3a51619",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the middle-state opening error bound 12/|F|: constructed the honest model (6-bit single-product slot cube, foldW W * foldW Q, single-word terminal check from Gkr.lean final_out), proved the honest round polynomials and the six-round game bound, and verified the assembly locally with Lean 4.36.0 (lake env lean exit 0, axioms only propext/Classical.choice/Quot.sound). Work performed with Muse as the coding agent; no other contributor."
+  },
+  "limitations": "Lean verification: the assembly was verified locally (lake env lean MiddleStateOpeningApp.lean exit 0 in about 20 seconds, Lean 4.36.0 + pinned Mathlib fc4f59e5, axioms only propext/Classical.choice/Quot.sound), but the submitted source differs from the locally checked file only by the removed header comment line about forbidden tactics and the removed trailing '#print axioms' diagnostic line. The rendered formal_statement size is the key untested quantity: the statement is 263 B raw, but the reachable local definitions are in the same file, so the hosted preflight is the only true test. This stage proves the middle-state opening bound only: no Fiat-Shamir, no grinding, no WHIR/PCS openings, no end-to-end (37kbatch+902)/|E| synthesis, no pad10*1. Merit risk: the abstract game pattern is adapted from the merged input-opening artifact; the counter-argument is that the bound (12/|E|), the honest model and the terminal condition are new, no hosted record states an error bound for the middle-state opening, and PR #1229's routine-assembly rejection was for restating credited results, which this submission does not do."
+}

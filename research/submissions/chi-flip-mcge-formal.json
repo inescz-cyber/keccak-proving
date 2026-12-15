@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Formal MCGe lower bound: chi together with chi under a private consecutive three-bit flip needs at least nine AND gates",
+  "claim": "FlipMC.main proves, as a Lean theorem over an unrestricted sequential XOR-AND circuit model, that the ten-output function F(x,t)=chi(x) concatenated with chi(x xor t*{0,1,2}) on one Keccak-f[1600] chi row requires at least nine binary AND gates. Cost Model A counts only AND gates; XOR, NOT, constants, fanout and arbitrary depth are free. A representation with m gates lists m sequential AND gates, each the AND of two affine forms in the original inputs (the five row bits and the private flip bit) and earlier gate bits, with each output an affine form in the inputs and gate bits. The theorem states Rep m -> 9 <= m. The proof extracts nine concrete second finite differences of nine output-bit combinations which form a 9x9 identity matrix on the target function; the affine parts vanish under second differentiation and the remaining matrix factors through the m gate bits, so an injective-support dimension argument forces m >= 9. The nine direction pairs and output combinations are explicit, and the extraction identity is kernel-checked. This is a formal multiplicative-complexity lower bound on the chi nonlinear layer of Keccak-f[1600], not a written note or an unformalized rank computation.",
+  "novelty": "A previous attempt on this exact idea (PR #1101) formalized only the GF(2) rank ConsecFlip.rank = 9 and left the rank-to-AND-gate implication as a comment; merit review correctly rejected it because the lower bound was not in the Lean statement. This submission repairs that gap: FlipMC.main is itself the circuit lower bound Rep m -> 9 <= m, with the full unrestricted sequential XOR-AND model, affine readout, and a kernel-checked 9x9 identity extraction. Credited #1010 prices chi jointly with its globally complemented image and #1013 prices chi under one known linear relation, but neither prices a private three-position flip set. The consecutive three-bit flip is the support type that makes the joint second-derivative matrix full rank nine, while the non-consecutive type is expected to give only eight; here only the consecutive case is claimed and proved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1101",
+      "relationship": "Earlier attempt by the same author on this joint chi flip function; it proved only an unformalized rank statement and was rejected on merit with the explicit reason that the AND lower bound was not formalized. This submission is a genuinely distinct artifact whose theorem is the formal circuit lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1010",
+      "relationship": "Credited exact AND cost of chi together with its globally complemented image under one shared private bit; that is a different joint function, with a rank-four defect saving one gate per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1013",
+      "relationship": "Credited exact chi cost under a known linear row relation, using polar-form extraction; this submission applies the same extraction principle to a private consecutive three-bit flip and formalizes the circuit statement."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 defines the chi row map chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) with cyclic indices."
+    }
+  ],
+  "research_direction": "Formal XOR-AND multiplicative-complexity lower bound for the Keccak-f[1600] chi layer under a private consecutive three-bit input flip",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Read the merit-rejection evidence for PR #1101 and the credited formal artifacts of #1010 and #1013. Rewrote the certificate so that the Lean theorem itself quantifies over unrestricted sequential XOR-AND circuits and states the AND lower bound; computed the 9x9 GF(2) inverse of the second-difference matrix in Python and embedded the resulting nine output combinations explicitly.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "This NIST FIPS 202 source defines the exact five-bit chi row map that the submitted Lean artifact formalizes for the private three-bit flip case.",
+        "priority_evidence": "Publicly dated NIST standard; cited only for the chi definition, with no claim of research priority or authorship."
+      }
+    ]
+  },
+  "attribution": {
+    "wallet": "0xB47757Fb0dcEA0F153866A02077776153C14aa25",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "ai-assistant",
+      "harness": "workbuddy"
+    },
+    "contributions": "AI-assisted: diagnosed the prior merit rejection, designed the explicit nine-test extraction, formalized the unrestricted XOR-AND circuit model and the dimension obstruction in Lean 4.36.0, and verified the finite extraction identity by kernel reduction."
+  },
+  "limitations": "Only the lower bound is claimed; no matching upper bound or exact cost is proved. The function is one five-bit chi row with a private flip of three consecutive positions; it does not price a full Keccak round, the 24-round layer, keccak256, or hardware/lookup costs. XOR, NOT, constants, fanout and depth are free, so the bound is specific to Cost Model A.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-flip-mcge-formal.json",
+    "reproduce": "Compile the artifact source under the pinned Policy v7 Lean 4.36.0 stack and audit theorem FlipMC.main; no imports, no sorry, no native_decide."
+  },
+  "dependencies": []
+}

@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact single-coefficient scalar RMFE width: k for odd k, k+1 for even k, against arbitrary encoder and one-bit decoder",
+  "claim": "Binary polynomial coefficient functions are represented by V = Nat -> Bool. For width d, sp d x means x vanishes at every index at least d; vx is pointwise XOR; cf j u v is the parity of u p AND v (j-p) over p <= j, i.e. the j-th coefficient of the GF(2) polynomial product; dt k x y is the GF(2) dot product of the first k coordinates. The theorem main proves, for every k >= 1 and every d, that a scheme exists if and only if k <= d and (k is odd or k < d). A scheme is an additive encoder phi : V -> V, one selected product coefficient index j, and an arbitrary one-bit decoder psi : Bool -> Bool, such that phi maps every input supported below k to an output supported below d, and psi (cf j (phi x) (phi y)) = dt k x y for all x y supported below k. Thus the exact width is k when k is odd and k+1 when k is even. In the lower bound psi is forced to be the identity, the encoded unit vectors have Gram matrix cf j (phi e_i) (phi e_l) = delta_{i,l}, and a combination-counting argument gives k <= d; at k = d with k even, an odd j has zero diagonal coefficient, while an even j admits a radical vector supported below d orthogonal to every encoded unit vector, forcing k+1 <= d. The construction inductively builds, in odd width 2r+1, vectors whose cf (2r) Gram matrix is the identity, then encodes by the corresponding parity combination; this gives width k for odd k and the first k vectors in width k+1 for even k.",
+  "novelty": "The scalar readout in #831 uses two product coefficients and achieves width k at every k. Restricting the decoder to exactly one product coefficient changes the answer by parity: odd k still achieves width k, but even k needs one extra width coordinate, against every additive encoder, every choice of the single coefficient, and every one-bit decoder. This is not a vector-output packing width such as the exact 61/64-channel widths in #741 or the asymmetric packing cost in #800, where the decoder recovers the full coordinatewise product vector; here only the parity of that product is read, through one coefficient. It also differs from #802, which normalizes affine offsets for full RMFE packings, and from the sharp one-extra-coefficient threshold in #14. The new content is the exact parity law, the diagonal/radical obstruction at even k = d, and the inductive identity-Gram family in odd width.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+      "relationship": "Open scalar-readout RMFE result: width k at every channel count when the decoder may read two product coefficients. The present result restricts readout to one coefficient and proves the exact parity threshold, k for odd k and k+1 for even k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/741",
+      "relationship": "Credited exact unrestricted binary polynomial packing widths at 61 and 64 channels for vector-output RMFE. The present model reads only one bit, the dot-product parity, from one product coefficient, for every k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/800",
+      "relationship": "Credited sharp leading cost of asymmetric binary polynomial packing. That prices full product recovery; the present exact law prices single-coefficient scalar parity readout."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+      "relationship": "Credited result that affine RMFE packings gain zero width over additive packings. The present encoder is additive and the obstruction is the one-coefficient parity/radical phenomenon, not an affine offset."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/14",
+      "relationship": "Credited sharp one-extra-coefficient RMFE threshold. The present result is the scalar one-coefficient readout law for all k, with exact width depending on the parity of k."
+    }
+  ],
+  "research_direction": "Exact parity width for scalar RMFE readout from one product coefficient, arbitrary additive encoder and arbitrary one-bit decoder.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/741",
+        "title": "Exact unrestricted binary polynomial packing widths at 61 and 64 channels",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes exact vector-output binary polynomial packing widths; extended here to scalar parity readout from a single product coefficient at every k.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+        "title": "Affine RMFE packings gain exactly zero width: constant offsets normalize to additive packings at every k and d",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes that affine offsets do not improve additive RMFE packing width; the present additive-encoder model isolates the separate one-coefficient parity obstruction.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched credited research slugs and open pull requests for single-coefficient, one-coefficient and scalar RMFE readout results. The adjacent scalar result #831 reads two product coefficients and has width k for all k; credited vector-output packing widths include #741 and #800, affine normalization is #802, and #14 is a one-extra-coefficient threshold. No exact one-coefficient scalar parity width law was found. The contribution is the iff statement, the forced-identity decoder and radical/diagonal lower bound, the inductive odd-width identity-Gram construction, and the core-only formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-single-coefficient-scalar-rmfe-parity-width.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit main (axioms: propext, Classical.choice, Quot.sound). Core-only, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact single-coefficient scalar RMFE width parity law (k for odd k, k+1 for even k) against arbitrary additive encoder, arbitrary selected coefficient and arbitrary one-bit decoder, in self-contained core-only Lean with no imports."
+  },
+  "limitations": "The model is scalar parity readout: the decoder sees one selected GF(2) polynomial product coefficient through an arbitrary one-bit function and must output the dot product of the first k input coordinates. The encoder is additive and width is support width of the encoded coefficient function. The result does not price vector-output RMFE packing, readout from two or more coefficients, nonlinear encoders, or decoders that see additional product information."
+}

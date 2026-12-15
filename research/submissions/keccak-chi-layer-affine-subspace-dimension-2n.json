@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Largest affine subspace in the Keccak chi layer graph has dimension exactly 2n: 640 for Keccak-f[1600]",
+  "claim": "Contribution.result proves that the largest affine subspace contained in the Keccak chi layer graph has dimension exactly 2n, for every number n of chi rows and in particular exactly 640 for the Keccak-f[1600] chi layer with 320 rows. An affine subspace is parameterized injectively by k free bits through an affine map into the input/output coordinate space, with every parameterized point lying on the layer graph; the theorem shows k <= 2n for every such parameterization, and exhibits one with k = 2n. Equivalently, chi acts affinely on an affine subspace of input states only when that subspace has dimension at most 2n: at most two free bits per row survive the chi layer as affine structure, and two per row are attainable by varying only input positions 0 and 2 in each row.",
+  "novelty": "Affine-subspace results for Keccak rule out persistent low-codimension affine trails across rounds, but do not price the largest affine subspace contained in a single chi layer graph. The frontier here is exact. The upper bound is an isotropy argument: the input-direction functionals of an affine subspace contained in one chi row graph are pairwise isotropic for the chi second derivative, so adjacent coordinate functionals are dependent (one is zero or they agree); a case analysis on the five adjacencies of the 5-cycle shows two coordinates at distance two determine the whole direction, so a row projection has at most four points. Tensorising over rows bounds the dimension by 2n. The construction varies input positions 0 and 2 in each row, where adjacent positions are never both in the support and chi acts as the affine map x_i -> x_i + x_{i+2}, attaining 2n. Searches for affine subspace, largest affine subspace, isotropic subspace, affine dimension, affine flat, affine source and subspace trail formulations across open, closed and merged PRs found no such result.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1031: Affine subspace trails of codimension at most three collapse across Keccak rounds",
+      "relationship": "Rules out persistent low-codimension affine structure in exact Keccak round trails across rounds, using Walsh support of chi and diffusion geometry. Here the object is a single chi layer graph and the priced quantity is the exact maximum dimension, 2n, of an affine subspace contained in it, by second-derivative isotropy of the row direction functionals and an explicit extremal subspace."
+    },
+    {
+      "reference": "keccak-proving PR #555: Affine subspace trails of codimension at most three collapse across Keccak rounds (closed predecessor)",
+      "relationship": "Same trail-collapse direction as PR #1031. It does not determine how large an affine subspace one chi layer graph can contain; this result shows the exact maximum is two free bits per row, 640 for the full layer, with matching construction."
+    }
+  ],
+  "research_direction": "keccak: exact maximum dimension of affine subspace contained in chi layer graph",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph affine-subspace dimension is priced here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "For an affine subspace contained in a chi row graph, the second derivative of chi must vanish on pairs of input directions: a_{i+1} b_{i+2} + a_{i+2} b_{i+1} = 0 for every position i. Hence adjacent coordinate functionals of the direction space are linearly dependent over GF(2): one is zero or they are equal. On the 5-cycle of positions this forces all five functionals into the span of two at distance two (verified by case analysis on the five adjacencies), so each row projection has at most four points and the layer dimension is at most 2n by projection counting. The bound is attained by varying only input positions 0 and 2 per row: no two adjacent positions are both varied, the quadratic term of chi vanishes on this support, and chi restricts to the affine map x_i -> x_i + x_{i+2}. Formalized in Lean with Mathlib-only imports, no sorry or native_decide, no credited dependencies. Duplication checked against open, closed and merged PRs for affine subspace, largest affine subspace, isotropic, affine dimension, affine flat, affine source and subspace trail formulations; distinct from affine subspace trail collapse across rounds, sign degree, Fourier L1 and rectangle cover results."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-affine-subspace-dimension-2n.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-layer-affine-subspace-dimension-2n.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, isotropy argument and extremal subspace construction, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is the exact maximum dimension of an affine subspace contained in one chi layer graph, equivalently of an affine input subspace on which chi acts affinely. Affine subspace trails through multiple rounds with diffusion, nonlinear subspace structure, and affine subspaces contained in the complement of the graph are not priced here."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "construction",
+  "title": "Eight ANDs saved per fixed bit of the second input lane in 32-byte EthLib Keccak-256",
+  "claim": "For any family of 32-byte messages with common values at bit offsets 64+z for z in an arbitrary set F of lane positions, a single XOR-AND program computes all 256 output bits of EthLib KeccakBits.keccak256 with at most 37056 - 8|F| ANDs. In particular nine such fixed bits suffice for 36984, and fixing the entire second lane gives 36544. Signals are functions on the family. Each AND operand and each readout belongs to the least XOR-closed set containing constants, input bits and the appropriate gate prefix.",
+  "novelty": "Trace each selected bit through the first theta correction into four non-message lanes of column zero. Undo the rotation and pi routing to identify both incident chi terms for each copy. An injection proves all these omissions disjoint even for irregular masks. A prefix extension proof composes the remaining gates with 22 full layers and a four-lane readout, including the byte padding and sponge bridge.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving PR #615, Keccak-256 boundary pruning",
+      "relationship": "The 37056 one-block boundary count is the starting point. This specializes the input boundary with a mask-dependent saving and proves common circuit semantics."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-second-lane-mask-budget.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted derivation, Lean formalization and kernel verification of the construction."
+  },
+  "limitations": "The saving requires common bit values, not merely common length. With no fixed bits this gives 37056, not a sub-36992 circuit for unrestricted messages. No optimality, XOR count or runtime claim.",
+  "research_direction": "Masked input propagation for Keccak circuits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived an injective routing of fixed column bits to omitted chi terms from the pinned EthLib coordinates and proved the resulting parameterized gate count."
+  }
+}

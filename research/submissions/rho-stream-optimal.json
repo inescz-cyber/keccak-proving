@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 91 products for all 40 Keccak GKR correlations in a paired streaming model",
+  "claim": "Over any characteristic-two field containing an element distinct from zero and one, the minimum number of field products for the rho rotations and their unit shifts is 91 in the stated streaming model. Of all 720 orders of the six coordinate pairs, precisely [5,4,3,2,1,0] and [4,5,3,2,1,0] attain it, with bit zero least significant. Both start with constants. Stage costs are respectively 0,2,6,14,28,41 and 1,1,6,14,28,41. The theorem quantifies over all valid finite retained spaces, gate sequences and affine output readouts.",
+  "novelty": "Fixing unread pairs forces the residual functions into each gate span. Project away old values and the incoming linear terms. Rank bounds the number of products. In a tight span the first gate with nonzero mixed difference must have history-independent corners, by affine interpolation on connected coordinate lines. A separating functional can therefore force one more product. Lean verifies 3758 binary witnesses for 192 cuts including 67 strict cases and adds the bounds along each order. For attainment, each parity class of cyclic edge sums covers every vertex, so normalization removes a second edge product at widths 2, 4 and 8. A different two-stage prefix realizes the other optimal order. This establishes exact complexity across changes of retained representation.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/709",
+      "relationship": "Provides the 94-product shared schedule, sparse masks and the theorem identifying its readout with the literal cyclic sums. We derive the minimum and classify all optimal orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/676",
+      "relationship": "Supplies the fused weight-check setting. Its 75 contraction products are outside this correlation objective."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/706",
+      "relationship": "Treats shifts with a carry automaton. We optimize the joint output space across paired orders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/715",
+      "relationship": "Studies joint tail sums using two linear forms. Our cut obstruction concerns cyclic differences with an incoming pair."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/832",
+      "relationship": "Optimizes a state-table folding problem. Here arbitrary legal linear combinations and temporary products are permitted at every cut."
+    },
+    {
+      "reference": "https://drops.dagstuhl.de/storage/00lipics/lipics-vol050-ccc2016/LIPIcs.CCC.2016.30/LIPIcs.CCC.2016.30.pdf",
+      "relationship": "Evaluation dimension is a standard width technique. We count new products modulo the free span and prove a strict obstruction when dimension alone is insufficient."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs",
+      "relationship": "The verifier weight computation motivates the requested shifts. The theorem addresses the correlation subproblem."
+    }
+  ],
+  "research_direction": "Multiplication lower bounds and optimal evaluation orders for Keccak GKR verifier weights",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Studied whether the shared 94-product recurrence was optimal. Derived two parity identities, then used Boolean residual samples, interpolation and dual certificates to establish matching cut bounds. Checked the constructions against literal sums and formalized the universal result in Lean."
+  },
+  "dependencies": [
+    {
+      "id": "pr-709-7dc99fd28a53-e7b0055f09bb",
+      "use": "C12.M.identity709 uses SharedRho.result for every rotation and offset. C12.M.exactCost transports optimality from the computed outputs to the reference outputs by that equality.",
+      "importance": "The attaining machines implement the shared computation via Fast.same. The authenticated theorem identifies its requested outputs with the literal correlation family used by the lower bound."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rho-stream-optimal.json",
+    "reproduce": "Verify C12.M.exactCost with the pinned #709 artifact under Lean 4.36.0 Policy v7. Inspect C12.Cert.universal, the checked cuts and C12.M.normal and alternate. The final proof identifies its Nat recursion and list fold with Steps and execute. Count one multiplication per gate, including repeated inputs."
+  },
+  "attribution": {
+    "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "alaminvyn with Codex assistance developed the residual bounds, generated and checked the witnesses, and formalized the two attaining machines and the optimality proof."
+  },
+  "limitations": "A fixed permutation reads each coordinate pair once. The initial store contains only constants. Each retained scalar is separately affine in every tape scalar, and fixing the new pair must give an affine readout of the previous store. Width is finite and unbounded. Constants, additions, scalar multiples and affine readout are free. Products of available wires cost one, including squares. Temporary nonlinear wires can be shared within a stage. Only the retained space crosses a cut. This excludes nonlinear retained encodings outside these conditions, rereading, joint access to several pairs and adaptive orders. The bound excludes the two-element field. It gives no unrestricted circuit bound, deployed integration, runtime gain, security improvement or proof of optimality for the entire verifier."
+}

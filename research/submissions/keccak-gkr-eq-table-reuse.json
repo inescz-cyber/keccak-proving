@@ -1,0 +1,73 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Each stable Keccak GKR layer rebuilds M + 2 eq tables that are marginals of one it already has: 3*2^M - 3 - M multiplications saved per layer",
+  "research_direction": "Challenge I-D: exact, transcript-preserving cost refinement of the pinned stable leanVM Keccak GKR prover (Step 3, the pack, half, block and segment sumcheck)",
+  "claim": "In stable leanVM at d3228718, one layer with M = n_log - 9 + seg_log variables after the half builds eq_table on point[SKIP..] in skip::sums (M + 1 variables), then from scratch on point[PACKS_LOG..] in product::polynomial and on point[SKIP + 1..] in table::fill (M each, the same slice since PACKS_LOG = SKIP + 1 = 5), and on point[i + 2..] in every table::prove_rounds round (M - 1 down to 0). eq_table puts r[0] on the lowest index bit, so in characteristic 2 summing entries 2p and 2p + 1 marginalizes it: Lean proves that j such pair-sums of eq(point[SKIP..]) give exactly eq(point[SKIP + j..]) for every commutative ring of characteristic 2, every point and every j within its length. Building only the first table and marginalizing it (additions only) leaves every table entry, message, challenge and claim unchanged. With eqCost the exact product count of eq_table (2^n - 1 below 16 variables, 2^n + 1023 + eqCost(n - 10) from 16 up), a layer's eq products fall from eqCost(M + 1) + 2 eqCost(M) + sum_{k<M} eqCost(k) to eqCost(M + 1): by exactly 3*2^M - 3 - M for every M <= 14, by 6,130 per layer and 147,120 per proof at 2^20 instances and depth 24 (M = 11), and from 330,985 to 132,222 at 2^20 instances and depth 1 (M = 16).",
+  "novelty": "Credited PR 176 proves eq_table, its tensor split and shrink_eq_high correct as builders; it does not observe that one layer rebuilds the same tables. PR 551 and PR 543 shrink the post-skip field table itself, PR 529 its layout, and PR 659 (ours) Step 4's per-pair body; none touches the eq weights the passes read. No open or merged keccak-proving PR reuses a layer's eq tables.",
+  "limitations": "eq_table is modeled by its entries, eq(r, x) = product over bits of r_i or 1 + r_i, which credited PR 176 proves both builders compute; the call sites and their slices are cited, and the Rust patch (build point[SKIP..] once, before the product pass, and halve it in place) is not compiled here. The meter counts eq-table field multiplications only: the marginals cost 2^(M+1) - 1 field additions in total, and the reused table is held from the product pass to the last round, 2^(M+1) field elements, which skip::sums already allocates. The small tables on the pack variables (point[..PACKS_LOG], point[i + 1..SKIP]) are left as they are.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/keccak_gkr/src/skip.rs#L74",
+      "relationship": "Pinned skip::sums: eq_table(&claim.point[SKIP..]), the table kept."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/keccak_gkr/src/product.rs#L35",
+      "relationship": "Pinned product::polynomial: eq_table(&claim.point[PACKS_LOG..]), the first marginal, rebuilt."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/keccak_gkr/src/table.rs#L115",
+      "relationship": "Pinned table::fill: eq_table(&claim.point[SKIP + 1..]), the same slice rebuilt again."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/keccak_gkr/src/table.rs#L166-L182",
+      "relationship": "Pinned table::prove_rounds: eq_table(claim.point.get(i + 2..)) each round, every later marginal rebuilt."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/primitives/src/multilinear.rs#L35-L66",
+      "relationship": "Pinned eq_table and eq_table_serial: r[0] on the lowest index bit; the serial and tensor product counts modeled by eqCost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/176",
+      "relationship": "Credited correctness of eq_table, its tensor split and shrink_eq_high; the entry formula modeled here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/551",
+      "relationship": "Credited cached low row for the same post-skip table: a different saving (table size), compatible with this one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/659",
+      "relationship": "Our credited Step 4 per-pair saving: a different step, compatible."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/176",
+        "title": "leanVM's Keccak GKR prover, the eq tables: eq_table_serial, eq_table's tensor split and shrink_eq_high",
+        "authors": [
+          "JspIIV"
+        ],
+        "relationship": "Prior correctness result for the builder whose entries are modeled here. No declaration is imported; this counts how often one layer rebuilds them.",
+        "priority_evidence": "Merged and credited on the research branch before this submission."
+      }
+    ],
+    "discovery_basis": "Listed every eq_table call in one pinned stable layer with its slice of the claim point, then matched the slices against the low-bit marginalization the table order allows."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with Claude Code, found the repeated eq tables, proved the marginalization identity and the exact per-layer multiplication counts in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-eq-table-reuse.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-eq-table-reuse.json --lean"
+  }
+}

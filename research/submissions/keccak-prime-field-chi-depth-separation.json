@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact unrestricted-depth Keccak chi complexity on 20 masks: strict depth-4 vs depth-2 separation on ten masks",
+  "claim": "PrimeFieldChiDepth.prime_field_chi_depth_separation proves exact unrestricted-depth Boolean-cube multiplicative complexity on 20 nonempty single-row output masks of Keccak chi—and strict depth-4 vs depth-2 separation on 10 of them—over every field K with char K != 2 (including KoalaBear, BabyBear, Goldilocks, BN254, BLS12-381, and Q), directly over pinned EthLib.Cryptography.Hash.Keccak.State (EthLib@212d502f, dependencies: [], self_defs = 0). First, it proves the universal Z[1/2] quadratic-splitting identity (p_0 - p_2)(-p_0 + p_2 + 2 d_2) = -(p_0 + p_2) - 2 d_2 on {0,1}^5, where p_i = (1 - x_{i+1}) x_{i+2} and d_i = (1 - 2 x_i) p_i = chi_i - x_i. Second, across all 5 cyclic shifts c : Fin 5 on a single 5-bit row: (a) every non-consecutive 3-bit mask {c, c+2, c+3} has exact unrestricted-depth complexity 4 (certified by a strict Fin 4 level-ordered depth-4 circuit and arbitrary-depth lower bound 4 <= g), strictly beating depth-2 (2 <= a and 3 <= b, so a + b >= 5); (b) every 4-bit mask {c, c+1, c+2, c+3} has exact unrestricted-depth complexity 5 (strict Fin 4 depth-4 circuit and arbitrary-depth lower bound 5 <= g), strictly beating depth-2 (2 <= a and 4 <= b, so a + b >= 6); (c) every single-bit mask {c} has exact complexity 2, every consecutive 2-bit mask {c, c+1} has exact complexity 3 (20 nonempty masks settled exactly), and the full 5-bit row satisfies depth-2 (2, 5) = 7 upper bound, 6 <= g arbitrary-depth lower bound, and (2 <= a, 5 <= b) depth-2 lower bound allowing Q * Q products at layer 2. Third, for arbitrary R >= 1 parallel rows with unrestricted cross-row affine mixing on the 3-, 4-, and 5-output shift families, it proves 4R (depth 4), 5R (depth 4), and (2R, 5R) = 7R (depth 2) upper bounds alongside cross-row lower bounds 3R + 1, 4R + 1, 5R + 1 (arbitrary depth) and (2 <= a, |S|*R <= b) (depth 2). Fourth, on 320-row EthLib.Cryptography.Hash.Keccak.chi, it certifies 1,280-mul depth-4 upper bounds (961 <= g; depth-2 2 <= a, 960 <= b, vs 1,600 for replicated single-row depth-2 circuits) on all 5 shifts of 3-bit-per-row masks, 1,600-mul depth-4 upper bounds (1,281 <= g; depth-2 2 <= a, 1,280 <= b, vs 1,920 for replicated single-row depth-2 circuits) on all 5 shifts of 4-bit-per-row masks, and (640, 1,600) = 2,240 with 1,601 <= g and (2 <= a, 1,600 <= b) on full 1,600-bit EthLib.chi.",
+  "novelty": "Merged PR #942 (luclu) settled the exact single-row depth-2 complexity of Boolean-cube prime-field Keccak chi across all 32 masks (5 on non-consecutive 3-bit masks, 6 on 4-bit masks, 7 on the full 5-bit row) and also established full-row 6 <= g, parallel 5R + 1 <= g, and full EthLib.chi 1,601 <= g arbitrary-depth lower bounds plus depth-2 2,240 upper and 1,600 second-layer lower bounds, while leaving open whether higher depth beats depth 2. While beating 7 multiplications on the full 5-bit row remains open, this submission resolves the corresponding masked depth-separation problem affirmatively: we discover the universal Z[1/2] quadratic-splitting identity (p_0 - p_2)(-p_0 + p_2 + 2 d_2) = -(p_0 + p_2) - 2 d_2, exploiting Boolean idempotence x_i^2 = x_i at depth 3 and depth 4 to separate p_0 and p_2 from a single layer-1 multiplication p_0 - p_2. This yields strict Fin 4 level-ordered depth-4 circuits achieving exact unrestricted-depth optimality on 20 nonempty single-row masks and strictly beating the depth-2 optimum on 10 masks: all 5 non-consecutive 3-bit masks (4 vs >= 5) and all 5 four-bit masks (5 vs >= 6), lifting to 4R (1,280 on 320-row EthLib.chi) and 5R (1,600 on 320-row EthLib.chi) compared against replicated single-row depth-2 costs (1,600 and 1,920). Companion arbitrary-depth and depth-2 lower bounds are bundled self-contained in the same circuit model (building on the parity, Q * Q, and 12-term commutativity obstruction pattern of #942 alongside a delta3 Steinitz elimination argument for the masked families).",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving#942 (merged, keccak-prime-field-chi-complexity, luclu): Exact depth-2 complexity of prime-field Keccak chi (5 on non-consecutive 3-bit, 6 on 4-bit, 7 on 5-bit) plus full-row 6 <= g, parallel 5R+1 <= g, and EthLib 1,601 <= g / 2,240 bounds",
+      "relationship": "Establishes the single-row depth-2 optima across all 32 masks and the full-row/full-state bounds (6 <= g, 5R+1 <= g, 1,601 <= g, 2,240). We extend #942 to unrestricted depth on 20 nonempty masks, proving strict depth-4 vs depth-2 separation on 10 masks (4 vs >= 5 and 5 vs >= 6) via a new Z[1/2] quadratic-splitting construction; the full 5-bit row question (6 vs 7) remains open."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#923 (open, halihalibt): Lower bound >= 5 per row (>= 1,600 for 320 rows) on the quadratic polynomial x_i + (1 - x_{i+1}) x_{i+2} over arbitrary fields",
+      "relationship": "Studies a different quadratic function (which evaluates to 2 rather than 0 at (1,0,1) in odd characteristic), whereas our work and #942 analyze the true cubic Boolean XOR-valued EthLib chi map over fields of char != 2."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#904 (merged, keccak-chi2-exact-complexity, luclu): Exact GF(2) MC(chi^2) = 7 on one row and 6R + 1 <= MC(chi^2_R) <= 7R (R >= 1)",
+      "relationship": "Addresses GF(2) chi^2 rather than odd-characteristic prime-field chi. Only routine EthLib bit-indexing arithmetic is shared; no Farkas tables or GF(2) circuit witnesses are reused."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#972 (merged, keccak-chi2-exact-direct-sum-2240): Exact GF(2) direct sum MC(chi^2_R) = 7R and 2,240 ANDs on EthLib chi o chi",
+      "relationship": "Settles the GF(2) direct sum for chi o chi; our work analyzes odd-characteristic (char != 2) arithmetic circuits for single-round chi."
+    },
+    {
+      "reference": "FIPS 202 (SHA-3 Standard), Section 3.2.4, and ethereum/EthLib@212d502f EthLib.Cryptography.Hash.Keccak.State",
+      "relationship": "Defines the 1,600-bit Keccak-f[1600] state layout and chi permutation formalized directly in our 320-row State theorem."
+    }
+  ],
+  "research_direction": "Exact unrestricted-depth multiplicative complexity and depth separation of prime-field Keccak chi over EthLib",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/942",
+        "title": "Exact prime-field Keccak chi depth-2 complexity: 7 vs 8 separation and 32-mask frontier (PR #942)",
+        "authors": [
+          "luclu"
+        ],
+        "relationship": "Prior credited prime-field Boolean-cube chi theorem establishing exact depth-2 optima across all 32 masks and full-row/full-state bounds (6 <= g, 5R+1 <= g, 1,601 <= g, 2,240). Our self-contained formalization (dependencies: []) builds on the complement-parity, Q * Q, and 12-term commutativity lower-bound obstruction pattern of #942 and extends the analysis to unrestricted depth via a new Z[1/2] depth-4 quadratic-splitting construction strictly separating depth 4 from depth 2 on 10 single-row masks (exact unrestricted-depth optima on 20 nonempty masks).",
+        "priority_evidence": "Merged in MuncleUscles/keccak-proving (#942, 475 pts)."
+      }
+    ],
+    "discovery_basis": "Extended merged PR #942 by discovering the universal Z[1/2] quadratic-splitting identity (p_0 - p_2)(-p_0 + p_2 + 2 d_2) = -(p_0 + p_2) - 2 d_2 and explicit strict Fin 4 depth-4 4-mul and 5-mul circuits separating depth 4 from depth 2 on all 10 non-consecutive 3-bit and 4-bit single-row masks (settling 20 nonempty masks exactly at unrestricted depth), paired with self-contained delta3 and commutativity-obstruction lower bounds over pinned EthLib.Cryptography.Hash.Keccak.chi. Checked merged and open PRs on MuncleUscles/keccak-proving on 2026-12-14."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-prime-field-chi-depth-separation.json",
+    "reproduce": "Run pnp check research/submissions/keccak-prime-field-chi-depth-separation.json --lean for full isolated Policy v7 Lean kernel verification against pinned EthLib.Cryptography.Hash.Keccak.State (zero dependencies, self_defs = 0)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Extended merged PR #942 (luclu) by discovering the universal Z[1/2] quadratic-splitting identity and strict Fin 4 depth-4 circuits proving exact unrestricted-depth complexity on 20 nonempty masks and strict depth-4 vs depth-2 separation on 10 masks, and formalized the self-contained proof (acknowledging #942's commutativity/parity lower-bound pattern and routine EthLib indexing arithmetic) in zero-Mathlib Lean 4.36.0 directly over EthLib.Cryptography.Hash.Keccak.State with AI assistance."
+  },
+  "limitations": "Five boundaries remain open beyond this theorem. (1) For the full 5-bit single row over arbitrary char K != 2, deciding whether unrestricted-depth MC_K(chi) equals 6 or 7 remains open (the full-row 6 <= g, parallel 5R+1 <= g, and full EthLib 1,601 <= g / 2,240 bounds were already established by #942 and are included here in the unified circuit model). (2) On 320-row EthLib.chi, the certified multi-row lower bounds are 961 (depth-2: 962), 1,281 (depth-2: 1,282), and 1,601 (depth-2: 1,602), so multi-row depth-4 vs depth-2 separation against arbitrary cross-row depth-2 circuits (as opposed to replicated single-row depth-2 circuits at 1,600 and 1,920) remains open. (3) Masked 3-bit or 4-bit outputs do not implement a full Keccak round. (4) On single-row masks, the 10 remaining proper masks ({c, c+2} and {c, c+1, c+2}) remain bracketed in [3, 4] and [4, 5]. (5) The theorem models isolated chi on Boolean inputs {0, 1}^{5R} without linear theta/rho/pi mixing or separate Booleanity range-check constraints."
+}

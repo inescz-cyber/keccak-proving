@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer sign degree exactly 3: no quadratic threshold polynomial separates the graph, cubic does",
+  "claim": "Contribution.result proves that the sign degree (threshold degree) of the Keccak chi layer graph is exactly 3, for every number n >= 1 of chi rows and in particular for the 320-row Keccak-f[1600] chi layer. An assignment is the input and claimed output bits of the n rows; a real polynomial in the assignment coordinates is written as a finite sum of monomials. No polynomial of degree at most two is positive on every assignment lying on the chi layer graph (every row output equal to chi of its input) and negative on every assignment off the graph. A polynomial of degree at most three does separate with margin: it equals 1 on the graph and is at most -1 off the graph. Hence one polynomial threshold gate checking a chi layer needs cubic monomials: quadratic threshold checking of the layer graph is impossible, even though chi itself is quadratic, and degree three is sufficient.",
+  "novelty": "Constraint-cost results for the chi layer price equation degree over finite fields, clause count and width, locality of static constraints, threshold-gate count under parity readout, and the span of cubic restrictions to the graph over GF(2), but not the real sign degree of the layer graph. The frontier here is exact with margin on the cubic side. The quadratic lower bound is a moment-matching dual witness: ten model row masks (two rotation orbits, 105 and 487) and ten non-model row masks (two rotation orbits, 113 and 493) have identical moments of every degree at most two, so every quadratic polynomial has the same sum over the two witness sets and cannot be positive on one and negative on the other; embedding the witnesses in one row of the layer, with all other rows zero, lifts the obstruction to every n >= 1, with coordinates off that row contributing zero. The cubic side is an explicit local row polynomial, a sum over the five output positions of cubic monomials in (x_i, x_{i+1}, x_{i+2}, y_i), equal to 1 on the row graph and at most -1 off it; summing over rows and subtracting n-1 gives 1 on the layer graph and at most -1 off it. Searches for sign degree, threshold degree, polynomial threshold, quadratic threshold and separating polynomial formulations of chi checking across open, closed and merged PRs found no such result.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1003: Cubic functions on the Keccak chi graph span everything, 176 monomials, dimension 32",
+      "relationship": "Prices the span of cubic polynomial restrictions to the chi row graph over GF(2), where quadratic restrictions stop at the even-parity hyperplane. Here polynomials are real, the question is sign separation of the layer graph from its complement rather than spanning functions on the graph, and the exact threshold is degree 3 by a moment-matching witness and an explicit margin-1 cubic."
+    },
+    {
+      "reference": "keccak-proving PR #809: Exact threshold-gate complexity of the Keccak chi layer, 1,600 weighted threshold gates iff",
+      "relationship": "Prices the number of weighted threshold gates computing all chi layer outputs under parity readout. Here a single polynomial threshold gate checks graph membership, and the priced quantity is the monomial degree: degree at most two is impossible and degree three suffices with margin."
+    },
+    {
+      "reference": "keccak-proving PR #979: Keccak chi layer over GF(2), checking equations have exact total degree 2,240",
+      "relationship": "Prices polynomial equation systems over GF(2) defining the chi layer graph by total degree. Here no equations are used; a single real polynomial sign-separates the graph, and the exact degree is 3 rather than a per-row equation degree budget."
+    }
+  ],
+  "research_direction": "keccak: exact real sign degree / threshold degree of chi layer graph checking -- quadratic polynomial threshold impossibility and cubic margin construction",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph is sign-separated by the polynomials priced here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "The quadratic obstruction was found by LP duality for sign representation of the chi row graph, then symmetrized under row rotation: the dual optimum has a four-orbit certificate with equal weights, namely model mask orbits of 105 and 487 against non-model mask orbits of 113 and 493, ten masks on each side with identical degree-at-most-two moments (all 121 coordinate-pair counts agree, checked finitely). Embedding in one row lifts it to the n-row layer. The cubic construction was found by LP with the row polynomial constrained to equal 1 on the row graph and at most -1 off it, then reduced to a rotation-invariant local form: a sum over output positions i of (1/5 - 6 x_{i+2} - 2 y_i + 6 x_i x_{i+2} + 4 x_i y_i - 6 x_{i+1} y_i + 6 x_{i+2} y_i - 2 x_i x_{i+1} x_{i+2} + 10 x_i x_{i+1} y_i - 10 x_i x_{i+2} y_i), verified on all 1,024 row assignments; the layer polynomial sums the row polynomial over rows and subtracts n-1. Formalized in Lean with Mathlib-only imports, no sorry or native_decide, no credited dependencies. Duplication checked against open, closed and merged PRs for sign degree, threshold degree, polynomial threshold, quadratic threshold, moment matching and separating polynomial formulations; distinct from GF(2) cubic span, threshold-gate count and equation-degree budgets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-layer-sign-degree-3.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-layer-sign-degree-3.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, LP-dual moment-matching witness and cubic construction discovery, layer lifting argument, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is exact sign separation of one chi layer graph by a single real polynomial in the input/output coordinates, with degree measured by monomials in the 0/1 coordinates; approximate sign degree, coefficient weight or margin normalization beyond the stated margin-1 cubic, threshold circuits with several gates, the linear theta-rho-pi-iota layers, and multi-round encodings are not priced here."
+}

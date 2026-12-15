@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "One shared KoalaBear^5 challenge bounds packed Keccak-256 sponge boundary error by 99/2130706433^5 for any block count",
+  "claim": "For every byte message, incorrect 32-byte digest, fixed candidate padded blocks and permutation inputs, and injective 16-bit encoder into a field of characteristic 2130706433 and size 2130706433^5, the formalized boundary verifier accepts with probability at most 99/2130706433^5. At one uniform point it tests each 68-word block against EthLib pad10*1 and each 100-word input against rate XOR with capacity preserved, starting from zero. It applies the exact permutation to each supplied input and checks the first 32 output bytes.",
+  "novelty": "Rather than union-bound over blocks, follow the common set of surviving challenges. More than 99 survivors force every packed difference polynomial to vanish identically. Coefficient recovery and induction over prefixes then identify the final state with the executable hash's bit model, with no block-count factor.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Cryptography.Proofs.Hash.Keccak.BitsSponge and Mathlib.Algebra.Polynomial.Roots",
+      "relationship": "Reuses executable-to-bit sponge correctness and the univariate root bound. The packed trace tests and shared-survivor induction are supplied here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/packed-sponge-shared-survivors.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation, Lean proof and verification of the fixed-trace boundary lemma."
+  },
+  "limitations": "A boundary verifier for fixed witnesses, not soundness of the full Annex C GKR protocol. Permutation outputs are computed exactly; no inner sumcheck error, adaptive openings, commitment security or implementation-specific packing equivalence is proved. Encoding injectivity is required.",
+  "research_direction": "Packed Keccak sponge boundary soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Use one set of accepting points for both local polynomial tests across the entire sponge fold; recover each prefix from that same set and transport the result to the pinned executable digest."
+  }
+}

@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Non-interactive Fiat-Shamir ROM state-restoration soundness, grinding amplification, completeness, and an attained round-0 rejection rate for Keccak-256 GKR",
+  "claim": "Theorem fs_keccak256_gkr_rom (zero contributor-defined symbols in its statement, over any finite field F with [Field F] [Fintype F] [DecidableEq F] [SampleableType F] and any per-round proof-of-work width b : Nat) formalizes a non-interactive Fiat-Shamir GKR protocol in the VCVio lazy random oracle model (ROM) for the full executable EthLib.Cryptography.Hash.Keccak.keccak256 sponge (pad10*1, multi-block 1088-bit absorption, 24-round Keccak-f[1600], 32-byte squeeze). The theorem proves four components jointly: (1) Faithful circuit existence: over every finite field F (both characteristic 2 and odd characteristic), there exists a width-4096 layered quadratic-gate circuit family C : ByteArray -> List (Fin 4096 -> G) computing keccak256 msg bit-for-bit on output wires 0..255 from the all-zero initial sponge state. (2) Exact completeness: for every faithful C, message msg, and per-round nonce budget K, an explicit honest ROM prover with IsTotalQueryBound P (K * N (C msg)) (where N cs = 8 + 13 * cs.length: 8 output-binding folds plus 12 quadratic sumcheck rounds and 1 asymmetric single-opening round per layer) is accepted by the Fiat-Shamir verifier with exact probability (1 - (1 - 2^(-b))^K)^(N (C msg)) (probability 1 when b = 0, K = 1). (3) Adaptive state-restoration soundness with PoW grinding: for every faithful C, message msg, false digest d != keccak256 msg, and adaptive q-query ROM prover P (IsTotalQueryBound P q), the acceptance probability satisfies both the geometric upper bound 1 - (1 - eps)^(q + N (C msg)) and the union bound (q + N (C msg)) * eps where eps = 2 / (|F| * 2^b). (4) Attained round-0 lower bound and concrete 128-bit fields: for every faithful C, message msg, and q, K, on the false digest d' obtained by flipping bit 0 of keccak256 msg (explicitly proved d' != keccak256 msg), an explicit (q + K * (N (C msg) - 1))-query ROM prover attains exact acceptance probability (1 - (1 - 1 / (|F| * 2^b))^q) * (1 - (1 - 2^(-b))^K)^(N (C msg) - 1), matching the exact degree-1 per-query rate 1 / (|F| * 2^b) (a factor of 2 below the uniform upper bound eps, as disclosed in limitations). Finally, the theorem constructs concrete fields with full [Field] [Fintype] [DecidableEq] [SampleableType] instances for KoalaBear^5 (|K| = 2130706433^5, with 2130706433 proved prime via a Pratt certificate) and GF(2^128) (|K| = 2^128), and proves concrete <= 2^(-128) non-interactive soundness whenever q + N (C msg) <= 2^64 and either (|F| = 2130706433^5 and b >= 39) or (|F| = 2^128 and b >= 65).",
+  "novelty": "Prior Keccak GKR records in keccak-proving either analyze interactive challenge games (including the just-merged #1162 segmented full-keccak256 result, whose limitations explicitly exclude Fiat-Shamir, keccak-gkr-composed-adaptive-soundness which analyzes interactive packed layers in a research note, keccak-gkr-multilayer-annex-c-adaptive-soundness for packed interactive Annex C, and keccak-unpacked-gkr-exact-adaptive-rounds for characteristic-two Keccak-f[1600]), transfer a hypothesized interactive bound to a coin-space FS game (#230), or price grinding attempts/allocation without a ROM reduction (#766, gkr-grind-allocation, annex-c-twelve-paid-grinds). This submission is the first in keccak-proving to formalize end-to-end non-interactive Fiat-Shamir compilation in VCVio's lazy ROM with transcript-bound queries and b-bit PoW checks for the full executable EthLib keccak256 sponge (pad10*1, multi-block absorb, 24-round permutation, 32-byte squeeze) over arbitrary finite fields (including odd-characteristic KoalaBear^5 and characteristic-two GF(2^128)), proving simultaneously exact completeness, adaptive query-cache soundness (geometric and union upper bounds), an explicit false-digest ROM prover attaining the exact degree-1 round-0 per-query rate, and concrete 128-bit security instantiations.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/keccak-gkr-composed-adaptive-soundness.json",
+      "relationship": "Composes interactive adaptive Keccak GKR soundness across D | 24 packed leanVM layers and analyzes RBR grinding schedules in the interactive model; does not formalize non-interactive Fiat-Shamir compilation in the random oracle model or full pad10*1 keccak256."
+    },
+    {
+      "reference": "research/submissions/keccak-gkr-multilayer-annex-c-adaptive-soundness.json",
+      "relationship": "Formalizes completeness and interactive adaptive soundness for 24-round Annex C packed Keccak-f[1600] GKR; models fresh interactive challenges rather than a non-interactive Fiat-Shamir ROM verifier with PoW grinding and state-restoration queries."
+    },
+    {
+      "reference": "research/submissions/keccak-unpacked-gkr-exact-adaptive-rounds.json",
+      "relationship": "Proves exact interactive adaptive soundness for an unpacked quadratic-gate Keccak-f[1600] verifier with asymmetric single-opening terminals over characteristic-two fields; this submission generalizes the quadratic gate encoding to arbitrary finite fields (including KoalaBear^5), extends from Keccak-f[1600] to full multi-block keccak256, and compiles into the VCVio ROM with PoW grinding."
+    },
+    {
+      "reference": "research/submissions/gkr-grind-allocation.json",
+      "relationship": "Solves an integer optimization problem allocating per-layer grinding widths under an idealized per-try guard budget; does not model an explicit Fiat-Shamir random oracle, transcript binding, or state-restoration adversary."
+    },
+    {
+      "reference": "Canetti, Chen, Holmgren, Lombardi, Rothblum, Rothblum, Wichs (STOC 2019), \"Fiat-Shamir: From Practice to Theory\", and Ben-Sasson, Chiesa, Spooner (TCC 2016)",
+      "relationship": "Introduces round-by-round soundness and state-restoration analysis for the Fiat-Shamir transformation; this submission instantiates and machine-checks the full RBR-to-ROM state-restoration reduction with PoW grinding for executable EthLib keccak256 GKR."
+    },
+    {
+      "reference": "NIST FIPS 202 (2015) and original Keccak-256 (pad10*1, no SHA-3 0x01 suffix; rate 1088, capacity 512, 24-round Keccak-f[1600])",
+      "relationship": "Defines the Keccak-f[1600] permutation and sponge construction implemented by pinned EthLib.Cryptography.Hash.Keccak.keccak256, to which the circuit family C is proved faithful."
+    },
+    {
+      "reference": "research/submissions/segmented-keccak256-exact-gkr.json",
+      "relationship": "Merged PR #1162: exact interactive adaptive GKR soundness for every segmentation of EthLib pad10*1 Keccak-256 over KoalaBear^5, with a dense-mask batch verifier on 3200n wires. Its limitations explicitly state it is not a Fiat-Shamir or PCS proof. This submission is the non-interactive VCVio lazy-ROM compilation with PoW grinding over arbitrary fields and a different 4096-wire per-layer sumcheck+opening verifier; it does not reuse #1162's proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/230",
+      "relationship": "Open PR #230 transfers the credited interactive counting bound for the 24-round schedule to a coin-space Fiat-Shamir game under a hypothesized interactive bound; it does not formalize a VCVio lazy ROM or a q-query adaptive adversary. This submission proves the ROM reduction from scratch for full executable keccak256, scoping the novelty claim to VCVio's lazy ROM."
+    }
+  ],
+  "research_direction": "Non-interactive Fiat-Shamir ROM soundness and grinding bounds for executable Keccak-256 GKR",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-unpacked-gkr-exact-adaptive-rounds.json",
+        "title": "An attained exact adaptive soundness error for an unpacked Keccak-f[1600] GKR verifier over every round count",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Inspired the unpacked quadratic-gate circuit and asymmetric single-opening GKR reduction; extended here to arbitrary finite fields, full keccak256 sponge execution, and non-interactive VCVio ROM compilation with PoW grinding.",
+        "priority_evidence": "Merged credited contribution in keccak-proving predating this submission."
+      },
+      {
+        "reference": "https://doi.org/10.1145/3313276.3316380",
+        "title": "Fiat-Shamir: From Practice to Theory",
+        "authors": [
+          "Ran Canetti",
+          "Yilei Chen",
+          "Justin Holmgren",
+          "Alex Lombardi",
+          "Guy N. Rothblum",
+          "Ron D. Rothblum",
+          "Daniel Wichs"
+        ],
+        "relationship": "Establishes the round-by-round soundness framework connecting interactive state predicates to non-interactive Fiat-Shamir soundness.",
+        "priority_evidence": "Published at STOC 2019."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Standardizes the 24-round Keccak-f[1600] permutation and sponge architecture realized by EthLib.Cryptography.Hash.Keccak.keccak256.",
+        "priority_evidence": "Published by NIST in August 2015."
+      }
+    ],
+    "discovery_basis": "Surveyed credited and open keccak-proving GKR records (including the just-merged #1162 segmented full-keccak256 interactive result, packed Annex C interactive layers, unpacked characteristic-two interactive soundness, open coin-space FS PR #230, and grinding records gkr-grind-allocation, annex-c-twelve-paid-grinds, and #766) and found no formalized non-interactive VCVio lazy-ROM Fiat-Shamir soundness theorem for full executable EthLib keccak256. Designed a field-agnostic width-4096 layered quadratic-gate circuit for pad10*1 plus 24-round Keccak-f[1600], an 8-fold plus 13-round-per-layer GKR verifier with RBR error <= 2, a transcript-bound VCVio random-oracle compiler with b-bit PoW checks, a query-cache potential induction, and explicit honest and bit-0-flip ROM provers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/fiat-shamir-keccak256-gkr-rom-soundness.json",
+    "reproduce": "pnp check research/submissions/fiat-shamir-keccak256-gkr-rom-soundness.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the field-agnostic quadratic-gate Keccak-256 circuit, GKR verifier, VCVio random-oracle Fiat-Shamir compiler with PoW grinding, state-restoration soundness reduction, exact completeness and false-digest attainment provers, and KoalaBear^5 / GF(2^128) instantiations, and formalized the complete proof in Lean 4.36.0 with AI assistance."
+  },
+  "limitations": "The statement (msg, d) treats the input message msg as public: the verifier constructs C msg with padded message blocks baked into the absorb layers rather than opening a committed private preimage via a PCS. Security is proved in the classical lazy Random Oracle Model (VCVio), not the Quantum Random Oracle Model (QROM) or against concrete hash instantiations. Proof-of-work grinding uses a uniform b-bit check on every round (yielding the uniform per-query bound eps = 2 / (|F| * 2^b) and reaching 2^(-128) at b = 39 for KoalaBear^5 or b = 65 for GF(2^128) under q + N <= 2^64); practical deployments often trade uniform per-round grinding for larger extension fields or variable per-round/final grinding schedules. The uniform soundness bound uses eps = 2 / (|F| * 2^b) (degree 2 for the 12 sumcheck rounds per layer, degree 1 for output-fold and opening rounds), whereas the explicit bit-0-flip prover attains exact per-query failure rate 1 / (|F| * 2^b) in round 0 (exact for degree-1 rounds and within a factor of 2 of the uniform bound). Finally, C is an unpacked 4096-wire, 7-layer-per-round quadratic-gate circuit rather than the packed leanVM Annex C Keccak circuit. The q-query ROM theorem is the formal object; \"state-restoration\" refers to its arbitrary transcript-prefix querying and cache-potential analysis, not a separately formalized restore game."
+}

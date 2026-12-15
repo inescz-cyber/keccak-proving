@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi checking by local constraints: width 3 impossible, width 4-5 exactly 1,600, width 6 exactly 960",
+  "claim": "Contribution.result proves the exact local-constraint width staircase for checking the Keccak chi layer. A local constraint is an arbitrary relation depending on at most w of the input/output bits of the layer -- a lookup table or custom gate of width w; constraints may cross rows, tables are arbitrary, and a system checks the layer when exactly the chi graph points (input rows X together with output rows chi(X)) satisfy every constraint. For n chi rows, in particular the 320-row Keccak-f[1600] layer: width at most three cannot check a nonempty layer at any constraint count whatsoever; width four or five needs exactly 5n constraints, 1,600 at n = 320, so widening the lookup from four bits to five buys nothing at all; width six needs exactly 3n constraints, 960 at n = 320, the first width at which any saving is possible. The lower bounds use witness points with x_i = y_i = 1 in a single row and every other bit zero, which lie off the graph because chi(e_i) also sets output bit i+3. A constraint excluding such a witness needs at least four coordinates in its row; at width at most five it excludes at most one witness in total, at width six at most two, and in both cases every witness it excludes lies in a single row, because witnesses in two rows would need at least four coordinates in each row. The per-row covering counts are therefore 5, 5 and 3, and the covering constraint sets are disjoint across rows, so cross-row constraints never help at width at most six. The constructions are the output-bit equations y_i = x_i xor ((not x_{i+1}) and x_{i+2}) at width four, and paired adjacent equations sharing their middle input bits at width six. The row exclusion facts are finite checks over the 1,024 coordinate sets of a row, formalized by kernel decide with no native_decide.",
+  "novelty": "Constraint counts for checking chi were known only along the rank-1 axis: exactly five quadratic GF(2) constraints per row, even with auxiliary witness bits. That leaves the width axis open -- what an arbitrary relation on w bits, a lookup table or custom gate, can check, whether cross-row constraints help, and where widening a lookup first saves checks. This theorem closes that axis up to width six with a sharp staircase: arbitrary tables cannot check chi at width three at any count, width five gains exactly nothing over width four (1,600 checks for the layer either way), and width six is the first saving, dropping to exactly 960. The obstacle is that a general local relation has no algebraic form to argue from; the witness points x_i = y_i = 1 force any excluding constraint to spend at least four coordinates in one row and cap how many witnesses one constraint can cover, which makes the covering counts per row disjoint and exact. Searches for local-constraint, constraint-locality, lookup-width and custom-gate chi results across open, closed and merged PRs found no width frontier; the nearest neighbours price rank-1 equations, linear-oracle answer bits, and multiplication gates for computing chi, each a different checker model.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #110: witnessed Keccak round states need exactly 38,400 rank-1 GF(2) constraints",
+      "relationship": "Exact count of quadratic rank-1 constraints, five per chi row, proved by exhaustive search over valid rank-1 constraints. Here constraints are arbitrary relations on w bits with the width itself priced: width three is impossible for any tables, width five gains nothing over four, and width six first saves, none of which the rank-1 model can express."
+    },
+    {
+      "reference": "keccak-proving PR #253: auxiliary witness bits do not reduce the chi row rank-1 constraint count",
+      "relationship": "Closes the auxiliary-variable case for rank-1 constraints. Here there are no auxiliary variables; instead the relation class is widened to arbitrary local tables and the width/count tradeoff is made exact up to width six, including cross-row constraints."
+    },
+    {
+      "reference": "keccak-proving PR #841: exact linear-oracle answer-bit budget for deterministic checking of all 24 Keccak chi layers",
+      "relationship": "Prices checking by GF(2)-linear functionals of a witness trace. Here the checker is local relations on input/output bits of one layer, a lookup/custom-gate model, and the frontier is in constraint width and count rather than answer bits."
+    },
+    {
+      "reference": "keccak-proving PR #814: Keccak chi layer over any field costs exactly five multiplications per row",
+      "relationship": "Multiplication cost of computing chi. Here the cost is checking the chi graph by local constraints, where the width threshold at four, the flat width-five step, and the width-six saving are the new quantities."
+    }
+  ],
+  "research_direction": "keccak: exact local-constraint / lookup width staircase for checking the chi layer -- constraint-checking cost frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph is checked by local constraints here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Rank-1 constraint counts price quadratic equations for checking chi at five per row, but lookup arguments and custom gates check arbitrary relations on w bits, and the width/count tradeoff was open: below which width is checking impossible for any tables, does width five save over four, and where does the first saving occur? The witness point with x_i = y_i = 1 in one row and zeros elsewhere is off the graph only because chi(e_i) also sets output bit i+3; excluding it forces a constraint to spend at least four coordinates in that row, and a finite check over row coordinate sets caps the witnesses one constraint can exclude at one for width at most five and two for width six, all in a single row. That gives exact per-row covering counts 5, 5, 3 with disjoint covering sets across rows, matched by output-bit equations and paired adjacent equations. Formalized in Lean with Mathlib-only imports, no sorry or native_decide, no credited dependencies. Duplication checked against open, closed and merged PRs for local-constraint, constraint-locality, lookup-width and custom-gate chi results; distinct from rank-1 constraint counts, linear-oracle checking, and multiplication-gate frontiers."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-local-constraint-width-staircase.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-local-constraint-width-staircase.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, witness-point covering lower bound and width staircase, paired-equation construction, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is one chi layer (n rows, in particular the 320-row Keccak-f[1600] layer) checked by local relations on input/output bits with no auxiliary witness variables; widths above six, auxiliary variables, randomized checking, and the linear theta-rho-pi-iota layers are not priced here. The width-six construction pairs adjacent output equations; whether width seven saves further is left open by this statement."
+}

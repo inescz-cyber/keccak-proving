@@ -1,0 +1,43 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact challenge set where line folding of two Boolean chi rows commutes with the multilinear chi gate: {0,1}, {0,1,1/2}, or all of K",
+  "research_direction": "Soundness-backed leanVM Keccak-GKR / sumcheck reductions: exact bad-challenge sets for line folding through the chi gate",
+  "claim": "Secant.table: over any field K with 2 != 0, for any index type I and Boolean 5-bit chi rows x i, y i, let pass t x y say that for every cyclic position, the multilinear chi gate g(a,b,c) = a + (1-2a)(1-b)c evaluated on the line interpolations x + t(y-x) equals the interpolation of the two gate outputs. Then (for all i, pass t (x i) (y i)) iff t = 0, or t = 1, or every row pair is safe (each changed position has its successor unchanged, and a change two positions later forces the successor bit of x to be 1), or 2t = 1 and every row pair is safe or special (one row constant b, the other constant not b). Secant.sharp: the all-false/all-true pair passes exactly at t in {0, 1, 1/2}. So for fixed Boolean endpoints the passing set has size q (safe pairs), 3, or 2, and all three cases occur; a verifier that rejects at 0, 1, 1/2 sees no accidental agreement for q > 3.",
+  "novelty": "Screened keccak-proving PR titles through #852. #848 corrects relaxed quadratic folding and extracts from three challenges; #754 and #761 analyze adaptive sumcheck discrepancies; #832 table order. None identifies the exact set of challenges at which the direct cubic chi fold of two Boolean traces agrees with the folded outputs, nor the constant-flip rows that realize the third root t = 1/2. The proof factors the residual by t(t-1), propagates a changed adjacent pair around the odd 5-cycle to force a full flip, and then forces 2t = 1.",
+  "limitations": "Fixed Boolean endpoints only; no endpoint authentication and no end-to-end GKR soundness claim. Over the three-element field the exceptional case passes everywhere as a function.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/848",
+      "relationship": "Relaxed quadratic folding with three-challenge extraction; this classifies exact agreement of the cubic chi fold."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/754",
+      "relationship": "Adaptive sumcheck discrepancy analysis; different object (bad-challenge sets of the chi gate fold)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/761",
+      "relationship": "Sumcheck discrepancy bounds; this gives the exact passing set per row pair."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Asked at which challenges line folding of two Boolean chi traces commutes with the multilinear chi gate; classified it by factoring the residual and propagating around the 5-cycle, and screened keccak-proving PR titles through #852."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with AI assistance, stated and proved the classification in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-chi-fold-exact-challenge-set.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-chi-fold-exact-challenge-set.json --lean"
+  }
+}

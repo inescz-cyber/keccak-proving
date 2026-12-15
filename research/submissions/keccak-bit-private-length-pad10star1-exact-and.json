@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Bit-oriented private-length pad10*1 costs exactly r-2 AND gates at rate r: 1,086 for Keccak-256",
+  "claim": "For a Keccak sponge rate of r = n + 2 bits, consider one-block pad10*1 absorption of a bit string whose length l is private, 0 <= l <= n, so the two pad ones fit in the block. The circuit inputs are the n unary length-selector bits t_i = [i < l] and an arbitrary n-bit message register M whose bits at or beyond the length are unconstrained and must be masked out. The output is the full (n+2)-bit padded rate block: bit i < n is M_i if i < l, 1 if i = l, and 0 if i > l; bit n is 1 exactly when l = n; bit n+1 is 1. A representation with m gates lists m sequential AND gates, each the AND of two affine forms in the inputs and previous gate bits, with every output bit an affine form in the inputs and gate bits, correct at every valid selector pattern and every message register. The theorem BitPad.main proves such a representation exists if and only if n <= m, for every n and m: the exact AND cost of bit-oriented private-length pad10*1 is r - 2 gates. In particular it is exactly 1,086 gates at the Keccak-256 / SHAKE256 rate r = 1088, exactly 574 at the SHA3-512 rate r = 576, and exactly 1,342 at the SHAKE128 rate r = 1344, and no circuit with one gate fewer exists at any of these rates. The construction masks each message bit with its selector bit, M_i AND t_i, and reads the pad ones off affinely from the selector. The lower bound extracts, for each i, the second finite difference in the length step l = i to i+1 and the message bit M_i: this kills every affine readout part and isolates the i-th masked bit, so the n-by-n identity matrix factors through the m gate bits and pivot elimination forces m >= n, with no assumption on gate sharing, depth, or operand form beyond sequential ANDs of affine forms.",
+  "novelty": "Credited private-length padding work is byte-oriented: #813 prices the 136-byte Keccak-256 block at exactly 1,080 gates with a 135-bit byte selector, #820 prices deriving that byte selector from a binary byte length, and open #843 extends the byte model to several blocks. Keccak absorption is however defined on bit strings, and delimited suffixes make the effective absorbed length bit-granular, so the byte model does not price masking at bit granularity: a bit length can end inside a byte, where six further message bits beyond the last full byte must be masked and the first pad one can sit at any of the 1,087 positions of the rate block. This result settles that bit-oriented cost exactly at every rate, r - 2 gates iff, including the boundary l = r - 2 where the two pad ones occupy the last two rate bits and the selector affine readout of the pad position changes form. The lower bound is against arbitrary sequential AND circuits with affine readout, so gate sharing between masking different positions cannot save a single gate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/813",
+      "relationship": "Credited exact 1,080-AND cost of byte-oriented private-length pad10*1 for one-block Keccak-256 with a unary byte selector. The present result is the bit-oriented model at every rate, where the length ends inside a byte and the exact cost is r - 2 (1,086 at rate 1088)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/820",
+      "relationship": "Credited exact 127-AND derivation of the unary byte selector from a binary byte length, closing a gap in #813. Here the unary bit selector is given as input and the masking layer itself is priced exactly; deriving the bit selector is not claimed."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/843",
+      "relationship": "Open multi-block byte-oriented private-length pad10*1 and general binary selector frontiers. Distinct granularity and scope: one block, bit length, every rate, exact iff."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/915",
+      "relationship": "Credited delimited-suffix domain-separation frontier for pad10*1 encoding. That characterizes injectivity of the padded encoding; the present result prices the AND circuit that computes the padded block at private bit length."
+    }
+  ],
+  "research_direction": "Exact AND-gate cost of one-block pad10*1 absorption at private bit length, for every Keccak rate.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Byte-oriented private-length padding is priced exactly in credited work, but Keccak pad10*1 is defined for bit strings and a private bit length forces masking inside the final byte. Writing the padded block as masked message bits plus selector-affine pad ones suggests one AND per masked bit; the second finite difference in length and message bit isolates each masked bit and kills affine readout, giving an identity factorization through the gate bits that forces one gate per masked bit. Compared against credited and open titles for pad10*1, private length, selector and unary; no bit-oriented private-length padding cost exists.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/813",
+        "title": "Exact AND cost of private-length pad10*1 for one-block Keccak-256: 1,080 gates iff with a unary length selector",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the byte-oriented private-length padding cost that the bit-oriented model extends to bit granularity and every rate.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact r - 2 AND-gate cost of bit-oriented private-length pad10*1 at every rate (1,086 for Keccak-256, 574 for SHA3-512, 1,342 for SHAKE128) as an iff against arbitrary sequential AND circuits with affine readout, in Lean 4.36.0 with no imports and axioms propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E"
+  },
+  "limitations": "The model is one block with the unary bit-length selector given as circuit inputs and correctness required at valid selector patterns for arbitrary message-register bits. It does not price deriving the selector from a binary bit length, enforcing selector validity, multi-block private-length absorption, joint optimization of the padding layer with the permutation, or digest-only computation. Gates are sequential ANDs of affine forms in the inputs and previous gate bits with affine readout.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-bit-private-length-pad10star1-exact-and.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

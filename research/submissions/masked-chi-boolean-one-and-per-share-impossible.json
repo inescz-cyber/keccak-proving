@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Boolean non-complete masked Keccak chi: one AND per output share impossible, four gates per position suffice",
+  "claim": "MaskedChiBoolean.result settles the Boolean (GF(2)) case left open by the credited field result on non-complete three-share masked Keccak chi (exactly 15 field multiplications per row over fields with more than two elements, only the 15-per-row lower bound over GF(2)). For any family of chi rows whose entries are three additive GF(2) shares, a non-complete masking (output share t at every row and position functionally independent of every share-t input, the three output shares summing to the chi output X_i + X_{i+2} + X_{i+1} X_{i+2}) cannot have every output share given by an affine term plus a single product of two affine forms in the shares it may see: one AND gate per output share, 15 per row, is impossible over GF(2), in contrast to every larger field. The obstruction is the Pluecker relation for the polar second-difference forms at the adjacent pair (i+1,i+2): the cross polar values are 1, the same-side polar values are 0, so the two diagonal polar values of each output share multiply to 1 and hence both equal 1, while across the three shares the diagonal polar values at a fixed share index must sum to the chi value 1 with the matching share contributing 0, a contradiction. Conversely an explicit non-complete Boolean masking is given with four AND gates per chi position (20 per row, 6400 for the 320-row Keccak-f[1600] chi layer): with A_s, B_s the shares at positions i+1, i+2, the gates are (A_1+A_2)(B_1+B_2), A_0(B_0+B_2), A_2 B_0 and (A_0+A_1+A_2)(B_0+B_1+B_2), and the three output shares are affine combinations of these gates plus linear terms, each functionally independent of its own share index and summing to chi. So the Boolean frontier lies strictly above the field value 15 per row and at most 20 per row.",
+  "novelty": "The credited non-complete masked chi result proves exactly 15n field multiplications over every field with more than two elements via diagonal-splitting coefficients a, -a/(1-a), 1/(1-a) with a outside {0,1}, and states in its limitations that over GF(2) only the 15n lower bound is claimed and the exact Boolean AND cost remains open. This bundle closes the first half of that gap: the field construction's one-gate-per-output-share form is impossible over GF(2) for every non-complete masking, by a Pluecker/polar-form obstruction that has no analogue over larger fields, and an explicit shared-gate Boolean masking attains four AND gates per position. Searches on 2026-12-13 for masked chi Boolean AND cost, non-complete masking Boolean chi and three-share chi Boolean across open, closed and merged PRs found no Boolean gate frontier; nearest neighbours are the credited field frontier, the open share-threshold result (three shares necessary and sufficient, no gate count), and masked-readout pricing, each a different quantity.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution: non-complete three-share masked Keccak chi layer costs exactly 15 field multiplications per row (keccak-masked-chi-noncomplete-exact-fifteen-per-row)",
+      "relationship": "Proves the exact field frontier 15 per row for fields with more than two elements and states the GF(2) Boolean AND cost is open with only the 15-per-row lower bound; this bundle proves one AND per output share is impossible over GF(2) and gives a 20-per-row Boolean construction."
+    },
+    {
+      "reference": "FIPS 202, Keccak-f[1600] chi step (Section 3.2.4)",
+      "relationship": "Defines the chi row map whose GF(2) form X_i + X_{i+2} + X_{i+1} X_{i+2} is secret-shared here."
+    },
+    {
+      "reference": "Threshold implementations / non-completeness condition for masked S-boxes (Nikova, Rechberger, Rijmen)",
+      "relationship": "Output share t must not depend on input share t; this is the non-completeness hypothesis formalized for the three-share chi layer."
+    }
+  ],
+  "research_direction": "Exact Boolean AND complexity of non-complete masked Keccak chi layers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Took the GF(2) limitation of the credited field masked-chi frontier, derived the polar second-difference values at the adjacent pair, applied the Pluecker relation to force both diagonal polar values of each output share to 1, contradicting their cross-share sum; then found a four-gate-per-position shared construction by assigning one diagonal split to a rank-one share and sharing the total product gate. Compared against open and credited track titles on 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/masked-chi-boolean-one-and-per-share-impossible.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/masked-chi-boolean-one-and-per-share-impossible.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The Boolean impossibility and construction close the GF(2) limitation of the credited field masked-chi result cited in prior art."
+  },
+  "limitations": "The impossibility rules out maskings where every output share is an affine term plus a single product of affine forms in the shares that share may see (one AND gate per output share); it does not by itself determine the exact Boolean minimum, which this bundle brackets between 16 and 20 AND gates per row (the credited 15-per-row lower bound plus impossibility of 15, and the explicit 20-per-row construction with arbitrary gate sharing). Non-completeness is functional independence of each output share from its share index; uniformity of output shares, randomness, glitch and probing security beyond non-completeness, and the linear theta-rho-pi-iota layers are not priced. The chi row is transcribed in GF(2) share form rather than imported from EthLib."
+}

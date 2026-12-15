@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Three Keccak-f[1600] rounds: degree 16 for every separated pair of output bits",
+  "claim": "For lanes (x,y),(a,b) with y different from b or x-a equal to 2 or 3 modulo five, there is one linear 16-variable input restriction on which the product of the two output bits has odd truth-table weight for every pair of bit offsets and every triple of EthLib indices. Thus the product has degree at least 16: the full monomial survives. The same restriction works for all the indices and offsets simultaneously.",
+  "novelty": "An octic lower bound for individual coordinates does not show their products attain degree 16: overlapping factors can kill the full term. Three lane assignments and translation covariance cover every separated pair. The proof discards lower degrees before bit packing and justifies that discarded errors vanish in the cube sum.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #671 and three-round-octic-certificates",
+      "relationship": "These address individual coordinates or linear tests, not uniform maximal degree of specified quadratic readouts."
+    },
+    {
+      "reference": "keccak-proving #564 and #509",
+      "relationship": "Four-stage mask degree and three-stage gate counts are different invariants. Neither is asserted as a new gate bound here."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-three-joint-degree-sixteen.json",
+    "reproduce": "Check Joint.joint16 in the pinned Lean 4.36 Policy v7 environment with all six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted witness search, degree filtration, translation argument and Lean proof."
+  },
+  "limitations": "This is a joint algebraic-degree bound, not an improvement to unrestricted AND counts. It excludes identical and adjacent lanes in the same row and makes no claim for the full permutation.",
+  "research_direction": "I-B: multi-stage Keccak joint algebraic degree",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched lane-constant cubes in the top homogeneous approximation and proved the resulting parity identities directly against EthLib."
+  }
+}

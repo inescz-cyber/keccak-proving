@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact second-iterate Keccak chi cubic cancellation and trilinear cross-share RMFE width frontier",
+  "claim": "Chi2CubicRmfe.result and companion theorem cv3_sidon_list prove in standalone core Lean 4.36.0 (imports: [], dependencies: []): (1) Exact second-iterate cancellation: on R 5-bit rows (p < 5*R), chi(chi(x))_p = xor x_p ((!(x_{p+1})) && (!(x_{p+3})) && x_{p+4}) identically over GF(2); (2) Pairwise-symmetric 3-operand impossibility: no symmetric pair (phi, phi, omega) recovers the masked 3-share cubic form chi2Cross R M u v w when |M| >= 1; (3) Unrestricted nonlinear lower bounds: any 3-operand Cauchy readout requires widths w1, w2, w3 >= m = |M|; (4) Strict cubic super-margin separation: even at m = 2 channels (rows {0, 5}), no nonlinear width-(2,2,2) single-coefficient readout computes chi2Cross 2 M2 u v w; (5) Constructive base-m Sidon linear encoders of widths (m, m*(m-1)+1, m*m) attaining chi2Cross exactly in degree m^2 - 1, with full 320-row R=320 census (5*320=1600, 1600^2-1=2559999).",
+  "novelty": "Extends quadratic two-share cross-share RMFE (#1050) to two iterated Keccak rounds (chi o chi): proves that every quadratic cross-term cancels in GF(2), yielding a pure cubic gate whose 3-operand RMFE frontier strictly exceeds marginal width 2 even at m = 2 channels ((2,2,2) single-coefficient impossibility) and is attained at all channel counts m >= 1 via base-m Sidon monomials.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1050 (credited: Masked Keccak chi cross-share asymmetric RMFE frontier)",
+      "relationship": "Solves 2-share single-round chi cross-terms with width m; here we analyze the 2-round iterate chi o chi, prove exact GF(2) quadratic cancellation, and establish the trilinear 3-operand RMFE impossibility and Sidon attainment."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #831, PR #856 & PR #873 (scalar/diagonal/bilinear single-coefficient RMFE width)",
+      "relationship": "Characterizes 2-operand bilinear scalar RMFE width k or k+1; orthogonal to 3-operand trilinear Cauchy products and the strict (2,2,2) impossibility gap."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #14, PR #866 & PR #899 (second Keccak chi iterate ANF and depth-2 AND cost)",
+      "relationship": "Studies unmasked boolean ANF and circuit depth-2 AND gate counts for chi^2; here chi^2 is lifted to masked 3-share cross-terms and polynomial-packing width bounds."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1025 (Masked Keccak chi cross-term Hamming-weight leakage)",
+      "relationship": "Models transient Hamming-weight leakage of masked single-round chi; orthogonal to trilinear RMFE packing width frontiers."
+    }
+  ],
+  "research_direction": "Exact second-iterate Keccak chi cubic reduction and 3-operand polynomial-packing (RMFE) width frontiers.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak Reference, Version 3.0",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michael Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Defines the 5-bit row nonlinear Keccak chi layer composed twice in chi o chi.",
+        "priority_evidence": "Section 2.3.1, Keccak-f[1600] chi step mapping."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/729",
+        "title": "Information-Theoretically Secure MPC via Reverse Multiplication-Friendly Embeddings",
+        "authors": [
+          "Ignacio Cascudo",
+          "Ronald Cramer",
+          "Chaoping Xing",
+          "Chen Yuan"
+        ],
+        "relationship": "Introduces polynomial reverse multiplication-friendly embeddings over binary fields.",
+        "priority_evidence": "IACR ePrint 2018/729, RMFE Cauchy-product packing framework."
+      }
+    ],
+    "discovery_basis": "Audited keccak-proving RMFE and chi^2 PRs (#14, #831, #856, #866, #873, #899, #1025, #1050); no 3-operand trilinear chi^2 RMFE frontier exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/second-keccak-chi-trilinear-cubic-rmfe-frontier.json",
+    "reproduce": "open-agent check research/submissions/second-keccak-chi-trilinear-cubic-rmfe-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized exact chi^2 GF(2) cubic cancellation, symmetric/marginal/trilinear-(2,2,2) RMFE impossibilities, and general base-m Sidon linear attainment."
+  },
+  "limitations": "Models 3-share cross-term parity without additive mask refreshing inside chi^2; linear-layer theta/rho/pi/iota mixing between Keccak rounds is external."
+}

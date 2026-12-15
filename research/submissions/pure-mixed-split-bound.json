@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Pure/mixed decomposition: silent-place excess over CRT split is at most the mixed words",
+  "claim": "General structural theorem for silent places in pr-34's linked-CRT framework, kernel-verified in self-contained core Lean (no imports, axioms propext only). For squarefree g=q_1...q_r call a word pure at i if w=h_i*u with h_i=g/q_i (diagonal survives in exactly one component) and mixed if it survives in at least two. (1) Transport: component masks nu_j(p)=mu_j(h_i^2 p) satisfy exactly the same decoder equations on reduced component products u_s*u_t mod q_i as mu_j does on w_s*w_t mod g, so pure words at i form a silent place at q_i and p_i<=a_max(q_i) once component maxima are supplied. Proof is the identity h_i^2*(u_s*u_t mod q_i) differs from w_s*w_t by a multiple of g*h_i, formalized over an abstract commutative ring with explicit hypotheses (mod-2 additivity of masks, vanishing on g-multiples). (2) Counting: a=sum p_i+m gives a<=sum A_i+m for component bounds A_i>=p_i: excess over the CRT split sum is at most the number m of mixed words; a pure set never beats split. (3) Mixed-impossible regime: if 2n-2a is below the sum of the two smallest component degrees, the annihilator bound (pr-68, cited) leaves no room for a mixed word, so m=0 and split dominance holds; for r=2 this is a>(n+1)/2, i.e. 2a>=n+2. (4) Sharp annihilator boundary by decide: at irreducible quintic g=37, words 1,5,8 with masks 21,16,2 are a valid silent place (a=3,n=5) yet every gcd(w,g)=1, so the filter deg gcd>=2a-n is unsound at 2a-n=1.",
+  "novelty": "Not another (arity,degree) slice: this is the general mechanism behind superadditivity. Credited catalogs (pr-52 to degree 8, pr-58/65, degree-12 note, our pr-552 (7,11)) observe empirically that beating the prime-power split sum only happens with a rational factor; no credited or open result found in the live survey (242 credited submissions, 225+ open PRs) proves a pure/mixed decomposition, the h^2 mask transport, or the excess<=mixed bound. It explains why cap-attaining witnesses at composite types are inert for width-51 when they clash with centers, and gives a reusable search pruning principle: pure words reduce to component catalogs, only mixed words can create excess, and annihilator forces mixed words to miss large degree at high arity. Exact-catalog evidence (n<=10, 664 rows, Python): excess over split in 217 cases, always with x or x+1 dividing g, rational-free excess 0; pure counts never exceeded component maxima on 311 squarefree witness rows. Full rational-free split dominance remains a conjecture and is not claimed.",
+  "prior_art": [
+    {
+      "reference": "Native record pr-52 (credited): silent catalog to degree 8, decoder criterion, transfer lemma",
+      "relationship": "Decoder criterion and silent-place definition used here; pr-52 observed superadditivity only from rational factors but gave no general decomposition."
+    },
+    {
+      "reference": "Native records pr-58 and pr-65 (credited): silent catalogs to degrees 9 and 10, type lemma",
+      "relationship": "Type/representative framework and split-sum comparisons this theorem explains structurally."
+    },
+    {
+      "reference": "Native record pr-68 / center-search-10-11 (credited): annihilator bound dim ker >= 2a-1-n",
+      "relationship": "Annihilator bound cited as input for the mixed-impossible regime; this submission adds the sharp boundary counterexample at 2a-n=1, not the bound itself."
+    },
+    {
+      "reference": "Credited silent-711-places (PR #552, ours) and rejected PR #618 (9,14)",
+      "relationship": "Finite witnesses whose split-beating types all contain rational factors; #618 was rejected as a parameter slice, motivating this general theorem instead of another slice."
+    },
+    {
+      "reference": "Credited degree12-silent-7-12 note (PR #157): (7,12) place, (8,12) exclusions",
+      "relationship": "Degree-12 frontier where split dominance was verified case-by-case; Corollary regime proves r=2 split dominance for a>(n+1)/2 in general."
+    }
+  ],
+  "research_direction": "Linked-CRT silent places: general split-dominance structure (Challenge I-C).",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/552",
+        "title": "Silent (7,11) places exist: kernel-verified witnesses for the 19 arity-7 degree-11 types",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited witnesses; all split-beating types contain rational factors, the phenomenon decomposed here.",
+        "priority_evidence": "Merged on research branch 2026-12-11, credited 475 points."
+      }
+    ],
+    "discovery_basis": "Surveyed live research tree and open PRs 2026-12-12 after PR #618 merit rejection (slice verdict); exact Python catalog analysis n<=10 (664 rows) showed excess over split only with rational factor and pure counts within component maxima; transport identity derived and Python-checked, boundary counterexample verified in Python before Lean formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/pure-mixed-split-bound.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/pure-mixed-split-bound.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Pure/mixed decomposition and h^2 mask-transport proof, exact-catalog Python analysis (n<=10), sharp-boundary counterexample, and self-contained core Lean formalization (abstract transport, counting, mixed-impossible arithmetic, decide boundary check; axioms propext only). An agent session performed analysis, verification, and drafting.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Component maxima a_max(q_i) and the annihilator bound (pr-68) are cited inputs, not reproved; transport is formalized over an abstract commutative ring with explicit mask hypotheses whose GF(2)[x] instantiation is described in the source header. Full rational-free split dominance and 2a<=n+r remain conjectures, not claimed. No width-51 or d*(32) improvement is claimed; this is the structural obstruction mechanism, not a packing construction."
+}

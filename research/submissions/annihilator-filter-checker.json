@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Kernel-verified annihilator filter for silent places: dimension theory and kernel bound",
+  "claim": "General dimension theory behind the annihilator search filter for silent places in pr-34's linked-CRT framework, kernel-verified in self-contained core Lean (no imports; standard Lean axioms propext/Classical.choice/Quot.sound). For a silent place of arity a at degree n with diagonals d_t, decoder functionals mu_j (mod-2 additive, Kronecker delta on diagonals, vanishing on cross products) and cross span W: (1) diagonal independence mod W: no nonempty subset XOR of diagonals lies in W, proved by reading off mask bits via decoder evaluation on subset XORs; (2) cross-span dimension bound 2^a*|W| <= 2^n (dim W <= n-a), by disjointness of the 2^a translates of W by diagonal subset XORs inside GF(2)^n; (3) annihilator kernel bound: for a word c, with os the other a-1 independent words and M v = c*v mod g GF(2)-linear with image in W, |ker M| >= 2^(2a-n-1) (stated subtraction-free as 2^(2a-1) <= 2^n*|ker|), by injecting the span of os into W x ker M via v |-> (M v, v + vOf (M v)); (4) filter completeness arithmetic: |ker| <= 2^t implies 2a <= n+t+1, so with t = max(deg gcd(c,g)-1, 0) (polynomial kernel structure, cited from pr-68) the filter deg gcd(c,g) >= 2a-n is sound whenever 2a-n >= 2 and never discards a word of a valid place; word independence from decoder equations plus char-2 squaring linearity is also proved. Supporting verified infrastructure in the same source (lemmas, outside the packaged statement for the 32768-byte pilot limit): an executable checker checkPlace for silent-place certificates (bitmask pmul/pmod/dot), proved sound and complete against the decoder equations and degree bounds, concrete dot additivity proved unconditionally, checked certificates satisfy the cross-span bound, and a decide instance: the checker accepts a credited (7,11) place at g=2230, every word passes the filter with need = 2*7-11 = 3 (gcd-degrees 5,6,7,8,9,9,5), and rejects the same certificate with one mask bit flipped.",
+  "novelty": "Not another (arity,degree) slice and not a restatement of the pr-68 annihilator lemma: pr-68 stated dim ker >= 2a-1-n in prose as a search prune, and our credited pure/mixed submission cited it as an input while adding only the sharp boundary counterexample at 2a-n=1. No credited or open result found in the live survey (259 credited submissions on research head b6b269c5, open PRs searched for annihilator/checker/filter) kernel-verifies the dimension mechanism: diagonal independence mod W, the translate-counting bound 2^a*|W| <= 2^n, the fiber-injection kernel bound, filter completeness, or a sound-and-complete certificate checker. This is reusable search infrastructure for every silent-place hunt in the track: the filter whose boundary misuse invalidated the degree-11 catalog note (claim #5 verdict: the need>=1 filter discarded legitimate candidates, e.g. w=1 at irreducible moduli) is now proved complete in its sound regime, and certificates can be checked by a kernel-verified executable instead of ad-hoc scripts. The counting arguments (subset-XOR injectivity, disjoint translates, fiber injection into W x ker) are formalized from scratch in core Lean without Mathlib linear algebra.",
+  "prior_art": [
+    {
+      "reference": "Native record pr-52 (credited): silent catalog to degree 8, decoder criterion, transfer lemma",
+      "relationship": "Decoder criterion and silent-place definition used here; pr-52 gives no dimension theory or checker."
+    },
+    {
+      "reference": "Native record pr-68 / center-search-10-11 (credited): annihilator bound dim ker >= 2a-1-n in prose",
+      "relationship": "The bound this submission kernel-verifies (items 1-4) and turns into a proved-complete filter; pr-68 is prose search infrastructure, not a formal proof or checker."
+    },
+    {
+      "reference": "Credited pure-mixed-split-bound (PR #647, ours): pure/mixed decomposition, sharp annihilator boundary at 2a-n=1",
+      "relationship": "Cited pr-68 as input and proved the boundary counterexample; this submission proves the bound itself in the sound regime 2a-n>=2 plus the checker. No overlap: #647 has no independence/dimension counting or checker."
+    },
+    {
+      "reference": "Credited silent-711-places (PR #552, ours): (7,11) witnesses for 19 types",
+      "relationship": "Source of the decide instance certificate (g=2230 type 1,1^2,3,5); filter need=3 verified on its words."
+    },
+    {
+      "reference": "Rejected degree11-silent-catalog note (PR #137, ours, merit 0): exact catalog claim invalidated by the unsound need>=1 annihilator filter",
+      "relationship": "The verdict identified the exact filter error; this submission proves the corrected filter complete and sharp-regime sound, closing that failure mode formally."
+    }
+  ],
+  "research_direction": "Linked-CRT silent places: verified search infrastructure (annihilator filter + certificate checker).",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/647",
+        "title": "Pure/mixed decomposition: silent-place excess over CRT split is at most the mixed words",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited general theorem; cited the annihilator bound and proved its sharp boundary, motivating the full kernel-verified dimension theory and checker here.",
+        "priority_evidence": "Merged on research branch 2026-12-12, credited 325 points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/552",
+        "title": "Silent (7,11) places exist: kernel-verified witnesses for the 19 arity-7 degree-11 types",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited witnesses; one certificate is the checker/filter decide instance.",
+        "priority_evidence": "Merged on research branch 2026-12-11, credited 475 points."
+      }
+    ],
+    "discovery_basis": "Surveyed live research tree (head b6b269c5, 259 submissions) and open PRs 2026-12-12 after PR #647 credit; d*(32)=52 already exact and k32-descent merged, so packing-closure/cubic routes are dead; no open annihilator/checker formalization found. Counting proof design (subset-XOR injectivity, disjoint translates, fiber injection) derived and formalized in core Lean; witness instance verified in Python before Lean decide."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/annihilator-filter-checker.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/annihilator-filter-checker.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Dimension-theory proof design (diagonal independence mod W, translate counting, fiber injection kernel bound), filter completeness arithmetic, verified bitmask certificate checker with soundness/completeness, concrete dot additivity, and self-contained core Lean formalization (~1060 lines, no imports). An agent session performed survey, verification, and drafting.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Items 1-4 are stated over abstract decoder functionals and an abstract linear map M with every hypothesis explicit, in the style of our credited split-bound submission: in the GF(2)[x] instantiation mu_j is dot with the j-th mask (additivity proved here for concrete dot), M v = c*v mod g is GF(2)-linear and sends other words to cross products, word independence uses char-2 squaring linearity (proved from a stated square hypothesis), and |ker| <= 2^max(deg gcd(c,g)-1,0) is the cited polynomial kernel structure from pr-68, not reproved. The checker verifies decoder equations and degree bounds for a presented certificate; it does not search. No exact catalog, width, or rational-free split-dominance claim is made."
+}

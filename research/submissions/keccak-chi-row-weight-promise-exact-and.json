@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer under a row-weight promise: exactly five ANDs per row at weights two and three, none otherwise",
+  "claim": "Wp.result proves, in core Lean 4.36.0 with imports [], the exact unrestricted XOR-AND complexity of the Keccak chi layer under a per-row Hamming-weight promise. For n five-bit chi rows, a promised row weight w, and every budget m, a circuit whose gates are ANDs of wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows free), and whose output wires agree with every chi bit x_i xor ((not x_{i+1}) and x_{i+2}) on all states whose every row has weight exactly w, exists if and only if w in {2,3} implies 5*n <= m. Thus at row weights two and three the promise saves nothing: the full 320-row Keccak-f[1600] chi layer still costs exactly 1,600 AND gates even when every row is promised to have only two (or three) set bits. At every other weight the layer is affine on the promise and costs no AND gates at all: weight one gives y_i = x_i xor x_{i+2}, weight four gives y_i = 1 xor x_i xor x_{i+1}, and weights zero and five are constant. The threshold is sharp in both directions.",
+  "novelty": "The exact AND frontier of the chi layer under a Hamming-weight promise is not in the credited records. Credited records price the unrestricted layer (exactly five ANDs per row), chi readout on affine families of states, masked readout, and gated variants; none prices a nonlinear promise set. The weight promise is the natural sparse/dense restriction for a chi row, and a priori a weight-two row might be expected to be cheaper since only ten of thirty-two row states occur. The theorem shows it is not: second-difference probes whose four corners all lie inside the weight-two (resp. weight-three) promise set isolate every chi output, so the full five-per-row lower bound survives arbitrary depth and cross-row sharing, while weights one and four collapse to explicit affine formulas. This is a sharp promise threshold, not a readout combination, census, or parameter upgrade of a credited result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/chi-layer-exact-and-bijective.json",
+      "relationship": "Unrestricted full chi layer at exactly 1,600 AND gates; here the same frontier is shown to persist under the nonlinear row-weight-two and row-weight-three promises, and to collapse to zero at all other weights."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-affine-family-exact-and-frontier.json",
+      "relationship": "Chi readout on an affine family of states with unknown differences; the weight promise is a nonlinear restriction, not an affine family, and its exact frontier is a weight dichotomy rather than a dimension formula."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/masked-keccak-chi-readout-exact-gates.json",
+      "relationship": "Masked chi readout at exactly one AND per selected output; masking selects outputs, whereas the weight promise restricts inputs and leaves all outputs required."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND multiplicative circuit complexity under input promises and sparse-state restrictions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the credited submission ledger on the research branch (382 records), the bricks index (weight promise chi, sparse chi exact AND, low weight chi gates, hamming weight chi layer cost queries, all zero matches), and GitHub open and merged pull requests (weight promise chi, sparse chi AND, low-weight chi queries) before choosing the target. No credited, brick, or open record prices the chi layer under a row-weight promise. The lower bound uses second-difference probes with all four corners inside the promise set; the upper bounds are the standard five products per row at weights two and three and explicit affine formulas at the remaining weights, formalized in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-row-weight-promise-exact-and.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem Wp.result. Then run pnp format on both JSON files and pnp check research/submissions/keccak-chi-row-weight-promise-exact-and.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the row-weight promise frontier after ledger, bricks, and open-PR deduplication, found the weight-two/three versus affine dichotomy and the in-promise second-difference probes isolating every chi output, and formalized both directions in core Lean 4.36.0 with no imports."
+  },
+  "limitations": "The model counts binary AND gates with XOR, NOT, constants and fanout free, at arbitrary multiplicative depth, for n chi rows each promised to have Hamming weight exactly w; correctness is required only on promised states, and output wires may differ from chi off the promise. The theorem prices the chi layer alone under this promise, not theta/rho/pi/iota, XOR gates, depth, or prover wall-clock speed, and it does not price promises on the whole 1,600-bit state weight rather than per-row weight."
+}

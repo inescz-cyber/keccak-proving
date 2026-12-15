@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact diagonal RMFE width is k at every channel count: same-operand square recovery against arbitrary encoder and decoder",
+  "claim": "Fix a channel count k and width d. There exist an encoder emb from F_2^k to binary polynomials supported below d and a decoder proj recovering u from the unreduced same-operand product emb u * emb u for every u, if and only if k <= d. The lower bound holds against arbitrary (not only linear) encoders and decoders by injectivity of emb and counting coefficient vectors. The construction emb u = sum_i monomial i (u i) with proj reading coefficient 2i works by the characteristic-2 Freshman's dream, since (emb u)^2 = sum_i monomial (2i) (u i). Hence the entire width overhead of full two-operand PolyRMFE (50 <= d*(32) <= 52) is cross-operand terms; the diagonal is free.",
+  "novelty": "Credited RMFE work prices recovering all k coordinatewise products of two distinct operands, and the scalar-readout laws credited 2026-12-13 (#831 dot product, #856 single coefficient) price one-bit readouts. This is the vector diagonal law: all k coordinates recovered, but from the same operand squared, exact width k at every k simultaneously against arbitrary encoder/decoder. Title/body search on 2026-12-13 for diagonal RMFE and squaring RMFE found no credited or open statement of this law; nearest neighbours are the scalar series.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+      "relationship": "Credited exact scalar-readout RMFE width k (dot product from two coefficients, arbitrary encoder/decoder). Scalar output; does not state the vector diagonal same-operand law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/856",
+      "relationship": "Credited exact single-coefficient scalar RMFE parity width. One-bit readout; not all-coordinate diagonal recovery."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+      "relationship": "Credited exact coefficient width 52 for 32 binary polynomial product channels, two distinct operands. Contrasts with diagonal width 32 at k=32."
+    }
+  ],
+  "research_direction": "Exact diagonal binary polynomial packing width law: arbitrary-encoder injectivity lower bound and Frobenius construction at every k.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+        "title": "Exact scalar-readout RMFE width is k at every channel count",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Scalar analogue credited 2026-12-13; extended here to vector diagonal recovery.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched keccak-proving open/credited PRs on 2026-12-13 for diagonal RMFE, Frobenius RMFE and squaring RMFE. No diagonal vector width law found; adjacent credited work is scalar readout (#831, #856) and two-operand exact widths (#355)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/diagonal-rmfe-exact-width-k.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and Mathlib fc4f59e5 imports listed; audit diagRMFE_iff axioms: propext, Classical.choice, Quot.sound. Locally verified 2026-12-13 with lake env lean -DwarningAsError=true, exit 0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x230B8CA6FdDd535303ac159f593B8208Dc308b59",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact diagonal binary polynomial packing width law (width exactly k at every k, arbitrary encoder/decoder lower bound, Frobenius construction) in Lean over Polynomial (ZMod 2)."
+  },
+  "limitations": "Diagonal only: chi/GKR operands are distinct, so this does not lower d*(32) or any two-operand width. It isolates where the RMFE width overhead lives (cross terms) as a boundary/dichotomy result. Frobenius squaring is classical; novelty claimed is the arbitrary-encoder exact iff form in this cost model."
+}

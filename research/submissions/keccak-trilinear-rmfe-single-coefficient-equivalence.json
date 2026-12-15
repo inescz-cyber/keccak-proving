@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Single-coefficient trilinear RMFE readout is exactly vector RMFE: width d cubic packing forces PolyRMFE k d, and PolyRMFE k d gives widths (d, d, 2d-1)",
+  "claim": "For k binary channels, consider packing the cubic Keccak GKR channel form triDot x y z = sum_i x_i y_i z_i into one coefficient of a triple product of binary polynomial encodings: additive encoders phi, psi of coefficient width d and theta of width e, with coefficient m of phi(x) psi(y) theta(z) equal to triDot x y z for all x, y, z in F_2^k. TriRmfe.result proves this single-coefficient trilinear readout is exactly as hard as ordinary vector RMFE packing. Forward: any such trilinear scheme yields a vector packing Pack k d (additive width-d encoders phi, psi with an additive decoder recovering every coordinate product x_i y_i from the unreduced product phi(x) psi(y)), by reading the trilinear identity at z = e_i; moreover every operand width is at least k, since each encoder is injective. Converse: any vector packing Pack k d yields a trilinear scheme at widths (d, d, 2d-1), where the third encoder packages the decoder coefficient weights against z and the readout coefficient is m = 2d-2. The statement uses only elementary coefficient functions over ZMod 2 (no Mathlib span/finrank/Polynomial in the statement, so the canonical rendering stays small); the source anchors the cubic form to the pinned EthLib chi step (EthLib@212d502f, chi_eq). Combined with credited width lower bounds, 32-channel cubic packing needs first-operand width at least 52 and 64-channel at least 107: the cubic readout cannot undercut the quadratic RMFE width frontier.",
+  "novelty": "Credited scalar-readout results settle the bilinear dot product from one coefficient (width k for odd k, k+1 for even k, nonlinear encoders gain nothing) and from two coefficients (width k); credited cubic-reader results bound annihilator packings; open PR #1109 covers trilinear cross-share vector readout via Sidon encoders. None states the single-coefficient trilinear scalar readout, its reduction to vector RMFE by specializing z = e_i, or the converse construction packaging decoder weights into the third encoder at width 2d-1. The new step is the exact equivalence: cubic single-coefficient packing inherits every vector RMFE width lower bound (in particular d*(32) = 52 and d >= 107 at k = 64) and is attainable from any vector packing with only the third operand widened to 2d-1.",
+  "prior_art": [
+    {
+      "reference": "research/submissions/keccak-single-coefficient-scalar-rmfe-parity-width.json",
+      "relationship": "Credited exact width k/k+1 for the bilinear dot product from one product coefficient; the present result is the trilinear (cubic) analogue and shows it jumps to full vector RMFE width instead of staying near k."
+    },
+    {
+      "reference": "research/submissions/rmfe32-no-width-51.json and research/submissions/keccak-poly-rmfe-k64-lower-107.json",
+      "relationship": "Credited vector RMFE width lower bounds 52 at k = 32 and 107 at k = 64; by the forward direction these transfer verbatim to single-coefficient trilinear readout first-operand widths."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1109",
+      "relationship": "Open trilinear cross-share vector readout with Sidon encoders at degree m^2-1; different readout (full vector, symmetric encoders) from the single-coefficient scalar readout characterized here."
+    },
+    {
+      "reference": "ethereum/EthLib@212d502f4cdecf59985e427a7c31e5a623be5416 EthLib/Cryptography/Proofs/Hash/Keccak/Basic.lean (chi_eq)",
+      "relationship": "Pinned EthLib chi step anchored in the source; the cubic channel form is the scalar sum arising from Keccak chi constraints in GKR sumcheck."
+    }
+  ],
+  "research_direction": "GF(2) RMFE binary channel packing for Keccak GKR: exact width frontier of single-coefficient trilinear (cubic) readout versus vector packing.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Proofs/Hash/Keccak/Basic.lean",
+        "title": "EthLib Keccak step mappings by lane formula (chi_eq)",
+        "authors": [
+          "EthLib contributors"
+        ],
+        "relationship": "Defines the chi step at the pinned revision; anchored in the artifact source.",
+        "priority_evidence": "Pinned EthLib revision 212d502f4cdecf59985e427a7c31e5a623be5416 named in the track policy libraries."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak chi step mapping whose cubic constraint form is packed.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Anti-duplicate search on 2026-12-14 across 375 merged keccak-proving submissions and 407 open PR titles: trilinear hits are open #1109 cross-share vector readout and credited cubic-reader annihilator bounds; scalar single-coefficient hits are bilinear dot-product widths. No single-coefficient trilinear scalar readout or its equivalence to vector RMFE was found. Objective check: GF(2) RMFE binary channel packing width bound for the cubic Keccak GKR form, concrete widths at k = 32/64 via credited bounds, not a round-helper identity and not an abstract quadratic-readout width law."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-trilinear-rmfe-single-coefficient-equivalence.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 against EthLib@212d502f and Mathlib, then audit TriRmfe.result; axioms exactly propext/Classical.choice/Quot.sound, no sorry/native_decide/bv_decide. Also run pnp format and pnp check on the submission record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB3e80F177f631a8776a5027E6Cf833612f9e445E",
+    "contributions": "Formalized for linlin116226-blip.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Cost Model B only: additive (GF(2)-linear) encoders and a single readout coefficient of the unreduced triple product; the converse widens only the third operand to 2d-1 and does not claim same-width attainability at width d, nor anything about nonlinear encoders, multi-coefficient readout, or full 24-round Keccak-f[1600] circuit bounds. Concrete widths 52 (k = 32) and 107 (k = 64) combine this equivalence with credited vector RMFE lower bounds rather than reproving them."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sharp shared-point MLE error for Keccak theta parity and all five rho-pi output slices",
+  "claim": "For every EthLib input, every injection of the 320 (x,z) addresses into nine Boolean coordinates and every field of order q=2130706433^5, compare the claimed theta column parities with the true parities and all five output slices with the state routed using the claimed parities. Reuse one uniform nine-coordinate point for all six MLE equalities. True tables pass everywhere. Any fixed incorrect pair passes at most q^9-(q-1)^9 points. Both a false parity with a genuinely changed routed output and an output-only error attain the bound on every input.",
+  "novelty": "The shared challenge needs no union loss. The proof handles cancellation in arbitrary table differences and realizes the exact extremum inside the Boolean Keccak relation, not just for abstract low-degree polynomials. A single parity flip at (4,0) propagates through the actual EthLib routing to output (0,0,0).",
+  "prior_art": [
+    {
+      "reference": "Keccak proving: verifier-linear-transpose-adjoint; single-round-sumcheck-sz",
+      "relationship": "An adjoint identity describes weight transport and a univariate root bound controls one message. Neither supplies this joint table agreement count or its two routed witnesses."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-parity-cut-sharp.json",
+    "reproduce": "Replay ParityCut.sharp with the pinned Lean 4.36 formal verifier and EthLib imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted construction, Lean proof and verification of the joint test and both attaining families.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed Boolean tables before sampling. This is a local Annex C linear-layer check with explicit parity openings, not equivalence to a deployed transcript, PCS binding, Fiat-Shamir or full GKR soundness.",
+  "research_direction": "I-D: Keccak linear-layer MLE claim reduction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Slice the difference at a nonzero vertex and count exceptional field values inductively. Align the output slices on a common basis factor for tightness."
+  }
+}

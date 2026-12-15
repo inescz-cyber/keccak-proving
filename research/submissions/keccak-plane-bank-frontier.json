@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two-layer Keccak needs exactly 3,200 ANDs even with arbitrary mixing inside two plane banks",
+  "claim": "Split the five y-planes of Keccak-f[1600] into any two nonempty banks. Each first-layer AND may choose either bank and take arbitrary affine forms there. Second-layer operands and final readout may use arbitrary global affine wiring, including skips. For every round index the EthLib composition chi after iota, pi, rho, theta and chi is realizable at widths (n,m) iff both widths are at least 1,600.",
+  "novelty": "This permits up to 1,280 input bits per first gate, with no row or slice separation inside a bank. Mixed fourth differences factor through the two banks' first-gate response codes. Opposite-bank single-bit probes recover every theta coordinate, forcing injectivity. To force full output rank, cancel theta parity with a same-bank pair, then isolate a single routed edge with an opposite-bank probe. A bidirectional rho-offset separation argument makes this work even for singleton plane banks. Both widths are achieved simultaneously by explicit wiring.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving: two-round-row-local-3200",
+      "relationship": "Requires row-local first products. Here even four full planes may be mixed before multiplication."
+    },
+    {
+      "reference": "keccak-proving: two-round-depth-two-2400",
+      "relationship": "Allows globally mixed first products and proves a lower floor. We obtain the sharp frontier for every nontrivial plane bipartition."
+    }
+  ],
+  "research_direction": "Exact multiplicative complexity of Keccak under progressively weaker first-layer locality.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Cross-bank fourth differences and two-sided edge isolation using the pinned Keccak rotation walk."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-plane-bank-frontier.json",
+    "reproduce": "Replay Bank.exactBanks with the pinned Policy v7 kernels and semantic audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived and proved the bank factorization, separating probes and matching construction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The first layer respects a common plane split. This does not settle unrestricted depth two or deeper circuits. The input is at the first chi boundary, not a padded sponge message."
+}

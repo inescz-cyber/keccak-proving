@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two field products per Keccak chi row recover the adjacent ANDs at width three with a linear bypass, width four without",
+  "claim": "TwoProductWidth.result: two multiplications in a binary field, with arbitrary binary-linear operand maps and additive readout, recover all five cyclic adjacent ANDs of a Keccak chi row. With a linear bypass correction this is possible over GF(8) and impossible over any binary field of width below three, so the exact bypass width is three. Without a bypass, GF(16) suffices and width at least three is necessary, pinning the no-bypass width to three or four.",
+  "novelty": "One product needs width six with a bypass and seven without (PR #680); two GF(16) products were known with exact word thresholds (PR #585). The new step is the two-product width frontier: polarising the readout shows the combined readout from K x K to the row is surjective, forcing width at least three, and an explicit GF(8) pair of operand maps with additive readout and a linear correction attains it, so two products need only six output bits per row in total. A GF(16) construction without any bypass is also given.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/680",
+      "relationship": "One-product width six with bypass and seven without; supplies the row model (binary-linear operands, additive readout, bypass switch) and the polarisation route extended here to two products."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/585",
+      "relationship": "Two GF(16) products per chi row with exact word thresholds 9,600 versus 7,848; word-count accounting, which does not determine the minimum field width for two products."
+    },
+    {
+      "reference": "keccak-proving PR #702",
+      "relationship": "GKR tail three-product row bound; a different object (three products in a sumcheck tail), not the two-product field-width frontier."
+    }
+  ],
+  "research_direction": "Minimize the field width of the nonlinear Keccak chi row operation in binary extension-field arithmetization",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step, whose five cyclic adjacent ANDs per row are recovered here by two field products.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Polarising a putative two-product recovery makes the combined readout K x K to Row surjective, so 32 <= |K|^2 forces width at least three; a search over binary-linear operand maps then found explicit GF(8) maps with a linear bypass and GF(16) maps without, each verified exactly on all 32 rows."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-row-two-product-field-width.json",
+    "reproduce": "pnp check research/submissions/chi-row-two-product-field-width.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem TwoProductWidth.result, axioms propext, Classical.choice, Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x94AF8e8a5c54168174C47e7b8e8F07065E675352",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: collision scan of credited and open submissions, polarisation lower bound, search for the GF(8) bypass and GF(16) no-bypass operand maps, Lean formalization, submission record drafting."
+  },
+  "limitations": "Row-local with binary-linear wiring and additive readout, as in PR #680 and PR #585; joint coding across rows and unrestricted circuits are not bounded. The no-bypass width is pinned only to the interval [3,4]: GF(16) suffices and width at least three is necessary, but width three without a bypass is neither constructed nor excluded here. The GF(8) and GF(16) constructions were found by search and are verified exactly; no optimality of operand sparsity is claimed."
+}

@@ -1,0 +1,60 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Nine quadratic rounds for all 38,400 EthLib Keccak trace equations: sharp adaptive error and optimal address dimension under fixed additive compression",
+  "claim": "NineFold.result checks a fixed trace of EthLib keccakF, all 24 rounds, over any characteristic-two field K of size q >= 2^120. There exist fixed weights, independent of the trace, with perfect completeness and exact worst-case false acceptance 1 - ((1-1/q)(1-2/q))^9. The theorem gives both inequalities via rejection counts: every adaptive prover on every false trace loses on at least (q-1)^9 (q-2)^9 of q^18 tapes, and a false trace and causal prover attain equality. This meets 2^-128 at q=2^133 and misses it at 2^132. Honest traces end at EthLib keccakF of their input. For q=2^d, ANY fixed additive compression of the bit defects to m field cells with md<38400 has a false trace in its kernel for every prescribed input. In particular eight Boolean address variables cannot suffice for such a table at d=133 (256*133=34048), whereas nine suffice.",
+  "novelty": "Group the five x positions across all 24 rounds at each (y,z) into 120 binary defects. Greedily select 120 independent field weights once. Independence is needed only on Boolean addresses, not for products of folded values. The 320 groups fit a 512-row cube. At the terminal point evaluate each chi product AFTER extending the columns, not an extension of the products supplied by the prover. Prove the dimension converse by realizing arbitrary defect patterns as actual EthLib traces with fixed input. Apply the known quadratic cofactor normalization: set the weighted endpoint average to the incoming claim. Send only the endpoint difference a and curvature b, updating by (r-t)a+r(r-1)b for weight t and fresh challenge r. This works without dividing by an equality weight. We prove a strategy translation and a two-root attack even at t=0 or 1. Compared to #735, this reduces 32 verifier field samples to 18 and 16 cubic rounds to 9 quadratic rounds. Analytical comparison (not an additional kernel-certified theorem): applying the known quadratic normalization alone to #735's 16-variable layout would reduce the leading error from 64/q to 48/q, while grouping into nine variables brings it to 27/q.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/735",
+      "relationship": "Credited trace semantics, MLE distance and single-defect trace. Its ungrouped cubic zerocheck reaches 128 bits from degree 134; this different two-scalar verifier reaches it from 133 and has a separate lower bound on address dimension."
+    },
+    {
+      "reference": "leanVM@d3228718, doc/leanvm/body/03-proving-primitives.tex lines 99-111 and c-keccak-gkr.tex lines 65 and 154; Gruen, IACR ePrint 2024/108 (https://eprint.iacr.org/2024/108); keccak-proving #96 and #316",
+      "relationship": "Equality-factor removal, weighted endpoint consistency, two-coefficient quadratic messages and the local two-root bound are prior techniques. Our endpoint-difference coordinates are an invertible reparameterization of the two free coefficients. We apply these techniques to a fixed grouping of 120 defects per address across the complete EthLib trace, prove exact adaptive attainment with an actual false EthLib trace and a causal prover, and derive the address-dimension converse from reachable defects."
+    },
+    {
+      "reference": "Keccak-proving #768, #754, #761 and #487",
+      "relationship": "Dense random weighting of padded sponge links, layerwise cubic discrepancies, signed odd-field full-table checks and layered unpacked GKR differ from fixed binary compression of all internal transitions followed by one weighted-endpoint check."
+    },
+    {
+      "reference": "Keccak-proving #490, #753 and #736",
+      "relationship": "#490 already uses reachable residuals of an expanded quadratic witness to obstruct additive compression. Our converse uses reachable binary defects across EthLib states for every prescribed input. #753 already uses 320-address, nine-coordinate MLE geometry for the parity cut. Neither proves the grouped full-trace verifier for all 38,400 equations and its matching adaptive optimum. #736 optimizes products of weighted pentagons; no such product optimality is claimed here."
+    }
+  ],
+  "research_direction": "Reduce interaction and soundness loss for a committed Keccak-f[1600] trace; prove the minimum address dimension under fixed additive compression.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/735",
+        "title": "Committed-trace zerocheck over EthLib's full Keccak permutation",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "Formal dependency for the EthLib trace end state, bit defect semantics, one-error witness, MLE distance, low-degree and counting lemmas. We use its definitions and lemmas directly, not its cubic protocol as a black-box soundness assertion.",
+        "priority_evidence": "Credited pr-735-d636b0145905-3ef832c5a461, head d636b0145905."
+      }
+    ],
+    "discovery_basis": "Reviewed the Keccak research branch and public PRs for trace compression, soundness and circuit bounds. Multilinear extension, binary basis grouping and factoring out equality weights are standard ideas. The contribution is the fixed 120-defect grouping for the full EthLib trace, its exact adaptive analysis with two scalars per round, and the reachable-defect converse. No general protocol priority claimed."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-nine-fold-zerocheck.json",
+    "reproduce": "Run pnp check research/submissions/keccak-nine-fold-zerocheck.json --lean with the pinned Policy v7 verifier and credited dependency."
+  },
+  "dependencies": [
+    {
+      "id": "pr-735-d636b0145905-3ef832c5a461",
+      "use": "Apply KeccakTraceZerocheck.result to identify the final honest state with keccakF, and use its bit defects, badTrace, degree closure, root bound, tape counts and multilinear support estimates.",
+      "importance": "Connects the grouped verifier to pinned EthLib semantics and supplies the exact initial projection analysis. The weighted update for this grouping, optimal adversary and dimension converse are proved separately."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed the grouped trace check, exact soundness proof and additive compression lower bound with AI assistance. Credited trace and multilinear lemmas are by acastellana in #735."
+  },
+  "limitations": "Interactive, fixed bit trace, independent uniform challenges, exact terminal column access including EthLib lambda and public iota. The terminal requires 240 nonpublic column evaluations (120 pre-chi and 120 next-state) at a common point, versus four in #735's literal verifier. The reduction from 64 to 18 pre-opening prover scalars therefore does not establish lower total communication or opening cost. No claim of lower total work, Fiat-Shamir security or a change to deployed leanVM. The dimension lower bound is for fixed additive maps of all defects that must detect every false trace before randomization, not arbitrary protocols or nonlinear compression."
+}

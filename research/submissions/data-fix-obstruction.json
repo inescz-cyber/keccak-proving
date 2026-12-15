@@ -1,0 +1,77 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "The 5k ≤ 3d+6 data route is closed: no limit or dualWords table can certify pr-49's six new endpoints",
+  "claim": "Theorem DataFixObstruction.result: pr-49's bound 5k ≤ 3d+8 stands (first component, pr-49's WidthLadder.rate.1), and the data route to improving it to 5k ≤ 3d+6 through pr-49's widthTest machinery is closed. For every dualWords table dw, widthTestWith dw is false at all six endpoints the improvement would need - (5,6), (7,9), (8,11), (10,14), (11,16) - and testedWith' is false at (10,14) and (11,16) under the group-3-last chosenSet variant as well; widthTest 14 21 is false because valid 41 is false; and any limit table with limit 4 = 1 or limit 5 = 1 fails groupCheck at d=6. The proof has four kernel-checked parts. (i) group_count_obstruction: a tag with at most d-k groups and cost at least k can never pass testedWith for any table, because ordinary needs d-k < |S| and alternate needs d-k < |H| while S and H are drawn from the tag's groups - this kills (5,6) at tags 16/32 (one group), (7,9) at tag 48 (two groups), and (8,11) at tag 49 (three groups). (ii) span_obstruction: if a slot word w of group g is an XOR of slot words of the other groups, no dual vector separates w, so fastSepWith fails for every table; explicit XOR witnesses (e.g. at d=14, w=5 is the XOR of nine other-group slot words) kill (10,14) at tag 55 and, under the group-3-last variant, tags 59/61/62 at d=14 and tag 63 at d=16, while the data-independent alternate path evaluates to false at those tags. (iii) valid 41 = false kills (14,21). (iv) tight_limit_dead_4/5: extra 6 4 52 and extra 6 5 28 have length 2, so pr-49's limit values are tight and the exemption route is dead.",
+  "novelty": "pr-49 proved 5k ≤ 3d+8 and left the +6 improvement open; pr-55 section 7 left the +6 proof 'in progress' with the data route (new limit/dualWords/chosenSet data for six endpoints) as the live option. No credited record settles it: pr-49's seven certified endpoints are exactly the +8 ones, and pr-148's coprimality note does not address widthTest data. This record is the first kernel-checked proof that the data route is closed, and its content is quantified over all tables rather than checking one: group_count_obstruction and span_obstruction are general theorems (any tag with #groups ≤ d-k is unfixable; any slot word in the span of the others is unseparable), so the closure covers every dualWords extension, the group-3-last chosenSet variant, and every tightened limit table at once. The author previously stated the obstruction at note level (PR #60, uncredited under the one-note rule); the formal ∀-table theorems, the span witnesses as kernel-checked XOR identities, and the tightness of pr-49's limit table as a proved statement are new here. What remains for +6 after this record is exactly pr-55's routes A (induction) and B (new mathematics); the table-extension route is eliminated by proof, not by search.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+      "relationship": "Credited formal proof of 5k ≤ 3d+8 (WidthLadder.rate) with the widthTest/tested machinery and the seven certified endpoints. This record's dependency: its main theorem is the standing bound in result's first component, and its tested/widthTest definitions are the machinery whose six +6 endpoints are shown uncertifiable by any data."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/24",
+      "relationship": "Credited formal CubicFinish/CubicTests framework: the limit and dualWords tables, valid/rowCheck/groupCheck, groups/cost/chosenSet, slots and dot. The tables this record proves cannot be extended to certify the +6 endpoints; reached transitively through pr-49."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/55",
+      "relationship": "Author's credited note on the width-51 frontier; its section 7 option analysis left the +6 data route open ('in progress'). This record settles that route negatively in kernel-checked form."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/60",
+      "relationship": "Author's research note stating the data-fix obstruction at note level (uncredited: the one-credited-note-per-account rule closed the note track). This record is its formal counterpart, strengthened to ∀-table theorems with kernel-checked witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/34",
+      "relationship": "Credited 2k-12 packing (Packing 32 52): the upper bound the +6 improvement would meet to close d*(32) = 52; unaffected by this record."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/148",
+      "relationship": "Credited coprimality note on small targets and zero-divisor families; does not address widthTest endpoint data."
+    }
+  ],
+  "research_direction": "Close the data route to 5k ≤ 3d+6: prove no limit/dualWords/chosenSet data can certify pr-49's six new widthTest endpoints.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+        "title": "Prove 5k ≤ 3d+8 for all binary polynomial packings: 32 channels need width 51",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Credited formal contribution and this record's proof dependency: WidthLadder.rate, widthTest/tested/ordinary/alternate, and the endpoint framework audited here.",
+        "priority_evidence": "Merged credited formal contribution; its main theorem rate.1 is the first component of this record's result."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/55",
+        "title": "Negative results on the width-51 frontier: the (4,6) table entry, exhaustive small-target dead ends, and the degree-9 reducible-nonic frontier",
+        "authors": [
+          "dutatestnet"
+        ],
+        "relationship": "Author's credited note; its section 7 left the +6 data route open, which this record closes.",
+        "priority_evidence": "Merged credited research note 2026-12-05 (300 points)."
+      }
+    ],
+    "discovery_basis": "The obstructions were found with an exact Python replica of pr-24's CubicTables/CubicSeparation and pr-49's WidthLadder, validated by reproducing all 13 Lean #eval endpoint verdicts exactly (the seven certified endpoints evaluate to [] and the six new endpoints fail with the tag lists (5,6):[16,32], (7,9):[48], (8,11):22 tags, (10,14):[55,59,61,62], (11,16):[63]). Span witnesses were computed by exact GF(2) Gaussian elimination over the other groups' slot words and are kernel-checked here as XOR identities; the group-count and tight-limit facts are proved from the definitions. Formalized in Lean 4.36 / Mathlib and verified locally (exit 0, axioms exactly [propext, Classical.choice, Quot.sound], zero sorry)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/data-fix-obstruction.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/data-fix-obstruction.json --lean. Local verification: assemble pr-49's source (with its pr-24/pr-23 dependencies) in B_<bundle-hash> namespaces (Lean 4.36.0, Mathlib fc4f59e577feb1a4956671bc04ac18aaaf8cd842), append research/artifacts/data-fix-obstruction.json source, run lake env lean; exit 0, axioms [propext, Classical.choice, Quot.sound], zero sorry."
+  },
+  "dependencies": [
+    {
+      "id": "pr-49-d9596e6f68b4-94676f5ceb8d",
+      "use": "WidthLadder.rate.1 (the standing 5k ≤ 3d+8 bound, result's first component); WidthLadder.widthTest/tested/alternate/altM definitions (the endpoint machinery audited); transitively pr-24's CubicTables/CubicSeparation (valid/rowCheck/groupCheck, groups/cost/chosenSet, slots/dot/targets, limit/extra).",
+      "importance": "The obstruction is a statement about pr-49's own certification machinery: without pr-49's definitions and bound there is no +6 data route to close."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd9bd93be5ada8b5366d944cd7daa8d97f7fe753a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The ∀-table obstruction theorems (group_count_obstruction, span_obstruction with dot_xor/dot_xorFold), the explicit GF(2) span witnesses at d=14 and d=16 as kernel-checked XOR identities, the group-3-last chosenSet variant closure, the valid-41 boundary proof for (14,21), the tightness of pr-49's limit table (extra 6 4 52 / extra 6 5 28 witnesses), the validated Python replica that found the obstructions, and the full Lean formalization verified locally. The note-level statement is the author's own PR #60; all proofs are original."
+  },
+  "limitations": "This record closes the data route only: it proves no limit, dualWords, or chosenSet-variant data can certify the six +6 endpoints inside pr-49's widthTest framework. It does not prove ¬(5k ≤ 3d+6) in general - an induction (pr-55 route A), new mathematics (route B), or a redesign of what S/H range over could still improve the constant, and d*(32) ∈ {51,52} is unchanged. dualWords infeasibility is proved for the failing tags' chosen sets (the sets ordinary would use, under both chosenSet variants); other (d,S) pairs are not audited since no endpoint needs them. The obstruction was previously stated at note level in the author's PR #60 (uncredited); the ∀-table formal theorems and kernel-checked witnesses are the new content."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact AND costs in both directions of odd chi cycles: 1599 versus 2397 on 1600 bits, and same-gate injective repair",
+  "claim": "With free affine operations and unrestricted binary ANDs, inverting one row of EthLib chi costs exactly six. For m=2s+1, s>=2, fix one padding bit and map the other m bits cyclically by y_i=x_i XOR ((NOT x_(i+s)) AND x_(i-1)). This permutation costs exactly m forward and m+s-1 backward, including 1599 and 2397 at width 1600. For a list of h maps from d to n bits with h*2^(2d)<=2^(n+1), a common linear correction makes each injective while preserving every feasible AND sequence. For 1<=k<=d and output width above d, the least cost among injections whose first coordinate has a linear witness separating it from all monomials below degree k is k-1.",
+  "novelty": "The inverse has distinct top monomials supported on cyclic intervals. Their face parities annihilate the first s-1 gates, leaving m independent readouts to pay for. One nested seed and a cyclic recurrence meet the bound. The repair theorem distinguishes restricted injectivity from constraints that can actually raise cost.",
+  "prior_art": [
+    {
+      "reference": "EthLib KeccakBits.chi and the six-AND inverse row construction",
+      "relationship": "The row optimum is a specialization, not a priority claim. The general proof handles every odd cycle with an unrestricted padding input."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-inv-and-bijection-mc.json",
+    "reproduce": "Replay Direction.sharp with the pinned Policy v7 Lean verifier and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted proof design, Lean formalization and verification."
+  },
+  "limitations": "The 1600-bit example is not Keccak-f. It rules out transferring inverse costs unchanged by bijectivity alone. No full-permutation Keccak lower bound follows.",
+  "research_direction": "I-B: unrestricted multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formal mathematical derivation and machine-checked Lean 4.36 verification of odd-cycle directional multiplicative complexity and same-gate injective repair."
+  }
+}

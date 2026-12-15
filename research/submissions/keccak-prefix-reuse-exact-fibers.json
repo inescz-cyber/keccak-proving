@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak-256 prefix-cache reuse: exact padding-tail criterion, unique reusable cut and cardinality 256^c",
+  "claim": "For each raw 136-byte rate block and every set of candidate byte cuts, the terminal block of a prefix uses the pinned EthLib paddingByte RATE_256. The formal theorem proves that the terminal block equals the raw continuation block iff the tail has the exact pad10*1 marker pattern; at most one cut is reusable. The terminal block inputs are pairwise distinct, and adding the continuation requires exactly one additional distinct block input iff no selected cut is reusable, otherwise zero. For every cut c the cardinality of the reusable raw-block fiber is exactly 256^c. In the fixed incoming-state, full-block-keyed cache model this characterizes the exact count of permutation inputs that can be shared.",
+  "novelty": "PR #206 already identifies mixed terminal/internal reuse and gives trie-level AND costs; we do not claim that observation or those costs as new. The additional result is a machine-checked byte-level iff, uniqueness of the reusable cut, exact cache cardinalities for arbitrary cut sets, and a constructive bijection yielding the exact 256^c fiber cardinality. A targeted search of track PRs for prefix/padding, terminal/internal and prefix/cache found related #163, #206 and #497 but no matching fiber census. This search is not an exhaustive audit of every proof.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/206",
+      "relationship": "Credited prior note identifies mixed terminal/internal collisions and counts their cost in the prefix trie. The present theorem classifies and counts exactly which raw rate blocks allow that local reuse; it does not re-claim the trie cost result."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/163",
+      "relationship": "General exact prefix-cache scheduling for already padded streams. Our result counts the block-level reuse opportunities induced by byte-prefix padding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/619",
+      "relationship": "Related exact padding byte and size characterization; our result applies the marker pattern to a finite fiber and cache cardinality."
+    }
+  ],
+  "research_direction": "Exact pad10*1 Keccak-256 block-prefix reuse and fixed-state permutation-input cost.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/blob/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash/Keccak.lean",
+        "title": "EthLib Keccak padding definitions",
+        "relationship": "Defines RATE_256 and paddingByte used in the theorem. The Keccak.lean file has identical Git blob identity at the earlier local and current policy pins.",
+        "priority_evidence": "Current Policy v7 pins EthLib at 212d502f4cdecf59985e427a7c31e5a623be5416; compared with local 7e6e4b9152463e04e21d1597bcfcd17cd3ca823c.",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ]
+      }
+    ],
+    "discovery_basis": "Start from the existing mixed terminal/internal observation in PR #206. Derive a unique padding-tail classification, then identify the free prefix coordinates with Fin c → Fin 256. Prove the bijection and exact block-input cardinalities in Lean. Search relevant track PRs for overlap; no exhaustive novelty claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-prefix-reuse-exact-fibers.json",
+    "reproduce": "pnp check research/submissions/keccak-prefix-reuse-exact-fibers.json --lean using current Policy v7 pins. Local smoke test passed Lean 4.36.0 --trust=0 at the earlier EthLib pin 7e6e4b91 with the three permitted axioms. Official six-checker verification at the current pin has not yet been performed."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xdf951C890dC37866a752306B5164924cae3334B7",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6.2",
+      "harness": "ChatGPT"
+    },
+    "contributions": "AI-assisted mathematical formulation, prior-art retrieval, Lean proof and packaging; user ran the local Lean smoke tests twice. Human review before any publication or signing."
+  },
+  "limitations": "The theorem is a combinatorial result about distinct block inputs at one fixed incoming state, not an unrestricted AND-gate lower bound or an execution/refinement proof of a cache implementation. It does not show general cryptographic collision resistance or a speedup for arbitrary workloads. Existing PR #206 is close prior art. The local image uses an older policy pin; the current hosted check and merit review remain outstanding."
+}

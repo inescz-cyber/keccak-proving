@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Five unrestricted Keccak-f[1600] steps require at least 1,630 binary AND gates",
+  "claim": "For any five natural indices, including repetitions, every ordered XOR-AND circuit computing all 1600 EthLib KeccakBits outputs on every input state uses at least 1630 AND gates. Gate operands and final outputs are arbitrary affine readouts of available wires.",
+  "novelty": "Five levels of paired differences give a unit response for each output bit at order 32. The extra level requires simultaneous control of interference among 16 intermediate bits and among 32 leaves. The first 30 AND gates have degree at most 31, leaving at least 1600 further gates to span the responses.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #749, Four.floor4",
+      "relationship": "Extends the four-step bound of 1614 to five independent indices using new five-level certificates and a fifth difference contraction. The targets are different functions."
+    }
+  ],
+  "research_direction": "I-B: unrestricted Keccak multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Adapted the supplied Four.floor4 Lean proof. Searched inverse diffusion supports with randomized restarts and minimum-domain backtracking, enforcing disjoint leaf rows. Checked the resulting geometry in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-five-independent-1630.json",
+    "reproduce": "Verify Five.floor5 using the Lean 4.36 Policy v7 verifier. The kernel checks 25 lane certificates; slice translation covers every output bit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted search and Lean formalization extending the four-step proof."
+  },
+  "limitations": "This concerns five steps, not the full 24-step permutation. No tightness or depth restriction is assumed."
+}

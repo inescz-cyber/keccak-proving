@@ -1,0 +1,71 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact optimal folding order for a Keccak GKR state table: 1,602 multiplications per layer and extension degree five iff",
+  "claim": "Consider one Keccak-f[1600] state table in a GKR layer reduction, addressed by 11 sumcheck variables: 5 lane-address bits holding the 25 lanes inside a 32-lane cube and 6 bit-position bits for the 64 positions in a lane. The table is supported on the 1,600 active entries; the 448 dummy entries in the 2,048-entry cube are zero and are pruned. A folding schedule binds the 11 variables in some order, each lane bit exactly once and a bit-position variable six times. Folding a pair (a,b) at challenge r as a + r*(b-a) costs one field multiplication per surviving output entry, and dummy-dummy pairs are not formed. If j bit-position variables have been folded and the remaining lane bits form the mask, the surviving entry count is A(mask)*2^(6-j), where A(mask) is the number of distinct projections of the lane indices 0..24 onto the remaining lane bits (projCount in the artifact, with A proved equal to it for every mask). The theorem main proves that every valid schedule costs at least 1,602 multiplications, that a schedule of cost at most m exists if and only if m >= 1,602, and that the bound is attained by folding all six bit-position variables first and then the lane bits 0,1,2,3,4, with surviving counts 800,400,200,100,50,25,13,7,4,2,1. The lower bound is a potential argument: with T(mask) the optimal lane-only tail cost (T(31)=27), the potential A(mask)*(2^(6-j)-1)+T(mask) never increases faster than the schedule pays, because folding a lane bit can at most halve the projection count (A(mask) <= 2*A(mask without the bit), each projection fiber has size at most two), so interleaving a lane fold before bit folds never helps; the 25-lane defect sequence 25,13,7,4,2,1 is exactly where the non-power-of-two lane count enters. For comparison the unpruned 2,048 cube costs 2,047 and lane-first folding costs 1,791. Over the 24 Keccak layers, any 24 valid schedules cost at least 38,448 multiplications in total and 38,448 is attained. Finally the theorem proves the exact extension-degree threshold for the associated challenge budget: the 24-layer, 11-round, degree-3 schedule has union-bound bad-challenge numerator 24*11*3 = 792, and 792*2^128 <= 2130706433^e if and only if e >= 5, so KoalaBear^5 is the smallest KoalaBear extension for which that 792/q budget reaches 2^-128, and KoalaBear^4 does not suffice.",
+  "novelty": "Credited Keccak GKR table work optimizes memory layout and allocation for the fold table (#529, #551), removes padded segment rows (#543), reuses eq-table marginals (#674) and skips the verifier weight table (#676); credited soundness work gives exact adaptive error for layer and full-table reductions (#481, #487, #761) and optimal address dimension under additive compression (#803). None of those determines the optimal variable-binding order for folding the pruned 25-by-64 Keccak state table, the exact per-layer multiplication optimum 1,602 (against 2,047 for the full cube and 1,791 lane-first), the 24-layer total 38,448, or the exact KoalaBear extension-degree threshold e >= 5 for the 792/q union challenge budget to reach 2^-128. The new content is the projection-count cost model for the 448 dummy entries, the potential/exchange lower bound over all 11-variable orders driven by the 25-lane projection defects 25,13,7,4,2,1, the attaining bit-first schedule, and the exact extension-degree iff, formalized core-only with no imports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/529",
+      "relationship": "Credited one-table parallel layout for the stable Keccak GKR fold table, saving allocation. It does not price the multiplication count over variable-binding orders or prune the 448 dummy lane entries."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/551",
+      "relationship": "Credited halving of the post-skip table with a cached low row and a storage tradeoff. Memory layout, not the exact folding-order multiplication optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/674",
+      "relationship": "Credited reuse of eq-table marginals between GKR layers. Prices eq-table rebuilding, not folding the 25-by-64 state table itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/487",
+      "relationship": "Credited exact adaptive soundness error for the unpacked Keccak GKR verifier over every round count. The present result does not restate that error; it prices the folding order and gives the exact KoalaBear extension-degree threshold for the 792/q union budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/761",
+      "relationship": "Credited sharp 48-challenge error for a signed full-table sumcheck reduction over KoalaBear^5. Different reduction and no folding-order cost optimum."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/803",
+      "relationship": "Credited nine quadratic rounds for all 38,400 trace equations with optimal address dimension under additive compression. Compresses trace defects; it does not fold a single 25-by-64 state table or optimize its variable order."
+    }
+  ],
+  "research_direction": "Exact Keccak GKR folding cost: optimal binding order for pruned state table and 128-bit extension-degree budget.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/529",
+        "title": "One-table parallel sumcheck folding for the stable Keccak prover",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the fold-table layout context; extended here from allocation to the exact multiplication optimum over binding orders with dummy-lane pruning.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/487",
+        "title": "An attained exact adaptive soundness error for an unpacked Keccak-f[1600] GKR verifier over every round count",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Exact soundness context for the layer schedule; the present threshold is the arithmetic extension-degree condition for the 792/q union budget, not a restatement of the exact error.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched the track evidence index (319 credited entries) and 252 open pull requests on 2026-12-13 for GKR, sumcheck, folding order, variable order, optimal order, 1602, 38448, extension degree, dummy lane, pruned fold, projection, challenge and KoalaBear^5. No folding-order optimum or 1,602/38,448 cost exists; adjacent credited work is fold-table layout (#529, #551, #543), eq/weight-table reuse (#674, #676), exact soundness (#481, #487, #761) and address-dimension compression (#803)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-pruned-folding-order-exact-1602.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit main (axioms: propext, Quot.sound). Core-only, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact optimal variable-binding order for folding a pruned 25-by-64 Keccak GKR state table (1,602 multiplications per layer iff, 38,448 over 24 layers) by a projection-count potential argument, together with the exact KoalaBear extension-degree threshold e >= 5 for the 792/q challenge budget to reach 2^-128, self-contained core-only Lean with no imports."
+  },
+  "limitations": "The cost model counts one field multiplication per surviving output entry when folding one Keccak state table per layer, with dummy-dummy pairs pruned and arbitrary variable-binding order; it does not count eq-table or summand-table folding, round-polynomial evaluation, additions, the base-field cost of an extension-field multiplication, or sharing across tables and layers, and the lower bound is over folding schedules in this model, not over arbitrary algorithms for multilinear evaluation. The soundness part is the exact arithmetic threshold for the stated 792/q union-bound challenge budget (24 layers, 11 rounds, degree 3); it is not a new adaptive-soundness proof for a specific verifier transcript, whose exact error is already credited elsewhere."
+}

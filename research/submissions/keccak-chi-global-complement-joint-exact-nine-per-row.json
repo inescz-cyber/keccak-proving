@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint chi and globally complemented chi cost exactly nine AND gates per row: 2,880 for the full layer",
+  "claim": "For R Keccak chi rows (R = 320 for a full 1,600-bit state), consider one input state consisting of R five-bit chi rows together with one shared private complement bit t. The circuit must output every bit of the Keccak chi layer applied to the state and every bit of chi applied to the globally complemented state, where the complemented state flips every input bit exactly when t = 1 and chi acts on each five-bit row by chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) with indices modulo 5. A representation with m gates lists m sequential AND gates, each the AND of two affine forms in the inputs (the complement bit and all state bits) and previous gate bits, with every output bit an affine form in the inputs and gate bits, correct for every complement bit and every state. The theorem CompChi.main proves such a representation exists if and only if 9 * R <= m, for every R and m: the exact AND cost is nine gates per chi row. In particular jointly computing chi and its globally complemented counterpart on a full 1,600-bit Keccak state costs exactly 2,880 AND gates, and one row costs exactly nine, with no circuit using one gate fewer at either size. The naive construction uses five adjacent products per row for each of the two chi images, ten per row; the optimal construction shares one gate per row, using the five adjacent products x_{i+1} and x_{i+2} together with four complement products t and (x_i xor x_{i+1}) for i = 0,1,2,3, because the complement defect chi(x+t)_i xor chi(x)_i xor t equals t and (x_{i+1} xor x_{i+2}) and the five cyclic adjacent pair sums have rank four. The lower bound extracts second finite differences in adjacent neighbour directions, isolating the five quadratic products of chi, and in complement-bit/state-bit directions applied to suitable combinations of the defect outputs, isolating four independent complement products; together these extractions form an identity matrix of size 9R factoring through the m gate bits, so pivot elimination forces m >= 9R with no assumption on gate sharing, depth, or operand form beyond sequential ANDs of affine forms. Exactly one gate per row can therefore be shared between the two chi images, and no more.",
+  "novelty": "The complement defect of chi is known as an identity: open #622 records that chi(x+1) xor chi(x) is an adjacent-difference row. Credited joint-readout results price other pairs on one input: #961 computes chi together with its control-gated variant at exactly ten AND gates per row, #771 computes chi together with inverse chi at exactly ten per row, and #995 privately orders two states and applies chi to both at exactly fifteen per row. None prices chi jointly with its globally complemented counterpart under a private complement bit. This result settles that cost exactly at nine AND gates per row and 2,880 for the full layer, against arbitrary sequential AND circuits. The content is the sharing frontier: the two chi images naively cost ten per row, the rank-four defect saves exactly one gate per row, and the extraction argument proves that no further sharing between the quadratic block and the complement block is possible, for every row count R with one shared complement bit.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/622",
+      "relationship": "Open complement-defect identity for the chi row. It states the defect formula but does not price any circuit; the present result proves the exact joint AND cost under a private complement bit, where the defect rank determines the sharing saving."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/961",
+      "relationship": "Credited exact ten-AND-per-row joint cost of chi and control-gated chi on one input. Distinct second function: global complement of the input before chi, not gating of the output, and the exact cost is nine rather than ten per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/771",
+      "relationship": "Credited exact ten-AND-per-row joint forward-inverse chi layer. Distinct function: complemented-input chi rather than inverse chi."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/995",
+      "relationship": "Credited exact fifteen-AND-per-row private-order swap of two states with chi on both. Here there is one state and one private complement bit, both chi images are output, and exactly one gate per row is shared."
+    }
+  ],
+  "research_direction": "Exact AND-gate cost of jointly computing a Keccak chi layer and its globally complemented counterpart.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Joint chi readouts on one state are priced exactly in credited work, and the chi complement defect is an adjacent-difference row. Writing the defect with a private complement bit t gives chi(x+t)_i xor chi(x)_i xor t = t and (x_{i+1} xor x_{i+2}); the five cyclic adjacent pair sums have rank four, suggesting nine rather than ten AND gates per row. Second finite differences in adjacent neighbour directions isolate the five quadratic products, and complement-bit/state-bit differences on defect combinations isolate four complement products, giving a 9R identity factorization through the gate bits and proving the nine-gate construction optimal. Compared against credited and open titles for complement, joint chi readouts and gated chi; no joint complemented-chi cost exists.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/961",
+        "title": "Joint unconditional and control-gated Keccak chi layers cost exactly ten AND gates per row: 3,200 for the full layer",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the joint-readout exact-cost shape for a control bit acting on one chi layer, which the complement-bit model parallels with a different defect rank.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact nine-AND-per-row cost (2,880 for a full 1,600-bit state) of jointly computing a Keccak chi layer and its globally complemented counterpart under one private complement bit, as an iff against arbitrary sequential AND circuits with affine readout, in Lean 4.36.0 with no imports and axioms propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E"
+  },
+  "limitations": "The priced function outputs both chi images, uncomplemented and globally complemented, for R chi rows sharing one private complement bit. It does not price either image alone, a per-row or per-bit mask, a full Keccak round with theta/rho/pi/iota around the chi layers, or digest-only computation, where gates might be shared differently. Gates are sequential ANDs of affine forms in the inputs and previous gate bits with affine readout; XOR, NOT, constants, and fanout are free.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-global-complement-joint-exact-nine-per-row.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

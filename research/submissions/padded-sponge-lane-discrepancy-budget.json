@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "One 63-degree lane charge for the padded EthLib sponge and a 24k-layer discrepancy chain",
+  "claim": "For k padded 1088-bit blocks, k <= min(2^h,2^20), h <= 31 and q=2130706433^5, prove perfect reference completeness and a false-state acceptance fraction at most (63+24k(2h+80))/q < 2^-120 in the stated discrepancy model. Each stage splits a finite tape bijectively into a challenge and side information. Reference and sent messages depend only on the latter. Each layer has h quadratic, eleven cubic, one degree-46 and one affine cap. Acceptance links each lane's packed difference to successive readout differences via evaluation and requires terminal equality.",
+  "novelty": "A single differing bit fixes a lane before sampling. Its polynomial has a nonzero coefficient, so the initial test costs 63 rather than a sum over 25 lanes. A prefix induction then counts the tapes where the discrepancy disappears, with the exact replicated cap list and no independence assumption between stages.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #439, #632 and #723",
+      "relationship": "Related opening and interactive error analyses. Here the EthLib padded full-state target and a shared-seed lane test feed a finite-tape discrepancy chain."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/padded-sponge-lane-discrepancy-budget.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formalization, proof and kernel validation."
+  },
+  "limitations": "A conditional composition lemma, not full Annex C conformance. The cap schedule and lane-wise discrepancy equations specify the model. No derivation of these equations from the deployed verifier, CRT tables, concrete honest messages, commitment binding or Fiat-Shamir. Completeness is for identical reference messages. The claimed state is fixed before the packing seed.",
+  "research_direction": "I-D: padded sponge discrepancy soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Combine EthLib bit absorption with polynomial root counts over challenge fibers."
+  }
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "construction",
+  "title": "EthLib Keccak-256 at every byte length: 38,400 B minus 1,408 ANDs with a short-input refinement",
+  "claim": "For B >= 1 and 136(B-1) <= n < 136B one common straight-line program on n-byte inputs returns all 32 KeccakBits.keccak256 bytes. Its AND count is 38400B-1408, less 1600 minus the live pair count for n <= 20. Each operand belongs to the XOR closure of constants, message bits and strictly earlier products over ZMod 2.",
+  "novelty": "The induction preserves the full state after each prefix permutation, then changes the invariant to diagonal and column wires only on the final block. The same theorem handles the extra padding block at exact rate multiples and gives a finite support formula for first-layer pruning.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #284, penultimate-round-slice-24",
+      "relationship": "Reuses the 24 factor pairs and decoder supports, checked algebraically here. The slice identity is not new."
+    },
+    {
+      "reference": "keccak-proving PR #359",
+      "relationship": "The 64-byte construction uses the same tail budget. Here the synthesis covers arbitrary padded block counts."
+    },
+    {
+      "reference": "keccak-proving PRs #615, #764 and #777",
+      "relationship": "Distinguish boundary witness counts from actual ordered AND gates. Specialized short circuits may save more."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/multiblock-keccak-and-curve.json",
+    "reproduce": "Replay Main.cost in the Policy v7 Lean bundle, including the slice decoder and sponge fold simulation."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Gate-bank extension proof, length-indexed sponge simulation, support filter and integration of the cited slice data.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Exact schedule size, not a minimum. XOR and constants are free. The input length is public.",
+  "research_direction": "I-B: multi-block Keccak-256 multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Extends the cited single-block strategy using the #284 data. Comparison limited to the track digest and relevant public constructions. No formal bundle imports."
+  }
+}

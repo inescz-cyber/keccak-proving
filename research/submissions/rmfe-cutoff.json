@@ -1,0 +1,65 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sharp universal accumulation cutoff for binary polynomial RMFE is floor(k/4) + 1",
+  "claim": "For k positive and n natural, consider every fixed additive encoder E from k bits to GF(2)[X]. Suppose one arbitrary total decoder recovers the XOR of channelwise products from the sum of encoded products for every list of at most n pairs, including the empty list. The implication to existence of an additive single-product decoder holds for all E if and only if n exceeds floor(k/4). Thus at k = 16 four-product correctness can coexist with failure of additive decodability, while five-product correctness suffices.",
+  "novelty": "The lower direction constructs a counterexample for every positive k. For t = floor(k/4) positive, realize one obstruction on 4t active channels with one anisotropic binary plane and 2t-1 hyperbolic planes. Encode by the coordinates 1, H(z), z where H omits the first hyperbolic plane. Simultaneous polynomial specialization preserves nonzero tests. Scaling and coefficient extraction force every short relation to be a multiple of UV + H. Its polar form would make any representation by 2t products bijective on the active space, contradicting the signed count. This excludes conflicting answers between two lists of length at most t. Two square terms still obstruct additive decoding. The witnesses separate bounded readout consistency from linear extensibility.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/852",
+      "relationship": "Proves sufficiency by compression and extension. The question here is the minimum universal list length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/830",
+      "relationship": "Normalizes the encoder when an additive decoder is already available. Here that decoder cannot exist for the lower-bound family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1040",
+      "relationship": "Studies quadratic readout of squares via the polar radical. We use independent factors and bounded sums of products."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1069",
+      "relationship": "Geometric triples can obstruct even one-product readout. Our encoders for k at least four admit that readout."
+    },
+    {
+      "reference": "https://www.math.u-bordeaux.fr/~cbachocb/articles/Vosper.pdf",
+      "relationship": "Bachoc, Serra and Zémor connect quadratic relation weight to Sidon spaces. The product-weight perspective is established."
+    },
+    {
+      "reference": "https://ronny.cswp.cs.technion.ac.il/wp-content/uploads/sites/54/2017/11/sidon.pdf",
+      "relationship": "Roth, Raviv and Tamo study Sidon space constructions. We need a nonzero relation with a nonzero channel discrepancy."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/experimental_prover/keccak_gkr/src/rmfe.rs",
+      "relationship": "Motivates the channelwise AND contract. The pinned 16-channel table has width 24 and a specified projection."
+    }
+  ],
+  "research_direction": "Binary polynomial RMFE decoder certification for Keccak channel packing",
+  "provenance": {
+    "mode": "extension",
+    "sources": [],
+    "discovery_basis": "Asked whether the compression threshold in #852 could be lowered. Constructed a single high-weight obstruction, checked sparse and compact polynomial witnesses, then proved existence via polynomial specialization. Reviewed the catalog, related PRs and selected Sidon literature. The search was bounded."
+  },
+  "dependencies": [
+    {
+      "id": "pr-852-1535d4323adf-19cc4eb4565f",
+      "use": "Cutoff.result applies Accum.bounded_decoder.mpr to the restriction of the supplied decoder to lists of length at most floor(k/4)+1.",
+      "importance": "Supplies the entire implication above the threshold. The new witnesses prove necessity and cannot supply a universal extension theorem."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rmfe-cutoff.json",
+    "reproduce": "Check Cutoff.result with the pinned #852 bundle under Lean 4.36.0 Policy v7. Inspect Sharp.generic, kernelP, obstruction, zeroDiag, consistent, noDecoder and witness."
+  },
+  "attribution": {
+    "wallet": "0xAbfc1b8Bd5dd1a9C3383cf60c9388f35558B9BAD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "Codex"
+    },
+    "contributions": "alaminvyn with Codex assistance developed and formalized the sharpness construction and integrated the credited sufficiency proof."
+  },
+  "limitations": "Unrestricted polynomial degree. Specialization and decoder selection are existential. No width bound, deployed width-24 counterexample, speedup or security guarantee. Correctness quantifies over every list up to the cutoff. The additive decoder need not equal the supplied function everywhere."
+}

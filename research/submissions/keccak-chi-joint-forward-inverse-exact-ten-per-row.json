@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint forward-inverse Keccak chi layer costs exactly ten AND gates per row: 3,200 for the full layer",
+  "claim": "Contribution.result proves the exact unrestricted XOR-AND complexity of computing both directions of the Keccak chi layer on the same input. For n five-bit chi rows and every budget m, a circuit whose gates are ANDs of wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows and directions free) computes every forward chi bit x_i xor ((not x_{i+1}) and x_{i+2}) and every inverse chi bit of every row if and only if 10*n <= m. The inverse bit is defined in factored form as the forward bit plus x_{i+4}(1+x_{i+1})(1+x_{i+3}); an auxiliary lemma in the artifact (inv_fwd) proves these bits invert the forward bits in both orders, row by row, so the priced outputs are exactly the forward and inverse chi layers. For the 320-row Keccak-f[1600] chi layer the joint cost is exactly 3,200 AND gates: strictly more than the inverse layer alone (1,920) and the forward layer alone (1,600), so bidirectional sharing cannot collapse to the harder direction, yet strictly less than the 3,520 of computing the two directions separately, a saving of exactly 320 gates. Per row the joint cost ten is the full dimension of the space of quadratic forms in five bits: every one of the ten pair products is forced.",
+  "novelty": "The exact joint forward-inverse frontier -- ten AND gates per row, 3,200 for the full chi layer -- is not in the credited records. Credited records price the directions separately: the forward chi layer at exactly 1,600 AND gates with an explicit degree-three inverse (chi-layer-exact-and-bijective), and the inverse layer at exactly six AND gates per row unrestricted and eight at depth two (inverse-chi-unrestricted-direct-sum, inverse-chi-and-depth-frontier). Neither states what sharing between the two directions on a common input can save, and the answer is not the maximum of the separate costs: the joint cost exceeds the inverse-only cost by four gates per row, because the forward outputs force the five adjacent pair products into the quadratic span while the inverse outputs force the five nonadjacent pair products as well, and the ten polar (second-difference) forms of the joint outputs are linearly independent -- nonadjacent basis pairs isolate the inverse bits first, adjacent pairs then isolate the forward bits -- while every computed wire's polar form lies in the span of the gates' polar forms. Neither separate optimum transfers: forward forces only five adjacent products, inverse only six dimensions, and neither separate gate span contains the other direction's outputs. The bound is attained by five adjacent-product gates followed by five second-layer gates x_{i+1}(x_{i+3}x_{i+4} + x_{i+4}), each supplying one cubic inverse term and one nonadjacent quadratic term simultaneously, which is exactly where the 320-gate saving against separate evaluation comes from. Open bidirectional work prices checkpoint schedules over 24 rounds with a mutable state register, a different model and quantity; open joint-rank work prices successive state readouts, not the two directions of one layer on one input.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited submission chi-layer-exact-and-bijective: full chi layer exactly 1,600 AND gates, explicit degree-3 inverse",
+      "relationship": "Prices the forward direction alone and exhibits the inverse formula. This result prices both directions jointly on a common input, exact at ten gates per row; the artifact's auxiliary lemma inv_fwd proves the defined inverse bits invert the forward bits in both orders."
+    },
+    {
+      "reference": "keccak-proving credited submission inverse-chi-unrestricted-direct-sum: inverse chi layer exactly 6n AND gates unrestricted, 8n at depth two",
+      "relationship": "Prices the inverse direction alone. Joint computation costs 10n, four gates per row more than inverse alone, so forward outputs cannot be read off an optimal inverse circuit for free; sharing still saves 320 gates against separate evaluation at n=320."
+    },
+    {
+      "reference": "keccak-proving open PR #527: exact bidirectional checkpoint frontier for the 24-round Keccak witness",
+      "relationship": "Bidirectional streaming of round boundaries with a mutable state register and scheduled replay costs. Here both directions of a single chi layer are computed as functions of one input in the unrestricted XOR-AND circuit model, with an exact gate frontier and no register or schedule."
+    },
+    {
+      "reference": "keccak-proving open PR #758: joint nonlinear rank 4,800 for three consecutive full Keccak state readouts",
+      "relationship": "Joint rank of successive round-state readouts. This result is the exact joint gate cost of the forward and inverse chi layers themselves, with matching construction, not a readout rank."
+    }
+  ],
+  "research_direction": "keccak: AND-gate lower bound rung -- exact joint forward-inverse chi layer complexity and bidirectional gate sharing",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose forward and inverse layers are priced jointly here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Separate exact costs (five forward, six inverse per row) leave the joint cost anywhere between six and eleven per row. The quadratic parts of the ten joint outputs span all ten pair products of a row -- five adjacent from the forward bits, and the inverse bits each contribute one nonadjacent pair on top of adjacent terms -- suggesting ten as a polar-form lower bound, with nonadjacent basis pairs isolating inverse coefficients before adjacent pairs isolate forward ones. The matching construction was found by factoring each inverse bit as its forward bit plus x_{i+4}(1+x_{i+1})(1+x_{i+3}): the second-layer gate x_{i+1}(x_{i+3}x_{i+4}+x_{i+4}) produces the cubic inverse monomial and the missing nonadjacent quadratic monomial in one gate, so five product gates and five such gates suffice. Formalized in Lean with Mathlib-only imports, compiled locally with Lean 4.36.0, no sorry or native_decide, no credited dependencies; axioms propext, Classical.choice, Quot.sound. Duplication checked against credited submissions and open, closed and merged PRs for joint, bidirectional, simultaneous and forward-inverse chi computation; distinct from separate forward/inverse optima, bidirectional checkpoint scheduling and joint state-readout rank."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-joint-forward-inverse-exact-ten-per-row.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-joint-forward-inverse-exact-ten-per-row.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and PRs, joint forward-inverse frontier with polar-form independence lower bound and two-layer sharing construction, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is one chi layer (n independent five-bit rows, in particular the 320-row Keccak-f[1600] layer) with both directions computed on a common input, in the free-depth XOR-AND model where only AND gates are counted. It does not price joint forward-inverse computation across the affine theta-rho-pi-iota layer or multiple rounds, depth-restricted joint circuits, or register/schedule models for bidirectional witness streaming; those compositions build on the single-layer frontier proved here."
+}

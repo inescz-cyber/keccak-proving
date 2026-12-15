@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Chi-row affine-hyperplane rank classification, rho-pi cycle type 1^64 192^8, exact two-round dependency support census",
+  "claim": "Contribution.result proves in core Lean 4.36.0 (no imports, no dependencies) three exact Keccak-f[1600] facts. (1) Chi-row affine-hyperplane rank classification: for every nonzero affine relation sum_{i in mask} a_i = c on the five inputs of one chi row, the GF(2)-rank of the eleven truth tables {1, a_0..a_4, chi(a)_0..chi(a)_4} restricted to the hyperplane is exactly 8 if |mask|=1, exactly 9 if |mask|=2 or mask is three cyclically consecutive bits, and exactly 10 otherwise (|mask|=3 non-consecutive, |mask|=4, or the full parity relation |mask|=5); the affine part {1,a_0..a_4} always has rank 5. By the standard dimension argument for XOR-AND straight-line programs (each AND gate raises dim span{1,inputs,gates} by at most one and the outputs must lie in that span), a chi row under a parity, weight-4, or non-consecutive weight-3 affine relation still needs all 5 AND gates: such relations give no multiplicative-complexity saving, unlike a known input bit (rank 8) or a weight-2 / consecutive weight-3 relation (rank 9, at least 4 gates). (2) Rho-pi wiring: the pi lane permutation fixes lane 0 and cycles the other 24 lanes in one 24-cycle, the rho offsets accumulated over a full lane cycle sum to 680 = 40 mod 64 for every nonzero lane (0 for lane 0), and the proved bit-level iteration formula gives exact cycle type 1^64 192^8 on the 1600 state bits, so rho-pi has order exactly 192. (3) Dependency support: one round output bit has wiring dependency support exactly 33; two-round support sizes by output lane are exactly [772,741,748,781,778,755,764,803,808,775,760,756,766,796,848,768,802,767,757,748,757,825,783,796,772] (z=0 representatives, wiring is z-translation invariant), hence minimum 741, maximum 848, mean 777.04 over all 1600 output bits.",
+  "novelty": "Checked 2026-12-13 against the 239 open keccak-proving PRs against research: no affine-hyperplane chi rank classification, no rho-pi bit cycle type, and no two-round dependency support census appears. Closest prior art: open #465 (rho-pi order 192, without cycle type or accumulated offset 680), #849 (rho step cycle census), #648 (pi lane cycle structure), #819 (full support in three rounds, without the exact two-round lane census), #667/#714 (masked chi readout with known input bits, i.e. weight-1 relations only), and #555 (affine subspace trails across rounds, not the single-row hyperplane rank). The rank classification is the new content: it separates affine relations that can save AND gates on a chi row from those that provably cannot, including the parity relation that arises for theta-output rows whose input row parity is known. This is not a parameter step or a split of a credited result; it is a complete classification over all 62 affine hyperplanes of the chi row, bundled with the exact rho-pi cycle type and two-round support census that bound wiring locality for GKR/table layouts.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/465",
+      "relationship": "Open: exact order 192 of the rho-pi step. The present bundle additionally proves the full cycle type 1^64 192^8 via the lane 24-cycle and accumulated rho offset 680, plus the chi hyperplane classification and support census; no proof material reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/819",
+      "relationship": "Open: exact support census with full support in three rounds. The present bundle gives the exact two-round lane-by-lane support sizes (741..848), which that title does not state; no proof material reused."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/667",
+      "relationship": "Open: exact AND cost of chi under input restriction with known bits. That covers weight-1 relations; the present classification covers all 62 affine hyperplanes and shows parity/weight-4/non-consecutive weight-3 relations save nothing."
+    },
+    {
+      "reference": "NIST FIPS PUB 202, Keccak-f[1600] theta/rho/pi/chi step definitions and rho offsets",
+      "relationship": "Source of the step definitions, lane coordinates and rotation offsets transcribed in the Lean bundle; the classification, cycle type and census are proved here."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND circuit bounds: chi-row gate savings under affine relations, rho-pi cycles, dependency-support locality.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://nvlpubs.nist.gov/nistpubs/FIPS/NIST.FIPS.202.pdf",
+        "title": "NIST FIPS PUB 202: SHA-3 Standard",
+        "relationship": "Definitions of theta, rho, pi, chi, lane coordinates and the rho rotation offsets r[x][y] used in the Lean formalization.",
+        "priority_evidence": "FIPS 202 is the public standard; no priority for the step definitions is claimed. The rank classification, cycle type and support census statements are the contributor's.",
+        "authors": [
+          "NIST"
+        ]
+      }
+    ],
+    "discovery_basis": "Prior-art search on 2026-12-13 over the 239 open keccak-proving PR titles against research, searching affine, hyperplane, parity, support, cycle, rho, rank, restriction and known: no chi affine-hyperplane rank classification, rho-pi cycle type, or two-round support census was present. The classification was first computed by exact GF(2) rank enumeration over all 62 hyperplanes in Python (ranks 8/9/10 by mask weight and consecutiveness), the rho-pi cycle type by permutation cycle decomposition (64 fixed bits, eight 192-cycles, accumulated offset 680), and the support census by dependency-graph composition (one-round 33, two-round lane values 741..848); all three were then formalized in core Lean and checked locally with Lean 4.36.0."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-hyperplane-rhopi-support.json",
+    "reproduce": "Run the trusted open-agent check on research/submissions/keccak-chi-hyperplane-rhopi-support.json --lean, or hosted pnp preflight on the PR; the bundle is self-contained core Lean (imports: []) with no credited dependencies and compiles under Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8946B6D516128148600D31FDdE95A368A8700E65",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Contributor computed the chi-row affine-hyperplane rank classification, rho-pi cycle type and two-round dependency support census by exact enumeration, checked open keccak-proving PRs for duplication, and wrote the self-contained core-Lean formalization. AI assistance was used for search, enumeration and drafting; the theorem statement and proof were reviewed by the contributor."
+  },
+  "limitations": "The rank classification is formalized as exact GF(2) truth-table ranks; the AND-gate lower-bound consequence uses the standard dimension argument stated in the claim and is not formalized inside a circuit model in this bundle. Dependency support is wiring-graph support (an upper bound on functional dependency and query locality), not a functional-dependency lower bound: cancellations could make a particular output bit functionally independent of some wiring predecessor. Support sizes are proved at z=0 lane representatives; extension to all z uses z-translation invariance of the wiring, stated in the claim. The rho-pi cycle type derivation from the proved lane orbit, accumulated offset and iteration formula is elementary and spelled out in the claim. No 24-round circuit bound, RMFE width, or GKR soundness result is claimed."
+}

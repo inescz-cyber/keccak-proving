@@ -1,0 +1,99 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Independent proof that 32 binary polynomial product channels need coefficient width at least 52",
+  "claim": "There is no PolyRMFE 32 51: no GF(2)-linear maps emb : (Fin 32 -> ZMod 2) -> Polynomial (ZMod 2) and proj : Polynomial (ZMod 2) -> (Fin 32 -> ZMod 2) with (emb u).degree < 51 for every u and proj (emb u * emb v) = u * v for all u v, where u * v is the coordinatewise product. Equivalently the optimal coefficient width d*(32) for recovering 32 independent binary coordinate products from one unreduced polynomial product is at least 52. Combined with the credited width-52 construction this matches the exact value d*(32) = 52; the selected theorem G51.result is stated directly in the explicit linear-map model, with no bundled packing definition in its statement.",
+  "novelty": "The exact value d*(32) = 52 is already credited in #355, whose route forces an irreducible degree-seven divisor and descends to four channels over its residue field, contradicting an odd-field obstruction. This submission does not claim priority for exactness; it is an independent proof of the width-51 exclusion by a different mechanism. Starting from a putative width-51 code, every divisor restriction is priced by a fee (the dimension seen by restriction): the credited general law of #49 bounds every such projection and the sharp endpoint law of #203 removes the degree-two defect, so maximal cheap divisors have weight 1, 3, 5 or 7. Distinct maximal cheap divisors are disjoint or join cheaply against maximality, a subfamily costing less than 32 leaves a nonzero common multiple in the encoder image, and the eleven odd places of degree at most five give eleven slots. Counting then forces six quintics and one exceptional septic; cutting all smaller maximal divisors leaves four dimensions, and a field-chain argument over the polynomial remainder space modulo the septic gives the contradiction. The artifact also contains a standalone kernel-checked census audit of the 3093 disjoint-family cases (3057 of verdict 0 and 36 of verdict 1, all verdicts below 2, by decide +kernel), while the main argument replaces case enumeration by the maximal-cheap-divisor bound. No open pull request proves the unrestricted width-51 exclusion: open #443 is restricted to linked-CRT-style place selection, #72 is a descent reduction, and #462 concerns a sparse width-52 construction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+      "relationship": "Credited exact width 52 for 32 channels (iff d >= 52), via a forced septic divisor and odd-field obstruction. This submission reproves only the width-51 exclusion, independently and by the maximal-cheap-divisor fee argument; it claims no priority for the exact value."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+      "relationship": "Credited general lower bound 5k <= 3d+8 for binary polynomial packings, giving d*(32) >= 51 and d*(64) >= 104. Used here as a direct dependency: it bounds every divisor-restriction projection (the fee) in the putative width-51 code."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/203",
+      "relationship": "Credited sharp uniform bound 5k <= 3d+7 from 29 channels. Used here as a direct dependency: its endpoint theorem removes the degree-two defect in the fee bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/34",
+      "relationship": "Credited width-52 construction for 32 channels, supplying the matching upper bound d*(32) <= 52; not a dependency of this artifact, which proves only the lower-bound exclusion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/443",
+      "relationship": "Open: computational obstruction to PolyRMFE 32 51 only under linked-CRT-style place selection, a restricted model; the present proof is unrestricted."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/72",
+      "relationship": "Open research note: descent reduction of a putative PolyRMFE 32 51 to cubic endpoints; a reduction, not an exclusion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/383",
+      "relationship": "Open: 64-channel lower bound width at least 107, the d*(64) frontier; different channel count, not used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/462",
+      "relationship": "Open: optimal 32-in-52 packing with a 9-term sparse unit, a construction-side refinement at width 52, not a width-51 exclusion."
+    }
+  ],
+  "research_direction": "Binary polynomial packing (PolyRMFE) width frontier: independent lower-bound proofs at 32 channels and the fee/divisor-restriction method.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/49",
+        "title": "Prove 5k <= 3d+8 for all binary polynomial packings: 32 channels need width 51",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Direct credited dependency: general packing law bounding divisor-restriction fees.",
+        "priority_evidence": "Merged credited contribution predating this submission; bundle hash verified against the research branch artifact."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/203",
+        "title": "Prove the sharp uniform lower bound 5k <= 3d+7 for binary packings from 29 channels",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Direct credited dependency: sharp endpoint law removing the degree-two fee defect.",
+        "priority_evidence": "Merged credited contribution predating this submission; bundle hash verified against the research branch artifact."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+        "title": "Prove the exact coefficient width of 52 for 32 binary polynomial product channels",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Credited exact-width result establishing d*(32) = 52 before this submission; disclosed as prior art, not a dependency.",
+        "priority_evidence": "Merged 2026-12-08, predating this submission."
+      }
+    ],
+    "discovery_basis": "Audited credited packing-width contributions (#49 general law, #203 sharp law, #34 width-52 construction, #355 exact width 52) and open neighbours (#443 restricted linked-CRT obstruction, #72 descent reduction, #462 sparse construction, #383/#402 64-channel bounds). The width-51 exclusion was then proved independently by pricing divisor restrictions of a putative width-51 code with the fee bound from #49/#203, classifying maximal cheap divisors (weights 1, 3, 5, 7), and forcing six quintics plus one exceptional septic whose remainder-space field chain is contradictory; a 3093-case disjoint-family census is kernel-checked in the artifact as a standalone audit."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rmfe32-no-width-51.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 together with its two pinned dependencies and audit G51.result (axioms: propext, Classical.choice, Quot.sound). The finite census Cases51.census is proved by decide +kernel (3093 verdicts: 3057 zeros, 36 ones, all below 2); no sorry, admit, axiom or native_decide occurs in the source."
+  },
+  "dependencies": [
+    {
+      "id": "pr-49-d9596e6f68b4-94676f5ceb8d",
+      "use": "WidthLadder.rate bounds every divisor-restriction projection of the putative width-51 code, giving 3*wt a <= 5*fee c a + 1 for divisors of weight at most 50.",
+      "importance": "This fee bound classifies maximal cheap divisors to weights 1, 3, 5 and 7, the backbone of the counting argument."
+    },
+    {
+      "id": "pr-203-10658d977467-62f2b67dec2e",
+      "use": "ExactRateEndpoint.sharp excludes the degree-two defect: a weight-2 divisor has fee at least 2.",
+      "importance": "Without it a weight-2 maximal cheap divisor would escape the odd-weight classification and the eleven-slot count."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Muse formalized the independent width-51 exclusion for halihalibt, building on the credited general and sharp packing laws of #49 and #203."
+  },
+  "limitations": "This proves only the lower-bound half: no width-51 packing exists, so d*(32) >= 52. The exact value d*(32) = 52 was already credited in #355 (with the width-52 construction from #34), so this is an independent reproof of the exclusion by a different route, not a first determination of the optimum, and it contains no new construction. The model is exactly the PolyRMFE definition in the statement: GF(2)-linear embedding into binary polynomials of degree < 51 and GF(2)-linear projection recovering all coordinatewise products from the single unreduced product; nonlinear encoders, reduced/modular products, multiple products, or other fields are outside scope. The proof depends on the credited laws of #49 and #203 (and transitively their dependencies), and the artifact includes a finite classification census (3093 cases) checked by decide +kernel as a standalone audit; the 64-channel optimum d*(64) is not addressed."
+}

@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Selector-gated Keccak zerocheck: exactly 38,400 auxiliary multilinear columns at weighted degree three and none at four",
+  "claim": "Over any characteristic-two field, expose all 24 independent post-pi states and require the EthLib chi-iota outputs. With equality weight w and independent selector s, the cubic normal form w*s*(c+B*X+L*W) needs at least 38400 columns, even for arbitrary nonlinear W shared across all cuts and dense global matrices. Commit each Q=(1-Xnext)*Xnextnext as a table across instances; check w*(h-Q) and w*s*(t+h), where t is the current bit plus iota constant minus claimed bit. Substituting Q directly costs zero extra columns at degree four. Lean proves the coordinate identity, count, obstruction and line-degree bounds. The supporting theorem Main.full gives the rank law for every linear output projection.",
+  "novelty": "Isolating the selector coefficient turns an MLE layout question into a global image inclusion. Two single-bit probes and their union isolate each oriented edge, so mixing between layers cannot reduce width. Encoding a basis of projected corrections attains the bound.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #596 and #626",
+      "relationship": "Pair coverage for mixed readouts and contiguous fusion are different from selector-separated advice with arbitrary global encoders."
+    }
+  ],
+  "research_direction": "Multilinear zerocheck layouts for Keccak-f[1600]",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the projection argument from EthLib chi. Comparison limited to the supplied track digest, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gated-keccak-zerocheck.json",
+    "reproduce": "Check Main.gated in the pinned Lean 4.36 full verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formulation and Lean proof."
+  },
+  "limitations": "Counts additional scalar tables only. Independent cuts, selector-independent advice and explicit affine readout; not a lower bound for linked traces, implicit systems or unrestricted HyperPlonk. No PCS soundness or runtime claim."
+}

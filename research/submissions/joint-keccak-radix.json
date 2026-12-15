@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 53 rather than 65 words for a joint additive Keccak theta-count and chi-product witness",
+  "claim": "Joint.frontier proves the minimum exclusive integer bound 6^320 * 3^1600 for additive encoders of 320 independent five-bit column counts and 1600 independent Boolean operand pairs. Only the counts and ANDs must be decoded. This fits 53 but not 52 words of 64 bits. Against three bits per count and two per pair it saves 288 words across 24 round records. The decoded parities and corrections drive a permutation equal on every state to EthLib's bit model and give the implementation's Keccak-256 digest on every ByteArray.",
+  "novelty": "Counting outputs alone gives only two choices per product. Instead restrict each pair to 00, 10, 11. Any putative collision survives adding a common right-hand bit wherever both right operands are zero. Decoding before and after this legal translation separates all three choices simultaneously, even under global additive mixing and arbitrary nonlinear decoding. A carry-free radix-six and radix-three construction meets the bound.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #496",
+      "relationship": "Sparse-radix chi/iota lookup reads are a different cost from joint count/product storage."
+    },
+    {
+      "reference": "keccak-proving #586",
+      "relationship": "Theta parity and carry equalities do not price additive storage of independent chi operands."
+    }
+  ],
+  "research_direction": "Sharp witness storage bounds for reusable additive Keccak prover interfaces",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by testing legal translations of operand collisions. Comparison limited to the supplied open and merged track digest and pinned EthLib definitions, not a literature-wide priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/joint-keccak-radix.json",
+    "reproduce": "Replay Joint.frontier with the pinned formal verifier and all six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Developed the translation argument, matching mixed-radix codec and Lean sponge proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Independent ports, round-local packing and exact counts are required. Not a bound on reachable states, unrestricted encoders, cross-round coding, gates or runtime."
+}

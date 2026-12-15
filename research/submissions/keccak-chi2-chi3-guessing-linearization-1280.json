@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Affine guessing linearizes Keccak chi^2 and chi^3 at exactly four guesses per row: 1,280 for the full layer",
+  "claim": "Contribution.result proves that guess-and-determine linearization of the second and third Keccak chi iterates costs exactly four guessed input bits per row, 1,280 for the 320-row Keccak-f[1600] layer, for every number n of rows. A guess pattern G marks the input coordinates fixed by guessing; a layer is affine in the unguessed coordinates when its second derivative vanishes in every pair of directions supported on unguessed coordinates, for every fixing of the guessed coordinates. Any pattern making both the second iterate lay2 and the third iterate lay3 (the inverse chi layer, since chi has order four) affine in this sense guesses at least four coordinates in every row. Guessing four coordinates in every row, leaving one free, makes both iterates affine simultaneously. Hence no three-per-row guess pattern linearizes chi^2 in either direction, and the exact budget is 320 guessed bits above the 960 for a single chi layer.",
+  "novelty": "Affine guessing for a single chi layer is priced at exactly three guesses per row (960 full layer), where the quadratic interaction graph of a chi row is the 5-cycle and three is its vertex-cover number. The second iterate behaves differently: chi^2 has complete quadratic interaction graph K5 in each row, because for every pair of distinct row positions the second derivative of chi^2 at zero in those two coordinate directions is nonzero, so any two unguessed positions in a row already break affineness and four guesses per row are forced. The same four-per-row pattern also linearizes the third iterate chi^3, the inverse chi layer, so the exact budget 1,280 holds in both directions at once. Searches over open, closed and merged PRs for guessing, linearization and second-iterate formulations found the single-layer guessing budget, a whole-round guessing budget and chi^2 gate-count results, but no guessing budget for chi^2 or chi^3.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #1033: Affine guessing linearizes Keccak chi at exactly three guesses per row, 960 for the full layer",
+      "relationship": "Prices guessing for one chi layer, where adjacent-only quadratic interactions (the 5-cycle) allow three guesses per row. Here the object is the second and third iterates, whose interaction graph is complete, forcing exactly four per row and 1,280 for the layer."
+    },
+    {
+      "reference": "keccak-proving PR #1100: Exact coordinate guess-and-determine linearization budget for one Keccak-f[1600] round, 1,537 guessed bits",
+      "relationship": "Prices guessing for a full round including theta, rho, pi and iota. Here only the chi iterates are priced, exactly per row for every row count, with the K5 interaction certificate."
+    },
+    {
+      "reference": "keccak-proving PR #972: Exact multiplicative complexity direct sum for Keccak chi^2, 7 ANDs per row, 2,240 on the full layer",
+      "relationship": "Prices AND gates computing chi^2. Here the priced quantity is guessed bits making chi^2 and chi^3 affine, exactly four per row."
+    }
+  ],
+  "research_direction": "keccak: exact guessing linearization budget of chi^2 and chi^3 -- K5 interaction forces four guesses per row, 1,280 full layer",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose second and third iterates are linearized by guessing here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "The quadratic interaction graph of chi^2 in one row was computed exactly: for all ten pairs of distinct row positions, the second derivative of chi^2 at the zero row in the two coordinate directions is a nonzero row (explicit output coordinate per pair), so the interaction graph is the complete graph K5, unlike the 5-cycle of a single chi layer. Hence a guess pattern leaving two positions of a row unguessed admits a nonzero second derivative supported on that row, and at least four guesses per row are necessary; leaving exactly one position free per row makes every row function affine, giving sufficiency for chi^2 and chi^3 simultaneously. Formalized in Lean with Mathlib-only imports, Bool-native statement definitions, no sorry or native_decide, no credited dependencies. Duplication checked against open, closed and merged PRs for guessing, linearization, vertex-cover and second-iterate formulations; distinct from the single-layer guessing budget, the whole-round guessing budget and chi^2 AND-gate counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-chi3-guessing-linearization-1280.json",
+    "reproduce": "pnp check research/submissions/keccak-chi2-chi3-guessing-linearization-1280.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, quadratic interaction graph computation for chi^2, second-derivative certificate, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is exact guess-and-determine linearization of the chi iterates alone, with guessed coordinates fixed for all assignments and affineness measured by vanishing second derivatives on unguessed directions; guessing combined with AND gates, adaptive guessing, the theta-rho-pi-iota steps and multi-round budgets are not priced here."
+}

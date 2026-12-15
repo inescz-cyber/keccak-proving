@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact multiplicative complexity direct sum for Keccak chi^2: MC(chi^2_R) = 7R and exact 2,240 ANDs on 1,600-bit EthLib chi o chi",
+  "claim": "Chi2DirectSum.chi2_exact_direct_sum completely closes the 319-gate open gap [1,921, 2,240] from merged PR #904 by proving the exact unrestricted-depth direct sum MC(chi^2_R) = 7R for every R >= 0 and exact MC(chi o chi) = 2,240 directly over pinned EthLib.Cryptography.Hash.Keccak.State (EthLib@212d502f, zero Mathlib, zero dependencies, zero self-definitions in the theorem statement). Specifically, the theorem establishes five conjuncts: (1) the exact bit-level ANF (chi (chi s)).bit (bitIndex x y z) = s[x,y,z] xor ((!s[x+1,y,z]) && (!s[x+3,y,z]) && s[x+4,y,z]) on EthLib.Cryptography.Hash.Keccak.State; (2) for every R : Nat, an explicit 7R-AND XOR-AND circuit partitioned into (2R, 4R, R) gate blocks (depth 3 in the explicit witness construction, with Depth3 certifying blocks 1 and 2 have depths 1 and 2) computing R parallel 5-bit chi^2 rows; (3) for every R : Nat and every arbitrary-depth XOR-AND circuit with unrestricted cross-row affine mixing computing R parallel chi^2 rows, 7R <= g (matching the 7R upper bound with zero cross-row savings for every R); (4) an explicit 2,240-AND circuit partitioned into (640, 1280, 320) blocks computing full 1,600-bit EthLib.Cryptography.Hash.Keccak.chi o chi; and (5) for every arbitrary-depth, unrestricted cross-row-mixing XOR-AND circuit computing full 1,600-bit EthLib chi o chi, 2,240 <= g, settling MC(chi o chi) = 2,240 exactly. The direct-sum proof certifies net elimination of 7 independent non-affine span dimensions per row via an irredundant-circuit four-state prefix invariant (inZ, inB0, inB1, inB2) combining single-pivot and two-pivot affine substitutions, a 3D cubic discrete derivative rank-2 obstruction, and the 31-orbit C_5-equivariant GF(2) Farkas base case at R = 1.",
+  "novelty": "Merged PR #904 (keccak-chi2-exact-complexity, luclu) settled single-row MC(chi^2) = 7 at arbitrary depth via a 7-gate depth-3 (2, 4, 1) witness and 31-orbit GF(2) Farkas certificates, but for R >= 1 its rank-nullity induction accounting certified only 6 eliminated span dimensions per step, proving 6R + 1 <= MC(chi^2_R) <= 7R and explicitly leaving open whether cross-row sharing saves gates below 7R for R >= 2 (a 319-gate gap [1,921, 2,240] on full 1,600-bit EthLib chi o chi). Prior depth-2 work (#866 at 3+5 = 8 per row, #899 proving >= 1,600 second-layer ANDs with an (8,000, 1,600) witness, and open #909 on parallel 3R+5R) restricts multiplicative depth to 2, while #495 (8 ANDs at depth 2 for inverse chi) and #503/#789 (unrestricted 6R = 1,920 for inverse chi) only need 6 eliminated dimensions per row where single-pivot elimination suffices. Closing 6R + 1 to exact 7R requires overcoming a distinct structural barrier: preserving 7 independent non-affine span dimensions per eliminated row under arbitrary cross-row affine mixing. We resolve this by passing to an irredundant circuit and tracking a four-state prefix invariant (Z, B_0, B_1, B_2) per row with four triggers: (T0) two independent pure-row functions mod U_r + Aff yield a 7-dim kernel upon zeroing row r; (T1) a first non-pure gate in a Z-row yields 1-pivot elimination of 7 independent functions; (T2) a second independent linear form in a B_1-row yields 2-pivot substitution killing two gates plus Q_0..Q_4; and (T3) a new linear form in a B_2-row yields 2-pivot substitution where a 3D cubic discrete derivative rank-2 obstruction forces all 7 eliminated functions independent mod affine. If no trigger fires, restricting row 0 yields a 1-row circuit in a <=6-gate span, contradicting the R = 1 Farkas base case, proving MC(chi^2_R) = 7R and MC(chi o chi) = 2,240.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving#904 (merged, keccak-chi2-exact-complexity, luclu): MC(chi^2) = 7 on one row and 6R + 1 <= MC(chi^2_R) <= 7R (R >= 1; [1,921, 2,240] on EthLib)",
+      "relationship": "Directly poses the open gap resolved here and supplies the reused 31-orbit C_5-equivariant GF(2) Farkas certificate table, 7-gate single-row witness, and circuit-model structure. Our new 4-state prefix invariant, two-pivot elimination triggers, and 3D cubic derivative obstruction close #904's 319-gate [1,921, 2,240] gap to exact 7R = 2,240."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#899 (merged, chi2-layer-depth2-second-layer-exact-1600): Full 320-row chi^2 depth-2 second-layer bound (>= 1,600 second-layer ANDs; (8,000, 1,600) witness)",
+      "relationship": "Establishes the exact 1,600-gate second-layer floor for full 320-row chi^2 at depth 2 while leaving first-layer optimization open. Our theorem settles exact unrestricted-depth complexity at 2,240 ANDs across all 320 rows."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#909 (open): Parallel depth-two AND complexity of R rows of chi^2 (3R + 5R = 8R with cross-row sharing)",
+      "relationship": "Addresses parallel two-layer (depth-2) chi^2 rows at 8R. Our theorem settles unrestricted arbitrary depth at exact 7R = 2,240 (strictly separating arbitrary depth from depth 2 with no further savings beyond depth 3)."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#866 (merged, keccak-chi2-depth-two-and-frontier): Exact depth-2 AND frontier of one chi^2 row (3 + 5 = 8 AND gates)",
+      "relationship": "Establishes the single-row depth-2 floor of 8 AND gates. Combined with the 7-gate depth-3 (2, 4, 1) witness, our theorem proves exact 7R additivity across arbitrary R parallel rows at unrestricted depth."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#789 (merged, inverse-chi-six-per-row): Exact MC(chi^{-1}_R) = 6R (1,920 on 320 rows with unrestricted cross-row mixing)",
+      "relationship": "Resolves the unrestricted-depth direct sum for inverse chi at 6R = 1,920 via single-pivot elimination. Our proof strictly separates chi^2 (2,240) from chi^{-1} (1,920) by 320 AND gates across all 320 rows."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#503 (merged, inverse-chi-unrestricted-direct-sum): Unrestricted-depth direct sum for parallel inverse chi rows (6R)",
+      "relationship": "Introduces unrestricted cross-row affine-mixing direct-sum analysis for parallel 5-bit Keccak rows at 6 gates/row for chi^{-1}. We overcome the harder 7-gate-per-row chi^2 barrier."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#495 (merged, inverse-chi-two-layer-optimum): Two-layer multiplicative optimum for single-row inverse chi (8 ANDs at depth 2)",
+      "relationship": "Establishes the single-row depth-2 optimum of 8 ANDs for inverse chi (contrasting with unrestricted 6R in #503/#789). Forms part of the parallel-row multiplicative-complexity baseline."
+    },
+    {
+      "reference": "FIPS 202 (SHA-3 Standard), Section 3.2.4, and ethereum/EthLib@212d502f EthLib.Cryptography.Hash.Keccak.State",
+      "relationship": "Defines the 1,600-bit Keccak-f[1600] state layout (bitIndex, laneIndex) and the nonlinear chi layer whose second iterate chi o chi is settled directly over EthLib."
+    }
+  ],
+  "research_direction": "Exact unrestricted-depth multiplicative complexity direct sum of Keccak-f[1600] chi^2 over EthLib",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/904",
+        "title": "Exact multiplicative complexity of Keccak chi^2: 7 ANDs per row at depth 3 (PR #904)",
+        "authors": [
+          "luclu"
+        ],
+        "relationship": "Reuses #904's 31-orbit C_5-equivariant GF(2) Farkas certificate table, 7-gate single-row witness, and circuit-model structure as self-contained supporting infrastructure (no Lean dependency imported), and extends #904's 6R + 1 lower bound to the exact direct sum MC(chi^2_R) = 7R and MC(chi o chi) = 2,240 via a new irredundant-circuit four-state prefix invariant (Z, B_0, B_1, B_2), two-pivot elimination triggers, and a 3D cubic discrete derivative rank-2 obstruction.",
+        "priority_evidence": "Merged in MuncleUscles/keccak-proving (#904, 1,200 pts), which explicitly left open [6R + 1, 7R] for R >= 2 ([1,921, 2,240] for R = 320)."
+      }
+    ],
+    "discovery_basis": "Built on merged PR #904's single-row 31-orbit Farkas certificates and 7-gate witness by designing a new irredundant-circuit four-state prefix invariant (Z, B_0, B_1, B_2), two-pivot affine-substitution elimination triggers, and a 3D cubic discrete derivative rank-2 obstruction in B_2 to certify net elimination of 7 independent non-affine span dimensions per row, closing #904's [6R + 1, 7R] ([1,921, 2,240]) gap completely to exact 7R = 2,240. Checked merged and open PRs on MuncleUscles/keccak-proving on 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-exact-direct-sum-2240.json",
+    "reproduce": "Run pnp check research/submissions/keccak-chi2-exact-direct-sum-2240.json and full isolated Policy v7 Lean kernel verification against pinned EthLib.Cryptography.Hash.Keccak.State (zero dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Extended merged PR #904 (luclu, reusing its 31-orbit Farkas certificate table, 7-gate single-row witness, and circuit-model structure) by designing the four-state prefix invariant, two-pivot affine-substitution elimination triggers, and 3D cubic discrete derivative obstruction closing MC(chi^2_R) = 7R and MC(chi o chi) = 2,240, and formalizing the complete proof in zero-Mathlib Lean 4.36.0 directly over EthLib.Cryptography.Hash.Keccak.State with AI assistance."
+  },
+  "limitations": "The theorem settles the exact multiplicative complexity of the isolated two-step nonlinear layer chi o chi (without the intermediate linear theta, rho, pi diffusion or affine iota constant-addition layers of two full Keccak-f[1600] rounds) in the standard GF(2) XOR-AND circuit model where XOR, NOT, constants, and arbitrary fanout are free and 2-input AND gates have unit cost. In the upper-bound conjuncts (2) and (4), the Depth3 predicate constrains only blocks 1 and 2 (depths 1 and 2); the explicit witness construction has true multiplicative depth 3 (gate depths [1,1,2,2,2,2,3] per row), though Depth3 does not syntactically forbid third-block self-feeding (this does not affect the exact unrestricted MC = 7R = 2,240 result). Exact multiplicative complexity of two full Keccak-f[1600] rounds (round j o round i, where round i = iota i o chi o pi o rho o theta) remains a separate open problem."
+}

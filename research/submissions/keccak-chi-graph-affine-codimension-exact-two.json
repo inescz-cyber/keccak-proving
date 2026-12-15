@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two affine equations are necessary and sufficient to avoid the Keccak chi layer graph",
+  "claim": "Contribution.result prices affine subspaces disjoint from the Keccak chi layer graph, in equation-count (codimension) form. A point has, for each chi row, five input coordinates and five output coordinates; the graph point of an input state X has output coordinates chi(X) row by row, with chi(u)_i = u_i xor ((not u_{i+1}) and u_{i+2}). An affine equation is normalized as E(p) = true, where E is an affine functional on points (E(p xor q) = E(p) xor E(q) xor E(0)) depending only on the first n rows; a general affine equation E(p) = c is put in this form by flipping the constant. The theorem proves both sides of the exact frontier. One equation never avoids the graph: for every n and every such E, if E(p) = true for some point p (the solution set is nonempty), then E(graph X) = true for some input state X, so every nonempty affine hyperplane meets the chi layer graph. Two equations suffice at the full 320-row Keccak-f[1600] layer: E1(p) = x_{0,0} xor y_{0,0} and E2(p) = x_{0,1} xor y_{0,1} are affine, depend only on the first row, are jointly true at some point, and are never jointly true on the graph, because on the graph they equal (not x_{0,1}) and x_{0,2} and (not x_{0,2}) and x_{0,3}, which cannot both be 1. Hence the minimum number of affine equations defining a nonempty affine subspace disjoint from the chi layer graph is exactly two; equivalently, by standard linear algebra, the largest affine subspace contained in the complement of the graph has codimension exactly 2 (dimension 10n - 2 for n rows, 3198 for the 320-row layer). The mechanism is a four-corner identity: xoring the graph points at inputs 0, e_{t+1}, e_{t+2}, e_{t+1} xor e_{t+2} in one row gives exactly the output-coordinate unit vector at position t, since the second derivative of chi in those two directions is that unit; input-coordinate units are then obtained from two graph points modulo output units. So an affine functional constant on the graph is constant everywhere.",
+  "novelty": "The credited largest-affine-subspace result for the chi layer graph prices subspaces contained in the graph (dimension exactly 2n) and its limitations state explicitly that affine subspaces contained in the complement of the graph are not priced. This closes that stated gap with the exact codimension: one affine equation cannot avoid the graph, two can. It is distinct from invariant-subspace results (a subspace preserved by chi, a different property from being disjoint from the input/output graph) and from affine hyperplane restrictions on the chi inputs alone (here the equation may use input and output coordinates jointly, which is exactly what makes the four-corner second-derivative identity available). Searches for affine subspace in the complement, hyperplane meeting the chi graph, codimension and disjoint affine formulations across credited and open track titles found no such result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1072",
+      "relationship": "Credited exact maximum dimension 2n of an affine subspace contained in the Keccak chi layer graph; its limitations state that affine subspaces contained in the complement of the graph are not priced. The present result prices exactly that complement side, in codimension form."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph is studied here. The standard defines the permutation only; it contains no affine-subspace or codimension pricing of the chi layer graph or its complement, which is the content of this submission."
+    }
+  ],
+  "research_direction": "Exact affine codimension of a subspace disjoint from the Keccak chi layer graph",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1072",
+        "title": "Largest affine subspace in the Keccak chi layer graph has dimension exactly 2n: 640 for Keccak-f[1600]",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Prices affine subspaces inside the graph and states the complement side as not priced; this submission answers the complement side.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4).",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Read the stated complement limitation of the credited largest-affine-subspace result. For the upper side, two adjacent output equations in one row, y_i xor x_i = 1 and y_{i+1} xor x_{i+1} = 1, are jointly impossible on the graph because they force x_{i+2} to be both 1 and 0. For the lower side, the second derivative of chi in input directions e_{t+1}, e_{t+2} is exactly the output unit at t, so xoring four graph points isolates every output coordinate unit, and two graph points then isolate every input coordinate unit modulo output units; an affine functional therefore cannot separate the graph from any point with a single equation. Compared against credited and open track titles for complement, hyperplane, codimension and disjoint affine formulations; no such pricing exists."
+  },
+  "attribution": {
+    "contributions": "Formalized the exact affine codimension frontier for subspaces disjoint from the Keccak chi layer graph: the four-corner second-derivative identity isolating output units, input units modulo output units, constancy of an affine functional on the graph implying constancy everywhere by row induction, and the two-equation construction at 320 rows, in core Lean 4.36.0 with no imports and axioms propext, Classical.choice, Quot.sound.",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope is one chi layer (n rows in the one-equation impossibility, the 320-row Keccak-f[1600] layer in the two-equation construction) and affine equations on input/output coordinates, formalized in equation-count form with equations normalized to E(p) = true for an affine functional E depending on finitely many rows; the dimension formulation (largest affine subspace in the complement has dimension 10n - 2) follows by standard linear algebra and is not itself formalized. Nonlinear equations, affine subspace trails through multiple rounds with diffusion, and the linear theta-rho-pi-iota layers are not priced here.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-graph-affine-codimension-exact-two.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

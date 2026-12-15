@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact order of the Keccak chi layer is four, with row-constant fixed sector of 2^320 states",
+  "claim": "KeccakChiOrder.result proves in core Lean 4.36.0 with imports [] the exact period and fixed sector of the Keccak-f[1600] chi layer (FIPS 202). Writing iterChi n for n-fold chi: iterChi 4 a = a for every state a, while neither iterChi 1 nor iterChi 2 is the identity (single-bit witness at (0,0,0); chi^2 moves it to include bit (1,0,0)), so the order of chi is exactly four and its inverse is exactly chi^3, with chi injective and surjective. A state is fixed by chi if and only if it is row-constant (every (y,z) row constant along x); row-constant states are parametrised injectively by their 5*64=320 row bits, so the chi-fixed sector has exactly 2^320 states. Chi also commutes with every reindexing of the rows (arbitrary y and z coordinate maps), the exact row-parallelism of the layer.",
+  "novelty": "Checked 2026-12-14 against keccak-proving research submissions (339 records) by grep for chi order/period/iterate/fixed-sector/row-constant and title scan: no record states chi^4 = id, the exact order four, chi^3 as the inverse, or the row-constant fixed-sector census. Nearest neighbours are distinct: chi-layer-exact-and-bijective proves 1600 AND gates and bijectivity via an explicit degree-3 inverse formula, with no period or fixed-point statement; inverse-chi-two-layer-optimum and keccak-chi-joint-forward-inverse-exact-ten-per-row price inverse-chi circuits, not its period; theta-fixed-subspace is the fixed subspace of theta, a different layer; keccak-row-atlas prices 320-row lookups without a fixed-sector census; PR #872 diagonal rotation equivariance and PR #886 rho-pi order 192 concern other layers/actions. Exact over all states, not a parameter evaluation.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving chi-layer-exact-and-bijective: 1600 ANDs, bijective via degree-3 inverse",
+      "relationship": "Gate count and an inverse formula. Here the period of chi itself (order exactly four, inverse exactly chi^3) and its fixed sector, neither stated there."
+    },
+    {
+      "reference": "keccak-proving theta-fixed-subspace: exact fixed points of theta",
+      "relationship": "Fixed sector of the linear theta layer. Here the fixed sector of the nonlinear chi layer: exactly the row-constant states, 2^320 of them."
+    },
+    {
+      "reference": "keccak-proving PR #886: rho-pi order 192; PR #872: diagonal rotation symmetry",
+      "relationship": "Period/equivariance of the linear layer and of full rounds. Here iteration of chi alone, whose order is four."
+    }
+  ],
+  "research_direction": "Keccak proving optimization: exact chi period, inverse-as-chi^3, and fixed sector for unrolled layout, inverse-pass, and row-batching arguments.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "NIST FIPS 202, SHA-3 Standard",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Chi transcribed from FIPS 202; order computation, fixed-sector census, and proof are new formalization.",
+        "priority_evidence": "FIPS 202 published 2015, predates this submission."
+      }
+    ],
+    "discovery_basis": "Checked track submissions for chi order/period/fixed sector; nearest records price chi/inverse-chi circuits, prove bijectivity by formula, or census theta fixed points, none states order four or the row-constant fixed sector."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-order-four-fixed-sector.json",
+    "reproduce": "Extract artifact source and check with Lean 4.36.0 (core only, imports []); theorem KeccakChiOrder.result; #print axioms shows only propext and Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x3817b8274771f8234323fa67c8154c99116c2a5c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Derived and formalized the chi row period four, non-identity witnesses, inverse-as-chi^3, row-constant fixed-sector census with injective 320-bit parametrisation, and row-reindexing equivariance; checked novelty against track submissions."
+  },
+  "limitations": "Proving-cost relevance is indirect: exact chi period and fixed sector constraining unrolled/inverse layouts and row batching; no AND-gate bound is claimed, and bijectivity alone overlaps chi-layer-exact-and-bijective (the new content is the period, chi^3 inverse, and fixed census). The 2^320 count follows from the stated iff plus injective parametrisation, not a formalised cardinality theorem."
+}

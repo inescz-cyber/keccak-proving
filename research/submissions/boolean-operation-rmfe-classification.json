@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact Boolean-operation RMFE classification: quadratic ops at AND width, affine ops separate, projections impossible if commutative",
+  "claim": "OpRmfe.result (core Lean 4.36.0, imports []) classifies exactly which Boolean operations admit binary RMFE packing, for every k, packed width d, product width e and bilinear product star (polynomial/field/tower products are instances): encoders map k channel bits to d packed bits, one bilinear product, decoder recovers coordinatewise f. (1) Additive encoders/decoder (two encoders allowed): f packs iff f=AND (and AND packs at that width) or f=constant false; OR/XOR/NAND/NOR/projections/implications never pack additively at any width. (2) Affine encoders/decoder: f packs iff f is quadratic f(a,b)=c xor (a xor alpha)(b xor beta) (AND,NAND,OR,NOR,a-and-not-b,not-a-and-b,implications), in which case affine packing at width d is exactly additive AND packing at width d, so all quadratic ops have precisely the AND frontier d*(k) (OR/NOR pack at k=32 in width 52 and no smaller than AND); or f is affine f(a,b)=p*a xor q*b xor f(0,0), equivalent to packing its linear representative (constant/projection/xor type). (3) Same-encoder commutative packing forces f symmetric: projections and asymmetric quadratics cannot pack at any width; AND/NAND/OR/NOR pack affinely with one encoder iff AND packs additively with one encoder. (4) Regimes are incomparable (explicit separations in artifact): projection packs affinely at k=2,width 3 while AND does not pack additively there even with two encoders; AND packs at k=1,width 1 while xor does not pack affinely there even with two encoders. Proof: affine normalization to second difference g(a,b)=f(a,b) xor f(a,0) xor f(0,b) xor f(0,0); g(1,1) is the dichotomy invariant. Statement notation: A2/F2 = two-encoder additive/affine packing, A1/F1 = same-encoder additive/affine packing, Q = quadratic, B = bilinear product, L = affine-with-offset, S = projection-separating product, T = one-bit AND.",
+  "novelty": "Checked 2026-12-14: all 423 credited research slugs, bricks index, 496 open + 687 closed PR titles/heads; no credited/open operation-level RMFE classification. Credited work prices AND widths/readouts and AND encoder regularity (affine offsets gain zero width). New axis is the operation: all sixteen ops split into quadratic ops with exactly the AND width frontier under affine packing, affine ops in a provably incomparable regime, and a symmetry obstruction under same-encoder commutative packing. Two-sided iff over all k,d,e,products and ops, attained by explicit shifts; not a parameter slice/readout/gated variant/census. Open joint AND-XOR prices two outputs jointly; open quadratic-readout recovers quadratic forms from one square; neither classifies coordinatewise operation packing.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited affine-rmfe-zero-width-gain",
+      "relationship": "Affine offsets gain zero width for AND. Here all sixteen operations are classified; quadratic ops inherit AND frontier, affine ops are incomparable, additive admits only AND/const-false."
+    },
+    {
+      "reference": "keccak-proving credited diagonal-rmfe-exact-width-k; scalar-dot-product-rmfe-exact-width-k",
+      "relationship": "Diagonal/scalar AND readouts exact width k. Not two-operand operation classification."
+    },
+    {
+      "reference": "keccak-proving PR #1215 (open) joint AND-XOR RMFE; PR #1040 (open) quadratic-readout RMFE; PR #830 (open) nonlinear-encoder zero gain",
+      "relationship": "Joint two-output readout, single-operand quadratic readout, and AND encoder regularity respectively; none classifies single coordinatewise operations."
+    }
+  ],
+  "research_direction": "GF(2) RMFE binary channel packing: exact Boolean-operation classification and width equivalence of quadratic operations with AND",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched credited slugs, bricks, open/closed PR titles 2026-12-14; nearest records price AND widths/readouts/regularity. Second-difference normalization dichotomizes quadratic vs affine operations."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/boolean-operation-rmfe-classification.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 -DwarningAsError=true (core only, imports []); exit 0 locally on 2026-12-14, no sorry/native_decide/bv_decide, OpRmfe.result axioms are propext and Quot.sound only. pnp check estimatedStatementBytes 10915."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x415E66594ba94f33e4b8595332E79B5861C1AC38",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse"
+    },
+    "contributions": "AI-assisted: operation-classification observation, second-difference normalization proof, separations, core-Lean formalization, and duplicate check against credited/open keccak-proving records."
+  },
+  "limitations": "Exact additive/affine encoders/decoders with bilinear product only; nonlinear encoders/decoders not classified. No width formula for xor/projection at a specific product is claimed; separations show it cannot be read off the AND frontier."
+}

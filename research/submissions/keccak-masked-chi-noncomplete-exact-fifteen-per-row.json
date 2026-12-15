@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Non-complete three-share masked Keccak chi layer costs exactly 15 field multiplications per row: 4,800 for 320 rows",
+  "claim": "Contribution.result proves the exact arithmetic multiplicative complexity of a non-complete three-share masked Keccak chi layer. Fix n chi rows whose entries are secret-shared over a field K as sums of three shares. A masking is non-complete (the threshold-implementation condition) when output share t at every row and position does not depend on any input share of index t, in any row or position, while the three output shares at (r, i) sum to the chi output x_i + (1 - x_{i+1}) * x_{i+2} of the summed input shares. An arithmetic circuit is a sequence of multiplication gates, each the product of two wires in the K-span of the affine wires and the strictly earlier gates, so addition, scalar multiplication, fanout, arbitrary depth, cross-row sharing and row-mixing output shares are all free and only multiplications are counted. Over every field, any such circuit computing a non-complete masking needs at least 15*n multiplication gates: exactly three times the unmasked per-layer field cost, with no discount from sharing or mixing. Over every field with more than two elements (any parameter a outside {0, 1}, in any characteristic, including the prime and extension fields of Keccak provers) 15*n gates suffice, one rank-one gate per output share, so the masked 320-row Keccak-f[1600] chi layer costs exactly 4,800 field multiplications. This is far below the naive cross-term count: expanding (1 - X_{i+1}) * X_{i+2} in shares has nine share products per output position, and routing each product term to an output share missing both of its indices costs 45 gates per row, while partial-sum sharing costs 30 per row. The lower bound is the polar second-difference form: at basis inputs supported on the two shares other than t, at the adjacent pair (i+1, i+2) of row r, non-completeness kills the other two output shares, so output share (r, i, t) alone carries the full chi polar form with coefficient -1; hence all 15n output-share polar forms are linearly independent over any field, while every computed wire's polar form lies in the span of the gates' polar forms. The construction splits each diagonal share product A_u * B_u between the two output shares other than u with coefficients a, -a/(1-a), 1/(1-a) summing to one on each diagonal, so every output share's quadratic part is a single rank-one product of affine wires in the two shares it may see.",
+  "novelty": "Open PR #703 proves three shares are necessary and sufficient for a non-complete masked chi layer and explicitly does not claim the gate count of its construction; masked-readout work prices AND gates for reading out masked outputs, not for computing a full non-complete masking. The exact field-multiplication cost of the masking itself was open: a priori the nine cross terms per output position, the non-completeness constraint that each output share misses one share index everywhere, and free sharing across rows and positions could have put the frontier anywhere between the 15n output-share count and the 45n cross-term count, possibly depending on characteristic. The theorem closes this exactly: 15n over every field with more than two elements, with a characteristic-free 15n lower bound over every field, so non-complete masking multiplies the chi layer's field-multiplication cost by exactly three and no circuit trick -- row mixing, shared partial products, cancellation -- beats one gate per output share. The rank-one diagonal-splitting coefficients a, -a/(1-a), 1/(1-a) are the mechanism that avoids the cross-term blow-up. Searches for non-complete masked chi gate counts, masked chi multiplication cost, threshold-implementation chi AND gates and three-share chi exact gates across open, closed and merged PRs found no masked-layer gate frontier; the nearest neighbours are the share-threshold result #703, masked readout AND frontiers, and the unmasked field frontier of five multiplications per row, each a different quantity.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving open PR #703: exact share threshold for non-complete masked Keccak chi layer, three shares iff",
+      "relationship": "Proves the share count threshold and explicitly leaves uniformity and AND-gate counts of the construction unclaimed. Here the gate count is closed exactly in the arithmetic-circuit model over a field: 15n multiplications, one per output share, with a matching lower bound for every non-complete masking, including row-mixing ones."
+    },
+    {
+      "reference": "keccak-proving PR #814: Keccak chi layer over any field costs exactly five multiplications per row, 1,600 for the full layer",
+      "relationship": "The unmasked field frontier. Here the entries are three-share secret-shared and every output share must miss its own share index; the exact cost is exactly three times the unmasked frontier, 4,800 for 320 rows, which neither the unmasked result nor the cross-term expansion predicts."
+    },
+    {
+      "reference": "keccak-proving open PRs #734 and #738: masked Keccak chi readout AND/XOR and AND-randomness Pareto frontiers",
+      "relationship": "Price reading out masked chi outputs under fault and probing models. Here the full masked layer itself is computed with non-complete output shares that propagate through further rounds, and the quantity is exact field multiplications, not readout gates or randomness."
+    },
+    {
+      "reference": "keccak-proving credited masked chi readout results: exactly |L| AND gates for a masked readout set L",
+      "relationship": "Boolean readout cost for a chosen output set. Here all 15n output shares of a non-complete masking are computed over an arbitrary field with free addition and scalar multiplication; the frontier is exact at one multiplication per output share."
+    }
+  ],
+  "research_direction": "keccak: exact field-multiplication cost of non-complete three-share masked chi layer -- masked proving / threshold-implementation frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), the only nonlinear step, whose three-share non-complete masking is priced here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Three shares are known to be necessary and sufficient for a non-complete masked Keccak chi layer, with the gate count explicitly left unclaimed. Expanding the chi product in shares gives nine cross terms per output position and the obvious routing costs 45 gates per row, partial sums 30, so the exact frontier was unclear. The polar second-difference form settles the lower bound: basis inputs supported on the two shares other than t kill the other two output shares by non-completeness, isolating output share (r, i, t) with coefficient -1, so all 15n output-share polar forms are independent over any field even when output shares mix rows. For the construction, splitting each diagonal share product between the two output shares that may see it, with coefficients a, -a/(1-a), 1/(1-a) for a parameter a outside {0, 1}, makes every output share's quadratic part rank one, hence a single multiplication gate; the affine part rides on the previous share. Formalized in Lean with Mathlib-only imports, compiled locally with Lean 4.36.0, no sorry or native_decide, no credited dependencies; axioms propext, Classical.choice, Quot.sound. Duplication checked against credited submissions and open, closed and merged PRs for non-complete masked gate counts, masked multiplication cost, threshold-implementation gates and three-share exact gates; distinct from the share-threshold result, masked readout frontiers and the unmasked five-per-row frontier."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-masked-chi-noncomplete-exact-fifteen-per-row.json",
+    "reproduce": "pnp check research/submissions/keccak-masked-chi-noncomplete-exact-fifteen-per-row.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and PRs, polar-form lower bound for non-complete output shares, rank-one diagonal-splitting construction, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is one chi layer (n rows, in particular the 320-row Keccak-f[1600] layer) with three additive shares over a field, counting only multiplication gates with addition and scalar multiplication free; the matching construction needs a field element outside {0, 1}, so over GF(2) only the 15n lower bound is claimed and the exact Boolean AND cost of a non-complete masking remains open. Uniformity of output shares, randomness, glitch and probing security beyond non-completeness, and the linear theta-rho-pi-iota layers (which are sharewise affine) are not priced here."
+}

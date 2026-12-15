@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "The stable Keccak GKR verifier's projection check needs 16 field multiplications per layer, not 47",
+  "research_direction": "Challenge I-D: exact, transcript-preserving cost refinement of the pinned stable leanVM Keccak GKR verifier (verify_layer step 1, the RMFE projection check)",
+  "claim": "In stable leanVM at d3228718, verify_layer step 1 (keccak.rs:132-139) computes projected = sum over c < 47 of functional_c * product[c], with functional_c the sum of the instance weights mu[i] whose RMFE_PROJECT mask has bit c; mask 1 (0x7fffffffffff) covers every c, so the loop makes 47 field multiplications per layer. Swapping the bilinear sum to sum over i < 16 of mu[i] * (sum of product[c] over the c of mask i) gives the same value with 16. Both orders are modeled as arithmetic expressions built from the pinned masks, with E::sum as a left fold from zero (field.rs:125-127): for every commutative ring and every mu and product, the two have equal value, so the KeccakProduct require decides identically on every proof; the pinned order has exactly 47 multiplication and 417 addition nodes, the swapped order 16 and 386. A verify_keccak of depth D saves 31 D multiplications and 31 D additions, with the transcript untouched.",
+  "novelty": "Credited PR 169 counts the layer prover and the verifier's two equality comparisons per layer, and credited PR 273 characterises the sixteen masks; credited PR 550 factors the verifier's slot-opening loop. None touches the step-1 projection product, whose cost is set by the 47 coefficient columns rather than the 16 instance rows; the swap is valid for any mask table and exact for the pinned one.",
+  "limitations": "The step-1 loop and E::sum are transcribed into Lean with file and line citations; the Rust patch is not compiled or benchmarked here. The meter counts generic field operations in the projected sum only; the iota term, the require and the rest of verify_layer are unchanged code. The saving is small next to the layer's other verifier work (the 1,600-product weight table and the 1,625-product position check), which this record does not change.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L129-L151",
+      "relationship": "Pinned verify_layer step 1: the 47-multiplication projection loop transcribed as `original`, and the KeccakProduct require it feeds."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L30-L51",
+      "relationship": "Pinned RMFE_PROJECT masks, transcribed as `masks`."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/field.rs#L125-L127",
+      "relationship": "Pinned E::sum, a fold from ZERO, which sets the addition count."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/169",
+      "relationship": "Credited exact multiplication counts for the layer prover and the verifier's comparisons; does not count or change the projection product."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/273",
+      "relationship": "Credited characterisation of the pinned RMFE_EMBED and RMFE_PROJECT masks used here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/550",
+      "relationship": "Credited factoring of the verifier's slot-opening loop in the same file; a different loop, and the savings add."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned verify_layer step 1 against the RMFE_PROJECT masks, observed that every one of the 47 coefficient functionals is nonzero while only 16 instance weights exist, and proved the exchanged order equal with exact operation counts."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with Claude Code, found the exchange, proved value equality and the exact operation counts in Lean.",
+    "agent": {
+      "harness": "claude-code",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-verifier-projection-swap.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-verifier-projection-swap.json --lean"
+  }
+}

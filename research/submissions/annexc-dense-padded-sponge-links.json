@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact adaptive error for a dense quadratic GKR check of every padded Keccak-256 sponge link",
+  "claim": "For every byte message, EthLib pad10*1 gives B>=1 blocks. For arbitrary proposed permutation inputs compare each to absorb of the previous permutation output (initially zero) and its 1088-bit paddedBlock. Vanishing signed bit differences imply the final state is absorbAll. For ANY broken link, including a capacity change, over q=2130706433^5 and N=1600B the minimum rejection count among causal quadratic discrepancy strategies is q^(N-1)(q-1)(q-2)^d on q^(N+d) tapes. Thus maximal false acceptance is 1-(1-1/q)(1-2/q)^d. Take d=ceil(log2 N) for a zero-extended Boolean address table.",
+  "novelty": "Instead of fingerprinting packed words at a common point, independently weight every block-bit. One nonzero coordinate gives exactly one cancelling weight per complement assignment, irrespective of how many links fail. In quadratic sumcheck of the product of weight and residual multilinear extensions, subtract honest messages: every quadratic with endpoint sum s has form sx+a(1-2x)+bx(x-1). Choosing (a,b)=(0,-s) hits 0 and 2 and stays healed thereafter. The count includes the initial cancellation and all adaptive continuations.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #739 and #737",
+      "relationship": "Shared packed and lane challenges economize randomness. This different dense test pays N field samples for an exact, trace-independent cancellation count."
+    },
+    {
+      "reference": "Keccak-proving #735",
+      "relationship": "Permutation zerocheck concerns internal gates; here the tested equations connect successive padded absorptions across the entire message."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/annexc-dense-padded-sponge-links.json",
+    "reproduce": "Replay the verified theorem in the artifact using the pinned Lean 4.36 formal verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted design and Lean proof of the sponge invariant, projection count and optimal adaptive strategy."
+  },
+  "limitations": "Boundary discrepancy game only. Assumes fixed inputs, exact permutations, independent uniform coins and exact terminal checking. Does not.",
+  "research_direction": "I-D: multi-block Keccak sponge chaining soundness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the dense projection and tight continuation count directly from the pinned bit sponge and quadratic endpoint constraint."
+  }
+}

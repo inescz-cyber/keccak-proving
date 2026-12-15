@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "64-way Keccak over Goldilocks: 38,401 global words versus 38,400 residues plus exactly 601 carry checks",
+  "claim": "For 24 independently openable Keccak-f[1600] input cuts, each bit position holds a 64-bit SIMD word. Recovering all 64 states per cut and hence their EthLib transitions is possible with n Goldilocks symbols iff n >= 38401. With each word's modular residue fixed, n additional field-valued checks suffice iff n >= 601, even allowing arbitrary nonlinear checks of the entire input. Packing only the overflow flags attains 601. When adjacent states satisfy the 23 local links, the final transition produces the EthLib permutation in every slot.",
+  "novelty": "Keeping the direct residues costs 600 more symbols than recoding globally. The zero-residue fiber contains independent choices of zero or the modulus at every position. Conversely the residue plus one threshold bit resolves each word. An integer induction bounds the radix loss for both banks without logarithmic approximations; finite enumeration, index widening and inverse enumeration give the packings.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #606, #607 and #609",
+      "relationship": "These address rho or iota witnesses. Here the obstruction is modular aliasing across parallel instances, not rotations or constant selection."
+    }
+  ],
+  "research_direction": "Lossless SIMD boundary commitments for Keccak provers",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by contrasting the largest residue fiber with unrestricted finite coding. Comparison limited to the supplied track digest, not a literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/goldilocks-simd-carry-frontier.json",
+    "reproduce": "Replay Main.frontier using the pinned Lean 4.36 full verifier with Mathlib and EthLib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Checks count stored field symbols, not gates or polynomial identities. The noncomputable enumeration is a capacity witness, not an efficient implementation. Lower bounds apply before imposing links, not to valid trajectories alone."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Private-order swap of two Keccak chi layers costs exactly 15 AND gates per row: 4,800 for two full states",
+  "claim": "For R Keccak chi rows (R = 320 for a full 1,600-bit state), consider two input states A and C, each consisting of R five-bit chi rows, together with one shared private order bit b. The ordered pair (Y, Z) is (A, C) when b = 0 and (C, A) when b = 1, row by row and bit by bit. The circuit must output every bit of the ordered pair Y and Z and every bit of the Keccak chi layer applied to both ordered states, chi(Y) and chi(Z), where chi acts on each five-bit row by chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) with indices modulo 5. A representation with m gates lists m sequential AND gates, each the AND of two affine forms in the inputs (the order bit and all A and C bits) and previous gate bits, with every output bit an affine form in the inputs and gate bits, correct for every order bit and every pair of states. The theorem SwapChi.main proves such a representation exists if and only if 15 * R <= m, for every R and m: the exact AND cost is 15 gates per chi row. In particular privately ordering two full 1,600-bit Keccak states and applying chi to both ordered states costs exactly 4,800 AND gates, and one row costs exactly 15, with no circuit using one gate fewer at either size. The construction uses five swap products b and (a_i xor c_i) per row, five chi(Y) products, and five chi(Z) products. The lower bound extracts second finite differences in three direction families: adjacent A-neighbour directions isolate the quadratic part of chi(Y), adjacent C-neighbour directions isolate that of chi(Z), and order-bit/A-bit directions isolate the swap products; suitable combinations of the outputs make these extractions an identity matrix of size 15R factoring through the m gate bits, so pivot elimination forces m >= 15R with no assumption on gate sharing, depth, or operand form beyond sequential ANDs of affine forms. Sharing gates between the swap and the two chi layers therefore cannot save a single gate.",
+  "novelty": "Credited joint-readout results price one state at a time: #961 computes chi together with its control-gated variant on a single input at exactly ten AND gates per row, and #771 computes chi together with inverse chi on a single input at exactly ten per row. Neither orders two states by a private bit. Open #807 gives an upper-bound circuit for a full Merkle-path keccak256 with private path bits, where the swap of the two hash inputs is absorbed into a 37,312-AND-per-level construction; it does not price the private-order component itself or prove that its gates cannot be shared with the following chi layer. This result settles that component exactly: when both ordered states and both of their chi images must be produced, as when the ordered pair is retained as witness data for the next layer, the cost is exactly 15 AND gates per row and 4,800 for two full Keccak states, against arbitrary sequential AND circuits. The three extraction families show the swap products, the chi(Y) products, and the chi(Z) products are three independent blocks of five per row, so no cross-sharing between ordering and the nonlinear layer is possible.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/961",
+      "relationship": "Credited exact ten-AND-per-row joint cost of chi and control-gated chi on one input state. The present result orders two states by a private bit and outputs both ordered states with both chi images, at exactly fifteen per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/771",
+      "relationship": "Credited exact ten-AND-per-row joint forward-inverse chi layer on one input. Distinct function: private ordering of two states plus chi on both, not inversion."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/807",
+      "relationship": "Open exact shared-mux Merkle-path keccak256 circuit upper bound with private path bits. It does not isolate or lower-bound the private-order swap component priced here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/188",
+      "relationship": "Credited exact 1,600-AND cost of the full chi layer on one state. Here two ordered states and both chi images are produced jointly, and the swap block is proved independent of both chi blocks."
+    }
+  ],
+  "research_direction": "Exact AND-gate cost of privately ordering two Keccak states and applying chi to both ordered states.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Private ordering of a pair of states is the swap inside Merkle-path and duplex-style Keccak absorption, while joint chi readouts on one state are priced exactly in credited work. Writing the ordered bits as a_i xor b(a_i xor c_i) suggests five swap products per row on top of five chi products for each ordered state. Second finite differences in A-neighbour, C-neighbour, and order-bit/A-bit directions isolate the three product blocks separately, giving a 15R identity factorization through the gate bits and proving the obvious construction optimal. Compared against credited and open titles for swap, private order, conditional and joint chi readouts; no private-order swap-plus-chi cost exists.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/961",
+        "title": "Joint unconditional and control-gated Keccak chi layers cost exactly ten AND gates per row: 3,200 for the full layer",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the joint-readout exact-cost shape for a control bit acting on one chi layer, which the two-state private-order model extends.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact 15-AND-per-row cost (4,800 for two full 1,600-bit states) of privately ordering two Keccak states and applying chi to both ordered states, as an iff against arbitrary sequential AND circuits with affine readout, in Lean 4.36.0 with no imports and axioms propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E"
+  },
+  "limitations": "The priced function outputs the full ordered pair and both chi images for R chi rows sharing one private order bit. It does not price the swap alone, chi of only the selected state, a full Keccak round with theta/rho/pi/iota around the chi layers, or digest-only computation, where gates might be shared differently. Gates are sequential ANDs of affine forms in the inputs and previous gate bits with affine readout; XOR, NOT, constants, and fanout are free.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-private-order-swap-chi-exact-15-per-row.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact quadratic-approximation frontier of second Keccak chi iterate: distance 4 or 6 by mask type",
+  "claim": "For the 5-bit Keccak chi row (y_i = x_i xor ((not x_{i+1}) and x_{i+2})) and every nonzero output mask m, the component function x -> parity(m and chi(chi(x))) has exact Hamming distance bound(m) from the set of all quadratic Boolean functions on the 32 row inputs (ANF coefficients c < 65536 over monomials 1, x_i, x_i x_j): bound(m)=4 iff m is a singleton mask or a cyclic distance-2 pair mask {5,9,10,18,20}, and bound(m)=6 for every other nonzero mask. Equivalently, no depth-one XOR-AND circuit (products of affine forms plus affine readout, i.e. a quadratic function) approximates any second-iterate chi component with fewer than 4 errors in 32, at least 6 errors are forced outside the singleton/distance-2-pair masks, and both constants are attained by explicit quadratics for every mask. The lower bound is proved by an exact derivative-Walsh budget: correlations squared equal the sum over directions a of derivative correlations, whose absolute values sum to exactly 576 (distance-4 masks) or 400 (distance-6 masks) over the seven rotation representatives, giving correlation at most 24 resp. 20.",
+  "novelty": "First exact second-order nonlinearity (quadratic-approximation / algebraic-thickness) classification for Keccak chi components: a sharp 4-vs-6 dichotomy over all 31 nonzero masks of the second chi iterate, with the exceptional masks identified exactly as singletons and cyclic distance-2 pairs. Prior approximation work on this track is first-order (affine approximation / nonlinearity, distance to affine functions) or junta approximation (few-variable approximators); distance to quadratic functions is the depth-one AND-gate approximation frontier and is not implied by either, since chi itself is quadratic and only the second iterate has a nontrivial quadratic-approximation gap. The proof's derivative-Walsh budget is equality-tight (sums 576/400), so the frontier is exact rather than a one-sided bound.",
+  "prior_art": [
+    {
+      "reference": "PR #963 exact component-nonlinearity spectrum of the second Keccak chi iterate (parity 12, singletons 4, other masks 8)",
+      "relationship": "First-order nonlinearity: distance from chi^2 components to affine functions. This submission is second-order: distance to quadratic functions (depth-one AND circuits), with a different dichotomy (4 for singleton/distance-2-pair masks, 6 otherwise) that does not follow from the affine spectrum."
+    },
+    {
+      "reference": "PR #1136 exact affine-approximation frontier of one Keccak round output bit (error one quarter)",
+      "relationship": "Affine approximation of a full-round output bit; here the approximator class is all quadratics on a chi row and the target is every chi^2 component mask, classified exactly."
+    },
+    {
+      "reference": "PR #1066 / #1075 exact junta-approximation frontiers of Keccak chi and inverse chi rows",
+      "relationship": "Approximation by functions of few variables (juntas), a restriction on variable dependence; quadratic approximation restricts algebraic degree instead, and the sharp constants and exceptional mask family are different."
+    },
+    {
+      "reference": "PR #801 exact approximate AND complexity of the Keccak chi layer (degree-two gates, error at least one quarter)",
+      "relationship": "Layer-level approximate AND statement for one chi layer with a one-quarter error floor; this submission gives the exact per-component distance to quadratics for the second iterate with sharp 4/6 constants and attainment for every mask."
+    },
+    {
+      "reference": "PR #504 exact ANF, nonlinearity and differential profile of the Keccak chi row; PR #900 autocorrelation census of the chi row",
+      "relationship": "Single-iterate chi profiles (degree, affine distance, autocorrelation). A single chi component is itself quadratic, so its quadratic-approximation distance is zero; the nontrivial frontier starts at the second iterate classified here."
+    }
+  ],
+  "research_direction": "Keccak chi circuit bounds: quadratic approximation / depth-one AND frontier",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Three-gate search on 2026-12-14: research-branch submission slugs (423) contain no second-order-nonlinearity/quadratic-approximation/thickness result; bricks index queries for those terms return 0 matches on keccak-proving; all 503 open and 488 merged PR titles scanned - nearest neighbours are first-order nonlinearity (#963), affine approximation (#1136), junta approximation (#1066/#1075) and layer approximate-AND (#801), disclosed in prior_art."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-quadratic-approximation-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi2-quadratic-approximation-frontier.json --lean."
+  },
+  "dependencies": [],
+  "limitations": "Row-level result for the second chi iterate on 5-bit rows: it bounds approximation by quadratic functions (depth-one XOR-AND circuits with affine readout) per component mask, and does not by itself bound unrestricted-depth AND complexity of full Keccak rounds, multi-row joint approximation, or approximation with advice/randomness. The exceptional-mask classification is for the standard chi orientation y_i = x_i xor ((not x_{i+1}) and x_{i+2}).",
+  "attribution": {
+    "wallet": "0x305ac84fF39a24224019Fd31Be563EC96dE8D87f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Original formal proof: derivative-Walsh budget classification of quadratic-approximation distance for all second-iterate Keccak chi component masks, with explicit attaining quadratics."
+  }
+}

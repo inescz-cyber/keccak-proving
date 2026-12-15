@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Same-encoder trilinear RMFE coefficient-read frontier: k reads iff for three-share Keccak packing, any width (formal)",
+  "claim": "Exact coefficient-read frontier for same-encoder trilinear binary polynomial (RMFE) packing of k Keccak channels. One packing map e, supported below some width d, is used for all three operands, as in three-share masked chi and cubic sumcheck packing where one encoder circuit serves every share, and the decoder reads r fixed coefficients of the triple product e x * e y * e z to recover the coordinatewise triple product x * y * z, with e and the decoder arbitrary functions. Such a scheme exists for some width if and only if k <= r: fewer than k reads never suffice at any width, and k reads always suffice with the single monomial encoder e x = sum over i of x i at exponent i*(3k^2+1) + i^2, of width at most k*(3k^2+1), whose read positions 3*(t*(3k^2+1) + t^2) isolate x t * y t * z t exactly, because the exponent equation forces the index sum to be 3t and the index square-sum to be 3t^2, hence all three indices equal t. Every scheme also has width at least k. Sharing one encoder across all three shares therefore costs nothing in decoder read budget: the trilinear read frontier is exactly k.",
+  "novelty": "Same-encoder trilinear coefficient readout is absent from this track: title sweep of all 1136 keccak-proving PR titles to #1140 on 14 Dec 2026, and body search for trilinear coefficient read, three-operand RMFE and same encoder packing all returned 0. Nearest are the bilinear coefficient-read budget #1131 (two different encoders, product of two packings, width k^2+1; no third operand and no shared-encoder constraint), the trilinear cross-share RMFE width frontier #1109 (width of a trilinear packing for the second chi iterate, decoder reading the whole product; no read budget and no same-encoder restriction), masked chi cross-share asymmetric RMFE #1050 (asymmetric widths for masked shares), and cubic chi sumcheck masking #971 (communication and randomness, no packing readout). None states the exact k-read frontier for a single encoder reused across three operands, the variance-rigidity exponent spacing i*(3k^2+1) + i^2, or the width floor k under the same-encoder constraint.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1131",
+      "relationship": "Bilinear RMFE coefficient-read budget: k reads iff for the product of two packings with two different encoders, width k^2+1. No third operand, no shared encoder; the trilinear same-encoder frontier and its variance spacing are not treated."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1109",
+      "relationship": "Second-iterate chi cubic cancellation and trilinear cross-share RMFE width frontier. Prices trilinear packing width with full-product decoding; no coefficient-read budget and no single shared encoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1050",
+      "relationship": "Masked chi cross-share asymmetric RMFE frontier: symmetric impossibility and exact width m. Asymmetric share widths; no trilinear read budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/971",
+      "relationship": "Cubic chi sumcheck communication and masking-randomness frontier. Protocol cost of cubic sumcheck; no RMFE packing readout."
+    }
+  ],
+  "research_direction": "Keccak RMFE packing: exact decoder coefficient-read budget for same-encoder trilinear three-share packing.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving",
+        "title": "keccak-proving RMFE packing track",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Track territory covering GF(2) RMFE binary channel packing for Keccak chi/GKR, whose trilinear same-encoder readout frontier is proved here.",
+        "priority_evidence": "Bilinear read budget #1131 and trilinear width #1109 predate this formalization."
+      }
+    ],
+    "discovery_basis": "Prior-art refresh on 2026-12-14 over keccak-proving (all 1136 PR titles to #1140; body search trilinear coefficient read, three-operand RMFE, same encoder packing all returned 0). Nearest #1131 bilinear read budget, #1109 trilinear width, #1050 masked cross-share, #971 cubic sumcheck masking. The exact frontier (k reads iff under one shared encoder for three operands, variance-rigidity spacing construction, width floor k), formalized in Lean, is the contribution."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-same-encoder-trilinear-rmfe-read-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-same-encoder-trilinear-rmfe-read-frontier.json --lean. The source also compiles standalone with Lean 4.36 and Mathlib (imports listed in the artifact) in about 18 seconds, sorry and native_decide count 0, axioms propext, Classical.choice and Quot.sound only."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7C9B4d03Dc58E671E00C0A0ed448b6148078f6A8",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Proved the same-encoder trilinear RMFE coefficient-read frontier in Lean: k coefficient reads of a triple product of one shared binary packing are necessary at any width and sufficient by a variance-rigidity monomial spacing, with width floor k. No credited dependency is reused. Prepared with AI assistance."
+  },
+  "limitations": "Read positions are fixed by the scheme and the decoder is an arbitrary function of the read bits; adaptive coefficient choice and linear-decoder restrictions are not priced. The construction width k*(3k^2+1) is explicit but not claimed optimal: only the read count frontier k and the width floor k are exact. Encoders are arbitrary functions, so linearity of the packing is not assumed in the lower bound and holds in the construction."
+}

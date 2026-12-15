@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Translated products of XOR-AND wires: three degree ceilings and a nonlinear Keccak-f[1600] lower-bound criterion",
+  "claim": "On a D-cube after t unrestricted AND gates, a wire and any translated pair of its copies have degree at most t+1. Triples have degree at most 2t for t>=2, and any finite list product has degree at most 2t+1. Two-gate examples attain degrees 3, 4 and 5. For shared wires f,g the parity of f times the shift difference of g vanishes if D>t+1. If D>=t+3 then f, its coordinate multiples and the coordinate multiples of every shifted self-product have zero parity. For n>=1 selected Keccak-f[1600] bits, if on an affine D-cube (D>=3) each nonzero linear readout violates at least one of these last tests, every full-input circuit requires at least n+D-3 ANDs.",
+  "novelty": "The two-copy filtration counts a wire at cost one but its fixed difference at cost zero. Freezing all translations of a gate costs two affine branches; stopping two gates early reduces the triple to a five-variable parity identity. A surjective output projection cancels one suffix gate at a time without losing nonzero readouts.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Cryptography.Proofs.Models.KeccakBits",
+      "relationship": "Uses the pinned permutation, ofString and stateBit definitions directly for full-state semantics."
+    }
+  ],
+  "research_direction": "Unrestricted Boolean multiplicative complexity of Keccak-f[1600]",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Formal mathematical derivation and machine-checked Lean 4.36 verification of translated-copy degree filtrations and affine-cube pullback criteria for Keccak-f[1600]."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-translated-copy-hierarchy.json",
+    "reproduce": "Replay DC.hierarchy in the pinned Policy v7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted proof integration, formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "No separating 24-cube is certified, so 1621 remains conditional. Attainment is formalized at two gates, not for every gate count."
+}

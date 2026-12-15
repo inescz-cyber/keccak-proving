@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact adaptive error for 24 layers of cubic chi sumcheck with EthLib iota bits",
+  "claim": "For q = 2130706433^5 and any positive m, the greatest attainable success probability from any nonzero discrepancy in the stated interactive game is 1-((q-3)/q)^(24m). Each layer has m independent uniform challenges. Reference messages are prefix-dependent sums of affine weights times a+(1-b)c on affine inputs, optionally complemented by the selected EthLib constant bit. A cubic-or-lower message must meet the displaced endpoint sum before the challenge. Its evaluation minus the reference evaluation becomes the next discrepancy. Success means zero terminal discrepancy.",
+  "novelty": "The proof derives the degree bound from the weighted chi expressions with constant-bit complements and realizes equality by legal message translation at every prefix. For incoming e, add e X(X-a)(X-b)/((1-a)(1-b)) with distinct a,b outside {0,1}. A hit switches the strategy to honest play. The generic product-complement formula is not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "single-round-sumcheck-sz and sumcheck-weighted-round-soundness",
+      "relationship": "Related root counts and interactive error analysis; this statement specializes to translated chi messages and recursive attainable values."
+    },
+    {
+      "reference": "keccak-proving #744",
+      "relationship": "Related general linear-check composition; here the endpoint functional is fixed and the field-valued reference expression is explicit."
+    }
+  ],
+  "research_direction": "Annex C cubic chi discrepancy composition",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived directly from polynomial root counts and endpoint normalization. Comparison limited to the supplied track digest and API; no priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-cubic-iota-chain.json",
+    "reproduce": "Replay Main.sharp with the pinned Lean 4.36 full verifier and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted game definition, proof construction and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "All-cubic discrepancy game only. Lane selectors and affine inputs are supplied. No proof of Boolean XOR by odd-field addition, trace consistency, packed quadratic stages, commitments or Fiat-Shamir security."
+}

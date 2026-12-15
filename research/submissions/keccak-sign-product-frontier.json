@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak sign-product gates: 92,160 scalar assignments at degree three or four versus 84,480 at five",
+  "claim": "For n independently programmable EthLib cuts, expose 320 column signs, 1600 theta signs and 1600 fused chi-iota outputs per cut. Charge one fresh witness and one scalar gate per assignment. Each column gate multiplies at most d raw and shared signs in total (addition of exponents mod two). Even arbitrary globally shared Boolean features need m >= 320n at d=3,4. A triple product followed by a triple product attains this; at d=5 use the direct quintic and m=0. Thus the minima are 3840 versus 3520 per cut, or 92160 versus 84480 unrolled. Lean also proves the field sign formulas away from characteristic two and characterizes the resulting Boolean transition by EthLib with its full 24-step fold.",
+  "novelty": "A feature may mix every bit of every cut. In a putative dependence on t readouts, their direct taps cover at most 4t of 5t target positions. A pulse at an uncovered position contradicts cancellation of the shared incidence vectors. This rules out amortizing the cubic split even at degree four.",
+  "prior_art": [
+    {
+      "reference": "Keccak track #598 and #606",
+      "relationship": "Paired XOR schedules and affine rho witnesses price different interfaces; here the variable resource is the nonlinear sign bank before theta parity readout."
+    }
+  ],
+  "research_direction": "Degree versus witness count for staged Plonkish sign gates",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the pulse rank argument from disjoint column supports. Compared the supplied track digest and pinned EthLib definitions, not an exhaustive literature or workspace search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-sign-product-frontier.json",
+    "reproduce": "Replay Cuts.frontier with the pinned Policy v7 Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, formal proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Fixed cuts and sign-product readouts, not general polynomial constraints. Counts unrolled cells, not physical columns reused across rows. No lower bound restricted to reachable traces."
+}

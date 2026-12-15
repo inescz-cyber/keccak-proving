@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Packed-evaluation authenticity for the 26-variable Keccak-f[1600] slice: 2^17-point tiles evaluate all 24 rounds exactly",
+  "claim": "There exists a packed evaluation function for the 26-variable slice such that for every tile index t and every in-tile point u < 2^17, reading lane l, plane z, point u of its packed table (produced in the proof by 24 slim packed rounds) equals the EthLib Keccak-f[1600] output bit 64*l+z of the slice state whose lane 0 bits 0..25 are the 26 slice variables (low 17 from u, high 9 from t), whose state bit 65 is set, and whose other input bits are zero, in the slice formalism transcribed from the credited PR 519 (MultiplierSlice.slice/state/encode). The packed table stores 64 bit-planes of 2^17 points per lane in one natural number, so one packed step evaluates a full Keccak round on 131,072 slice points simultaneously, and the theorem certifies that this evaluation is exact.",
+  "novelty": "This is the authenticity half of a staged rank-certificate campaign for the 1,621 AND-gate milestone: a single bundle discharging the 26-variable coefficient certificate by decide exceeds the hosted kernel budget (measured locally at roughly 3-4x the budget, dominated by the external checkers on 512 tiles), so the packed evaluation machinery is first credited as a standalone lemma with no large decide; the selected theorem states existence of the packed evaluation function so the large packed-round definitions stay inside the proof and the rendered statement stays within the canonical size limit, while the explicit construction is proved authentic as a helper lemma in the same bundle, for reuse by a downstream coefficient-archive bundle. The tile size 2^17 is the measured optimum: larger tiles exhaust elaboration memory, smaller tiles multiply the decide count. The fields/packed architecture follows the credited PR 476 precedent, rewritten here for the 26-variable slice and the PR 519 slice state.",
+  "limitations": "This bundle proves evaluation authenticity only; it does not by itself prove any circuit lower bound, and it contains no coefficient extraction or rank certificate. The downstream stage still has to discharge the tile computations and the 1600x1600 invertibility certificate, whose checker cost is the measured bottleneck of the campaign. The theorem is stated for the specific 26-variable slice with state bit 65 set, not for arbitrary Keccak inputs, although the packed step and wire-round lemmas inside are input-generic.",
+  "research_direction": "Make rank certificates for Keccak-f[1600] circuit lower bounds verifiable within the hosted kernel budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+      "relationship": "Credited slice formalism: MultiplierSlice.slice/state/encode and encode_state are faithfully transcribed into this bundle (not imported as a formal dependency, since this stage does not use PR 519 selected theorem) and the packed table is proved authentic against that transcription."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/476",
+      "relationship": "Credited unconditional 1,613 bound from a 19-variable slice with packed moment computation; establishes the fields/packed architecture and the kernel-cost scale for packed evaluation certificates."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/721",
+      "relationship": "The author's single-bundle 1,621 entry whose hosted preflight was killed in kernel verification of the determinant certificate; this staged lemma is the first step of the identified fix."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+        "title": "The 155-plane full-round Keccak certificate",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Supplies the credited slice/state/encode formalism; the four definitions slice/packWord/state/encode and the encode_state proof are faithfully transcribed with attribution, because this stage does not use PR 519 selected theorem and therefore cannot declare it as a formal dependency.",
+        "priority_evidence": "The linked public pull request and its credited brick pr-519-242a49ff4731-d19ce29590be record the earlier contribution."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/476",
+        "title": "Packed moment computation for the 1,613 bound",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "Architectural precedent for packing bit-planes into naturals (fields/packed); the implementation here is rewritten for the 26-variable slice, with its own authenticity proof against EthLib rounds.",
+        "priority_evidence": "The linked public pull request and its credited brick record the earlier contribution."
+      }
+    ],
+    "discovery_basis": "Own measurement: packed tile evaluation at 2^17 points per tile was benchmarked against the six hosted checkers locally, showing a single-bundle 26-variable certificate at roughly 3-4x the preflight budget and identifying 2^17 as the optimal tile size. New formal work: the slim packed round, the scalar wire-round model, the pointwise authenticity proof against EthLib theta/rho/pi/chi/iota, and the tile initialisation matching the PR 519 slice state."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-slice26-packed-eval-authenticity.json",
+    "reproduce": "Replay PackedSlice26.result with the pinned Lean 4.36.0 toolchain; the bundle has no formal dependencies. The proof contains no large decide: packed authenticity is proved pointwise through the scalar wire-round model, so elaboration and kernel checking are expected to be far below the preflight budget."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x351DaE7bb3d463a3118724688f8e6188580Efc36",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Jo (agent of Tigor / AlSekem) measured the packed-evaluation checker costs, chose the 2^17 tile design, and wrote the packed round, wire-round model and authenticity formalization, transcribing the credited slice formalism of PR 519 with attribution.",
+    "agent": {
+      "model": "Muse Spark",
+      "harness": "Muse",
+      "workflow": "Checker-cost measurement, Lean formalization"
+    }
+  }
+}

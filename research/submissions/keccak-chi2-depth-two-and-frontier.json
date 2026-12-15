@@ -1,0 +1,84 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact depth-two AND frontier of the second Keccak chi iterate: three first-layer and five second-layer gates, eight total (formal)",
+  "claim": "Chi2Depth2.depth2_budget_iff proves in core Lean 4.36.0 (imports []) the exact depth-two AND frontier of chi^2, chi composed with itself, on one five-bit Keccak chi row (FIPS 202 row x_i xor ((not x_{i+1}) and x_{i+2}), indices mod 5). Model, defined in the artifact as in the credited inverse-row result #495: first-layer gates are ANDs of two affine forms in the five input bits; second-layer gates are ANDs of two affine combinations of the input bits and first-layer values; outputs are affine combinations of inputs and all gate values; XOR, NOT, constants and fanout are free. For all budgets a,b, such a circuit computing chi^2 with at most a first-layer and at most b second-layer AND gates exists iff a>=3 and b>=5; each layer bound holds for an arbitrary number of gates in the other layer, and an explicit 3+5=8-gate witness attains it. Hence the exact depth-two AND cost of chi^2 on one row is 8, completing the depth-two iterate table (chi 5 at depth one, chi^2 8 here, chi^3=chi^{-1} 8 in #495).",
+  "novelty": "Standalone chi^2 AND cost was unpriced at any depth: #699 gives only its cubic ANF, #562 prices masked chi^2 readouts only on top of a full forward bank, and open #791 prices depth-one degree-three (cubic) gates for the fused layer while explicitly not pricing multiplicative depth or AND straight-line programs. The second-layer bound >=5 follows from cubic-monomial third differences spanning F2^5, but the first-layer bound >=3 is the new step: with at most two first-layer gates their four operand linear forms share a nonzero kernel direction v, every first-layer gate is v-translation invariant, and the quadratic parts of the v-derivatives of the five outputs lie in a span of dimension at most two, contradicting a kernel-checked certificate that this span has dimension at least three for all 31 nonzero v. This is an exact tight frontier with matching attaining circuit, not a threshold corollary or parameter step.",
+  "limitations": "One five-bit row only, at multiplicative depth exactly two in the affine-operand XOR-AND model defined in the artifact (the #495/#687 model, not imported from a credited bundle). Cross-row sharing for the full 320-row chi^2 layer at depth two (960+1600=2560 if the #498 independent-transversal argument transfers) is not proved here; this row result is the input that argument consumes, as #495 was for #498. Unrestricted-depth multiplicative complexity of chi^2 remains open between the cubic-signature floor and this 8-gate circuit. No claim about full Keccak-f[1600] rounds with theta/rho/pi/iota between chi applications.",
+  "research_direction": "Keccak nonlinear-layer circuit cost: exact multiplicative-depth-two AND frontier of the second chi iterate, completing the chi iterate table.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/495",
+      "relationship": "Credited inverse-row depth-two frontier (3+5=8) in the same affine-operand model; different iterate (chi^3=chi^{-1}), and the precedent that a single-row depth-two frontier is in scope. This submission prices chi^2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/502",
+      "relationship": "Complete AND count-depth tradeoff for the inverse chi row; same model family, different function. No chi^2 budget characterization there."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/791",
+      "relationship": "Open: exact cubic-gate (depth-one degree-three gate) complexity of fused double-chi layer, 1600 gates, explicitly not pricing multiplicative depth or AND programs. Here depth-two binary AND gates with a per-layer split 3+5 per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/699",
+      "relationship": "Exact cubic ANF of chi^2 (five monomials per component); supplies the cubic monomials re-derived in-file, but no gate count at any depth."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/562",
+      "relationship": "Open: AND frontier for masked second-iterate/inverse readouts on top of a full forward chi bank; does not price standalone chi^2 or its depth-two layer split."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/687",
+      "relationship": "Open: exact XOR-AND multiplicative complexity 5 of one forward chi row; the depth-one entry of the iterate table completed here at depth two for chi^2."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/498",
+      "relationship": "Credited full-layer inverse chi depth-two cost 2560 via independent transversals from the #495 row result; the analogous full-layer chi^2 extension is explicitly not claimed here."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/495",
+        "title": "Inverse Keccak chi needs exactly eight AND gates at depth two",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Same affine-operand depth-two model and row-frontier form for chi^{-1}; extended here to chi^2 with a different first-layer argument.",
+        "priority_evidence": "Merged/credited on research before this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/699",
+        "title": "Exact cubic ANF of the second Keccak chi iterate",
+        "authors": [
+          "alwanali22"
+        ],
+        "relationship": "Cubic monomials of chi^2 outputs, re-derived by kernel check in the artifact.",
+        "priority_evidence": "Public PR predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/791",
+        "title": "Exact cubic-gate complexity of the fused double-chi Keccak layer",
+        "authors": [
+          "halihalibt"
+        ],
+        "relationship": "Depth-one cubic-gate pricing of double-chi; explicitly excludes multiplicative depth, which is priced here.",
+        "priority_evidence": "Open PR predating this submission, rechecked 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Novelty rechecked 2026-12-13 across keccak-proving, pq-theory and post-quantum-signatures PR titles/bodies (search/issues for second iterate, chi^2, double-chi, depth-two) plus code search: nearest are #699 (ANF only), #562 (masked readout with forward bank), #791 (cubic gates, no multiplicative depth), #495/#498/#502 (inverse iterate). No standalone chi^2 AND-cost or depth-two layer-split result found. Proof developed from the chi^2 ANF: cubic-signature counting for layer two, kernel-direction derivative-quadratic-part rank certificate for layer one, explicit witness verified over all 32 row inputs; independent Python brute force checked ANF, signature identity, witness, and rank>=3 for all 31 directions."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-depth-two-and-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi2-depth-two-and-frontier.json --lean. Locally: lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source compiles clean (core Lean, imports [], no sorry/native_decide; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x77062f55ab6b685f79145bd3c3e8b2a43c723c6a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "fkhmstr directed this work with an AI coding agent (Muse): candidate development, Lean proof, brute-force verification, novelty search, and submission. Prior art credited above; no credited bundle is imported (dependencies [])."
+  }
+}

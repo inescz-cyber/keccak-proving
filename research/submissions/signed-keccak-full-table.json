@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "construction",
+  "title": "Signed Keccak-f[1600] over KoalaBear^5: sharp 48-challenge error for a full-table sumcheck reduction",
+  "claim": "For every field of order q = 2130706433^5 with 2 nonzero, every input and every weighted output claim, the signed field circuit agrees with each indexed EthLib transition. In the stated 24-layer interactive reduction the minimum rejection probability is zero for true claims and ((q-1)/q)^48 for false ones. Hence optimal false acceptance is strictly below 2^-100. Each layer splits the weighted sum at x=0, checks one affine message at a uniform scalar, then folds its residual into a uniform dot product of the returned predecessor table. The terminal claim is checked against the signed input.",
+  "novelty": "The signed column products retain theta without treating XOR as addition. The exact optimum includes adaptive predecessor substitution, not just collisions of univariate messages. A translation of a single differing mask coordinate gives equal fiber sizes. The attaining strategy sends the correct first endpoint, returns the true predecessor on agreement and a distinct table otherwise, then continues optimally.",
+  "prior_art": [
+    {
+      "reference": "EthLib.Cryptography.Proofs.Models.KeccakBits",
+      "relationship": "Provides the bit permutation and indexing against which the field circuit is proved correct."
+    },
+    {
+      "reference": "Keccak proving Annex C and the sumcheck protocol",
+      "relationship": "Motivate backwards claim reduction. This construction uses a different full-table opening and independent random mask, not the packed verifier."
+    }
+  ],
+  "research_direction": "Odd-field Keccak interactive claim reduction",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the sign circuit and a two-stage rejection recurrence with explicit attaining branches for the full-table model."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/signed-keccak-full-table.json",
+    "reproduce": "Check SignedWalk.sharp with the pinned Lean verifier and kernel audit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted protocol design and Lean formalization.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "One scalar output claim. Each layer transmits a full predecessor and samples a full mask. No claim of succinctness, pinned Annex C transcript equivalence, commitments, Fiat-Shamir security or sponge composition."
+}

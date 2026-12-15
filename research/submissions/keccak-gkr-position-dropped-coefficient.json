@@ -1,0 +1,69 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "The stable Keccak GKR position round computes a coefficient its transcript never sends: 9 field multiplications per pair instead of 12",
+  "research_direction": "Challenge I-D: exact, transcript-preserving cost refinement of the pinned stable leanVM Keccak GKR prover (Step 4, the bit-position sumcheck)",
+  "claim": "In stable leanVM at d3228718, position_round computes all four coefficients h[0..3] of each Step 4 round, using 12 field multiplications per table pair, but prove_positions sends them with add_round_poly(&h, false), which skips index 1; the verifier rebuilds c1 from its claim. Computing only h[0], h[2], h[3], with a[0] = kappa(t0+t2)(0) + t1(0)t2(0), a[1] = kappa(t0+t2)' + Karatsuba cross term and the shared t1't2' product, takes 9 multiplications per pair. Both bodies are modeled as straight-line register programs: for every commutative ring and every input pair, the trimmed program's three outputs equal the original's registers h[0], h[2], h[3], and the programs contain exactly 12 and 9 multiplications. Since each round's message is the sum of these per-pair values, every message, challenge, fold and final opening is unchanged. One 2047-pair sweep falls from 24,564 to 18,423 multiplications, 6,141 fewer per GKR layer.",
+  "novelty": "Credited PR 175 proves position_round sends the honest cubic, and PR 554 and open PR 558 reduce the table folds around it; none observes that h[1] is dead in the transcript. This supersedes our own unclaimed PR 305 (a Karatsuba-only rewrite still computing h[1], 10 multiplications per pair): dropping the unsent coefficient changes which products are needed, and the new body is 9.",
+  "limitations": "The loop body and add_round_poly's index skip are transcribed into Lean with file and line citations; the Rust patch is not compiled here. The meter counts generic field multiplications in position_round only: the trimmed body adds a few field additions per pair and leaves the folds, the transcript and the rest of the prover unchanged. The per-round sums, challenges and folds are unchanged code and are not re-modeled; equality of every per-pair contribution is what is proved.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/stable_prover/keccak_gkr/src/layer.rs#L157-L197",
+      "relationship": "Pinned prove_positions and position_round: the 12-multiplication loop body transcribed as `original`, and the add_round_poly(&h, false) call."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/fiat_shamir_prover/src/transcript.rs",
+      "relationship": "Pinned add_round_poly: with eq = false the coefficient at index fixed = 1 is not written."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/transcript.rs#L216-L236",
+      "relationship": "Pinned sumcheck_round_poly: without an eq factor the transcript holds c0, c2, c3 and c1 = claim + c2 + c3."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+      "relationship": "Credited proof that position_round's four coefficients are the honest cubic; this keeps the three that are sent."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/554",
+      "relationship": "Credited shared-neighbor tables for the same step: a different saving (state folds), compatible with this one."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/558",
+      "relationship": "Open live-lane fold schedule for the same step; fewer pairs, the same per-pair body, so the per-pair saving composes."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/305",
+      "relationship": "Our earlier, never-claimed Karatsuba-only variant (10 per pair), superseded and to be closed."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/175",
+        "title": "prove_positions and position_round send the honest cubic of the bit-position sumcheck",
+        "authors": [
+          "JspIIV"
+        ],
+        "relationship": "Prior correctness result for the same loop. No declaration is imported; this keeps the three coefficients the transcript carries.",
+        "priority_evidence": "Merged and credited on the research branch before this submission."
+      }
+    ],
+    "discovery_basis": "Read the pinned Step 4 loop against add_round_poly's index skip and the verifier's reconstruction of c1, then re-derived the minimal product schedule for the three sent coefficients."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with Claude Code, found the unsent coefficient, derived the 9-product body and proved per-pair equality and the exact multiplication counts in Lean.",
+    "agent": {
+      "harness": "claude-code"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-position-dropped-coefficient.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-position-dropped-coefficient.json --lean"
+  }
+}

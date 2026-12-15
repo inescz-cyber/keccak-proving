@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Eight Keccak steps still require 1,854 AND gates under arbitrary affine feedforward at every step",
+  "claim": "For each of eight independently indexed EthLib Keccak steps, XOR any affine function of that step's input into its output. Every ordered binary AND circuit with free affine operands and readouts computing all 1600 resulting bits on all states needs at least 1854 gates. Empty lists and false offsets give ordinary Keccak.",
+  "novelty": "The same order-256 isolating family works even when every intermediate step has a different, unrestricted affine bypass. No intermediate bijectivity is needed. The proof checks that the bypass preserves the polar identity and the degree envelope throughout the composition.",
+  "prior_art": [
+    {
+      "reference": "Eight.floor8, keccak-eight-packets-1854",
+      "relationship": "Reuses its packet table, one-sided contractions and circuit rank proof. The previous statement allows arbitrary step indices but does not quantify over input-dependent affine bypasses."
+    }
+  ],
+  "research_direction": "I-B: unrestricted Keccak multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Factored the polar and degree calculations into raw Keccak and affine-list contributions and generalized the forest contraction to the resulting family."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-eight-affine-feedforward.json",
+    "reproduce": "Verify RobustEight.affineFloor under Policy v7 with Lean 4.36. All lane certificates are checked inside the proof."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted extension of the Eight.floor8 proof to affine feedforward."
+  },
+  "limitations": "This strengthens the class of functions, not the numeric floor for ordinary eight-step Keccak. It does not address 24 steps or restricted digest outputs."
+}

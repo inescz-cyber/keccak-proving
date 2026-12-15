@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact 364-bit shared witness for byte-local Keccak rho, even with nonlinear batch coding",
+  "claim": "Each rho output byte can read one input byte in its lane, assigned by any fixed permutation per lane and instance, plus a common witness. Over all assignments and arbitrary joint encoders and local decoders, n independent EthLib rho layers admit exactly the widths m >= 364n bits. Instead of copying 416 minority-fragment bits per layer, seven XOR differences per plane suffice. This gives 8736 bits per padded block at the 24-round interface. Substitution of any correct optimal single-layer codec into every round computes EthLib Keccak-256 on every byte array.",
+  "novelty": "The converse does not require adjacent side bytes, lane-separable storage or linear decoding. Duplicate each independent symbol into both fragments of its source byte and fix one reference byte per lane. In a witness collision, agreement at an assigned side byte forces agreement at both contributing sources. Permutation cardinality then closes the agreement set under cyclic predecessor, forcing equality everywhere. This yields an injective family matching the explicit reference-XOR code, even across jointly encoded layers.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving: witness-bit-transpose",
+      "relationship": "Optimizes bit transpose depth rather than common bit storage for byte-local rotations."
+    },
+    {
+      "reference": "keccak-proving: slot-group-frontier",
+      "relationship": "Counts grouped table commitments rather than jointly coded rotation fragments under local side information."
+    }
+  ],
+  "research_direction": "Reduce auxiliary witness width at byte-oriented Keccak rotation boundaries.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Reference differences and a repeated-fragment collision family for the pinned rotation offsets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rho-byte-broadcast.json",
+    "reproduce": "Replay RhoCast.exactBroadcast with the pinned full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Derived the byte code, permutation-independent converse and sponge substitution proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Universal independent layer inputs, not the entropy of reachable traces. Counts common witness bits, not read traffic, constraints or time. Unrestricted bit wiring or access to both source bytes removes this bottleneck."
+}

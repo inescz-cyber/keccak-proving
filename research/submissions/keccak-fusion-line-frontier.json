@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact witness and weighted line degrees for every contiguous fusion of 24 Keccak-f[1600] rounds",
+  "claim": "For the explicit unreduced F2 polynomial lift agreeing with EthLib on all Boolean inputs, L nonempty contiguous layers covering 24 rounds can meet gate line degree D, affine-weighted sumcheck term degree T and W auxiliary bits iff 1 <= L <= 24, W >= 1600(L-1), D >= 2^m and T >= 2^m+1 for m = ceil(24/L). Inputs to each layer are arbitrary affine polynomials in one MLE variable. A joint lossless codec must handle all tuples of internal states. Every output attains degree 2^k on the all-X line for every start and length k.",
+  "novelty": "The usual degree doubling estimate alone does not rule out cancellation. Both theta columns have leading coefficient one and cancel each other, leaving the incoming leading term intact. Chi then doubles its degree in every coordinate, regardless of iota. The same line exposes the obstruction in every window. A greedy partition attains the resulting simultaneous budgets.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #564 and #616",
+      "relationship": "Boolean degree and multiplicative depth are different from formal degree before Boolean reduction."
+    },
+    {
+      "reference": "keccak-proving #527 and #566",
+      "relationship": "Checkpoint reconstruction and erasure tolerance do not model degree growth from composing gates between cuts."
+    }
+  ],
+  "research_direction": "GKR fusion and MLE line degree for Keccak",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the uniform leading-coefficient invariant from the pinned EthLib bit equations. Comparison limited to the supplied track digest; no global priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-fusion-line-frontier.json",
+    "reproduce": "Check Fusion.frontier with the policy v7 Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, proof construction and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Not a bound for arbitrary circuits, reachable-only trace compression, reduced ANFs or cancellation across summed terms. No protocol soundness claim."
+}

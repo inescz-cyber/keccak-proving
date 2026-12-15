@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Full 24-round EthLib Keccak-f[1600] requires at least 1,614 AND gates by a weighted degree certificate",
+  "claim": "Every chronological XOR-AND circuit computing all 1,600 output bits of EthLib Keccak-f[1600] on every input state uses at least 1,614 binary AND gates. Constants, affine maps and reuse of earlier gates are free. The theorem keccakF_xor_and_circuit_ge_1614 quantifies over the circuit coefficients and per-state wire witnesses, with the same circuit hypothesis as the 1,621 milestone. There are no rank or degree assumptions.\n\nIf the circuit has at most 1,613 gates, cancelling its suffix puts a nonzero output combination in the span of the inputs, constants and first 14 gates. On the 19-variable slice with lane 1 equal to 2, the combination and its product by some nonzero linear form on axes 14 through 18 both have degree at most 15. The proof shows that this is impossible by checking an injective linear map on the output masks for each of the 31 possible forms. Every evaluation, coefficient choice and pivot check is tied to the permutation by a proof.",
+  "novelty": "This discharges a full-round lower bound one above the credited formal 1,613 result on a 19-variable slice. Earlier work identified the same numerical target and a conditional 31-test route. The new weighted filtration for a scalar readout of m gates charges one to at most m+1 affine forms and two to the other forms. Eliminating a gate either promotes one operand or removes a pivot and promotes both. It follows that multiplying by any r forms from one common multiplier space gives degree at most m+1+floor(r/2). The proof uses r=0 and r=1 here.\n\nThe certificate transforms all 64 bit planes of a lane together, compresses each 8,192-bit field to 378 coefficients, then performs the remaining six directions of the transform. The chosen 1,152 common rows leave 448 dimensions. For each of the 31 tests, 455 responses are projected to 448 by folding seven into a short interval. A joint span argument proves injectivity from a shared triangular header and the 31 residual triangular matrices. Kernel checks on the proposed combinations and routing paths remove any need to trust the search or the computed cache.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/476",
+      "relationship": "The credited unconditional 1,613 proof provides the Boolean cube, bit-sliced round wiring, moment transforms, digit isolation and triangular span arguments. This proof reworks the packing and proves a different set of joint linear tests on the same number of variables."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/511",
+      "relationship": "Introduced the one-multiplier criterion for 1,614. The earlier 31 conditions use the first five axes. I change to the last five, prove a stronger common-space degree statement, and verify all required ranks in Lean."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/517",
+      "relationship": "Earlier 19-variable attempt at the same bound with 1,160 shared pivots and 440 residual dimensions. Its hosted preflight timed out. I use 1,152 pivots, 448 residual dimensions and a different axis layout, routing network and rectangular projection. The general idea of sharing pivots predates this proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+      "relationship": "Supplies the wire and suffix cancellation arguments as well as affine-product stabilization. I adapt those lemmas and derive a weighted filtration supporting arbitrary products of multipliers in a common subspace."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/521",
+      "relationship": "Earlier 20-variable direct certificate for 1,614 whose hosted preflight also timed out. This proof computes a smaller cube and uses the extra degree constraints from multiplication."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/10",
+      "relationship": "Bound24 supplies the bit-vector round model, scalar encoding and wire identities. I retained only the pieces needed to prove agreement with the EthLib permutation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/404",
+      "relationship": "The lane-by-lane correspondence in Part A is adapted here. I connect the complete schedule to EthLib rounds and the 19-variable restriction to the exact input and output bit interfaces."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/257",
+      "relationship": "The 26-variable computational certificate already gives numerical evidence for 1,621. The purpose here is a kernel-checked unconditional result within the platform budget."
+    }
+  ],
+  "research_direction": "Unrestricted XOR-AND lower bounds for the complete 24-round Keccak-f[1600] permutation in the EthLib model.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/476",
+        "title": "Formal 1,613-AND lower bound for 24-round Keccak-f[1600]",
+        "authors": [
+          "using-system"
+        ],
+        "relationship": "The credited unconditional 1,613 proof provides the Boolean cube, bit-sliced round wiring, moment transforms, digit isolation and triangular span arguments. This proof reworks the packing and proves a different set of joint linear tests on the same number of variables.",
+        "priority_evidence": "PR #476 was merged into the research branch on 2026-12-10 at df4551f8b."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+        "title": "Reduce the full-round 1,630-AND bound to 155 simultaneous multiplier checks",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Supplies the wire and suffix cancellation arguments as well as affine-product stabilization. I adapt those lemmas and derive a weighted filtration supporting arbitrary products of multipliers in a common subspace.",
+        "priority_evidence": "PR #519 was merged into the research branch on 2026-12-11 at 46ecd2dff."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/404",
+        "title": "Prove 64-byte Merkle EthLib keccak256 takes at most 36,992 AND gates",
+        "authors": [
+          "acastellana"
+        ],
+        "relationship": "The lane-by-lane correspondence in Part A is adapted here. I connect the complete schedule to EthLib rounds and the 19-variable restriction to the exact input and output bit interfaces.",
+        "priority_evidence": "PR #404 was merged into the research branch on 2026-12-08 at 80ae665fe."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/10",
+        "title": "Close Goal2_Baseline with a 38,400-AND circuit for all 24 Keccak rounds",
+        "authors": [
+          "MuncleUscles"
+        ],
+        "relationship": "Bound24 supplies the bit-vector round model, scalar encoding and wire identities. I retained only the pieces needed to prove agreement with the EthLib permutation.",
+        "priority_evidence": "PR #10 was merged into the research branch on 2026-12-04 at 56d7a432c."
+      }
+    ],
+    "discovery_basis": "I reviewed the track’s accepted records, overlapping open PRs and uncompleted preflights, including #511, #517 and #521. I derived the weighted filtration, tested it on small circuits and checked the rank selections on a separate C++/Python computation. I then proved the channel routing and the rank certificate in Lean. I adapted the cited public proof fragments directly in this standalone file. No prior artifact is imported by hash. The claim of novelty concerns the strengthened degree argument and the end-to-end efficient certificate. I do not claim priority for the 1,614 conjecture, 19-variable slice, multiplier idea or shared pivots."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-24r-weighted-degree-1614.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-24r-weighted-degree-1614.json --lean with the track's pinned Policy v7 toolchain. Select keccakF_xor_and_circuit_ge_1614. Inspect WeightedPrefix.family, Window.separation, Window.hard and Official.perm for the degree, rank, circuit and permutation arguments. The source uses only kernel-checked reductions for certificate validity. The local semantic audit gave statement hash 613f502f2ca398f738f69e9b9d8a8f8c0012cc305ef6ae13b544f2da8ab757c9 and no self definitions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8d594416821aca329a18C9C9a25f8B1DE6f3e297",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex working with evgk developed the weighted filtration and all-length multiplier bound, selected the rank tests, implemented and proved the packed compression, joint rank certificate, and final circuit reduction. The source adapts the earlier work of MuncleUscles, using-system, sofakingdom82 and acastellana detailed above. We also acknowledge canoalberto's separate 20-variable attempt and longbds0108's 26-variable calculation."
+  },
+  "limitations": "The certified lower bound is 1,614. The 1,621 milestone remains open. The proof addresses unrestricted binary AND count for the full permutation. It gives no improvement to upper bounds, no statement about hashing a fixed message length and no bound on prover time or gas. The 19-variable restriction is used only to rule out smaller circuits on the full domain. The stronger product bound is proved generically, with only its first two cases needed for this numerical result."
+}

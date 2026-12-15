@@ -1,0 +1,101 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sample bounds for full Keccak-f[1600] rank proofs of 1,621 ANDs with ordinary and weighted degree",
+  "claim": "The theorem keccakF_rank_support gives two support bounds and a reduction to the full chronological XOR-AND model. Let S be a set of binary labels in any dimension, each indexing a state. A check is a binary weighted sum of actual 24-round EthLib Keccak-f[1600] outputs on S. Full rank means that every 1,600-bit vector can be produced by the permitted checks.\n\n1. If checks annihilate every label monomial of degree at most 22, full rank needs at least 66,060,287 labels. This is exact when state labelling is unrestricted. Every dimension large enough to hold the sample admits a labelling that works.\n\n2. For each binary linear map P into 22 bits, give projected coordinates cost one and unrestricted coordinates cost two. Checks must annihilate all products of cost at most 22. The checks may depend on P. If the same S gives full rank for every P, then |S| is at least 12,086,446. On an affine state restriction the same full-rank premise implies that computing the permutation requires at least 1,621 ANDs. The reduction allows arbitrary constants, affine operands using all earlier gates, and affine outputs.\n\nThe sample implications hold without any hypothesis of input linearity. The affine case is essential for the circuit application.",
+  "novelty": "On a sample of size s, the maximum dimension of ordinary checks annihilating degrees below d equals the count of integers in [0,s) with at least d set bits. The proof splits a support along a nonconstant coordinate and attains the bound on binary initial segments. The counts at the two consecutive labels are 1,599 and 1,600. This rules out all 25-bit ordinary certificates, even with arbitrary overlapping checks. Unrestricted sharpness uses Keccak bijectivity to realize high monomials as outputs.\n\nThe new part is a support bound even after adapting the checks to the circuit's unknown low-cost space. Group checks by projected label. Pick a least degree h at which some bucket moment survives, then cut the check space by the kernel of that moment across buckets. Its image kills projected degrees below 23-2h. Charge its rank against dimension losses in six nested local check spaces. A falling factorial majorant turns the sum of the charges into 92 times the number of ordered colliding pairs plus 503 times the number of ordered colliding triples, with distinct entries. Averaging over all matrices gives a cubic inequality in |S|. Distinct binary triples have two independent differences, so no random-output model is required.\n\nThe proof also establishes equivalence between the check condition and excluding every nonzero masked output from the sampled weighted polynomial space. It realizes the low-cost directions of a 21-gate prefix by a projection, yielding the circuit implication.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/423",
+      "relationship": "Proves a 36,373,369-label lower bound and a local ball condition for the ordinary test in dimension 26. I strengthen the global bound in all dimensions, prove attainability for unrestricted state labels and analyze adaptive weighted checks. I do not subsume the local ball condition."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/826",
+      "relationship": "Our earlier 1,614 proof supplies the prefix filtration used here. This work studies a different problem, the minimum sample needed to certify rank at prefix length 21. I adapt the prefix proof and the circuit interface from #826, without using its 19-bit computation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+      "relationship": "Adapts the wire, component, suffix cancellation and subcube-sum arguments of sofakingdom82, including their use in #826. I prove the weighted criterion on an arbitrary, possibly punctured support."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/476",
+      "relationship": "The Boolean monomial representation follows using-system's 1,613 proof, also used in #826. No packed evaluation or Gaussian elimination data is imported."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/511",
+      "relationship": "The earlier one-multiplier argument of sofakingdom82 is a precursor to #519 and #826. It does not bound the joint support needed by adaptive weighted checks."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/10",
+      "relationship": "The input and gate translations use the scalar bit convention of MuncleUscles. The theorem is about the pinned EthLib permutation itself."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/257",
+      "relationship": "The 26-variable ordinary numerical rank argument of longbds0108 motivates the threshold. That evidence is not used. The same obstruction applies to attempts to prune tables for the slice in #794 and #845."
+    },
+    {
+      "reference": "https://doi.org/10.1109/18.133259",
+      "relationship": "The ordinary capacity calculation is the binary Reed-Muller weight hierarchy in support form. I give a self-contained proof by parity splitting and use it at two levels of the weighted argument."
+    }
+  ],
+  "research_direction": "Support limits for ordinary and weighted rank certificates toward the unrestricted 1,621-AND lower bound on full 24-round Keccak-f[1600].",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/423",
+        "title": "Formal lemma on sample coverage for the 26-variable Keccak rank method",
+        "authors": [
+          "toannhu96"
+        ],
+        "relationship": "Proves a 36,373,369-label lower bound and a local ball condition for the ordinary test in dimension 26. I strengthen the global bound in all dimensions, prove attainability for unrestricted state labels and analyze adaptive weighted checks. I do not subsume the local ball condition.",
+        "priority_evidence": "PR #423 was merged into research on 2026-12-09 at e7bcdbd2e."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/826",
+        "title": "Prove a 1,614-AND lower bound for 24-round EthLib Keccak-f[1600] via weighted degree",
+        "authors": [
+          "evgk"
+        ],
+        "relationship": "Our earlier 1,614 proof supplies the prefix filtration used here. This work studies a different problem, the minimum sample needed to certify rank at prefix length 21. I adapt the prefix proof and the circuit interface from #826, without using its 19-bit computation.",
+        "priority_evidence": "PR #826 was merged into research on 2026-12-13 at d428e1a5e."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/519",
+        "title": "Reduce the full-round 1,630-AND bound to 155 simultaneous multiplier checks",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Adapts the wire, component, suffix cancellation and subcube-sum arguments of sofakingdom82, including their use in #826. I prove the weighted criterion on an arbitrary, possibly punctured support.",
+        "priority_evidence": "PR #519 was merged into research on 2026-12-11 at 46ecd2dff."
+      },
+      {
+        "reference": "https://doi.org/10.1109/18.133259",
+        "title": "Generalized Hamming weights for linear codes",
+        "authors": [
+          "Victor K. Wei"
+        ],
+        "relationship": "The ordinary capacity calculation is the binary Reed-Muller weight hierarchy in support form. I give a self-contained proof by parity splitting and use it at two levels of the weighted argument.",
+        "priority_evidence": "IEEE Transactions on Information Theory, 37(5), 1991, pp. 1412–1418."
+      }
+    ],
+    "discovery_basis": "We asked how far the table of Keccak evaluations could be pruned while retaining the degree-rank argument. We read the track's records on support coverage, prefix elimination and packed slice evaluation, checked open PRs, and looked at generalized Hamming weights. The leading moment argument and the local and projected dimension estimates were developed together for this problem. We make no claim to the first derivation of the classical binary code weights."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-f1600-24r-rank-sample-bounds.json",
+    "reproduce": "Run pnp check research/submissions/keccak-f1600-24r-rank-sample-bounds.json --lean using the pinned Policy v7 configuration. The selected theorem is keccakF_rank_support. Inspect SampleCapacity.rank_bound, SampleCapacity.exact_check_space, Certificate.attain, Lead.lower_sum, Lead.combined, Certificate.weighted_iff, Certificate.weighted_small and Certificate.sufficient. All arithmetic inequalities are proved in Lean. No rank table or timing result enters the proof."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8d594416821aca329a18C9C9a25f8B1DE6f3e297",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex"
+    },
+    "contributions": "Codex working with evgk developed the support and collision proofs, proved the rank duality and circuit implication, and prepared this Lean bundle. We adapt the earlier proofs credited above, including code by MuncleUscles, using-system and sofakingdom82. PR #826 is our own prior contribution. We use the pinned EthLib Keccak permutation and its bijectivity theorem."
+  },
+  "limitations": "This is a lower bound on sample support for two certificate methods. It does not establish the milestone's unconditional 1,621-AND result. The ordinary existence proof chooses preimages of prescribed outputs and supplies no affine state restriction. The weighted bound is necessary and may be loose. It applies to a common sample for every linear projection, allowing different checks for each. It need not apply to arguments exploiting gate structure beyond weighted degree. Label counts translate to distinct states for injective restrictions. There is no claim about gas, verification time, or the multiplicative complexity of the digest."
+}

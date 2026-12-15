@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Chi readout on an affine family of states: exactly |L|(1+k+choose k 2) AND gates for unknown differences, |L| for known",
+  "claim": "Contribution.result proves the exact unrestricted XOR-AND complexity of reading a Keccak chi layer simultaneously on an affine family of states. Fix output positions L, each position i reading the chi bit x_{p_i} xor ((not x_{b_i}) and x_{c_i}) with b_i != c_i, distinct ordered neighbour pairs (b_i,c_i), and no reversed pair -- as in the deployed layer, where (b_i,c_i) are the two cyclically adjacent neighbours in a five-bit row. For a family dimension k and every budget m, two exact frontiers hold. (1) Unknown differences: the circuit inputs are a base state x together with k difference states a_1..a_k, and it must return, for every subset T of {1..k} and every i in L, the chi bit at i of x xor (xor of a_j for j in T). This is possible with at most m AND gates if and only if |L|(1+k+choose(k,2)) <= m. The cost is quadratic in the family dimension, not exponential in the 2^k family members: for the full 1,600-bit layer it is 3,200 at k=1 and 6,400 at k=2 (no sharing saving), then 11,200 at k=3 against 12,800 for separate evaluation -- the first sharing saving appears exactly at k=3, and in general the saving factor against separate evaluation grows like 2^k/(1+k+choose(k,2)). (2) Known differences: if the difference states a_j are fixed constants and only x is input, the same joint readout is possible if and only if |L| <= m, for every choice of constants: known differences are free beyond the single-state masked readout cost. XOR, NOT, constants, fanout, arbitrary depth and arbitrary gate sharing across positions and family members are free; only AND gates are counted, each the AND of two wires in the XOR-span of the affine wires and strictly earlier gates.",
+  "novelty": "The exact frontier for joint chi readout over an affine family with unknown difference vectors -- minimum |L|(1+k+choose(k,2)), quadratic rather than exponential in the family dimension, with the sharp known/unknown dichotomy against |L| -- is not in the credited records. Credited masked chi readout (masked-keccak-chi-readout-exact-gates, and its affine-precomposition form masked-chi-affine-readout-exact-gates) prices one state, the k=0 point of this frontier. Credited joint affine-tag circuits (keccak-joint-affine-tag-circuit) and open #194 price families whose affine encoding is fixed and public (tag bits select among known translates), with constructive upper bounds over 24 rounds; here the difference vectors themselves are circuit inputs, every subset translate must be read out, and the bound is exact in both directions for the chi layer, which is where the quadratic-versus-exponential phenomenon first appears. The lower bound is a polar-form dimension argument: the second-difference forms of the selected outputs (subsets T of size at most two) are linearly independent -- |L|(1+k+choose(k,2)) of them, isolated by basis evaluations at the neighbour coordinates -- while every computed wire's polar form lies in the span of the gates' polar forms, so no sharing across positions or family members can beat the count. The upper bound attains it with one gate per selected index, expressing every larger subset's quadratic part through the size-at-most-two gates by the interpolation identity for the product (x_b + sum_T a_{j,b})(x_c + sum_T a_{j,c}).",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited submission masked-keccak-chi-readout-exact-gates: masked chi readout exactly |L| AND gates",
+      "relationship": "Single-state masked readout, the k=0 point. This result prices joint readout over all 2^k translates of an affine family with unknown difference inputs, exact at |L|(1+k+choose(k,2)), and recovers |L| when the differences are known constants."
+    },
+    {
+      "reference": "keccak-proving credited submission keccak-joint-affine-tag-circuit: joint 24-round circuits over affine public tag families",
+      "relationship": "Fixed public affine encoding selected by tag bits, constructive upper bounds. Here difference vectors are inputs rather than fixed encoding constants, and the chi-layer cost is proved exact, with the known-difference case collapsing to |L|."
+    },
+    {
+      "reference": "keccak-proving open PR #194: interpolating internal Keccak products across byte suffixes of a shared block",
+      "relationship": "Affine translates with fixed labels, upper-bound interpolation savings for full digests, no lower bound. This result is the exact frontier when the translates' difference vectors are unknown inputs."
+    },
+    {
+      "reference": "keccak-proving credited submission xor-and-gate-elimination-lower-bound: multi-output affine-subspace gate elimination",
+      "relationship": "General gate-elimination lower-bound machinery. The present lower bound is a direct polar-form dimension count tailored to the affine-family readout, giving the exact quadratic law."
+    }
+  ],
+  "research_direction": "keccak: AND-gate lower bound rung -- exact joint chi readout complexity over affine families of states, unknown versus known differences",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose output bits are read out here on every member of an affine family of states.",
+        "priority_evidence": "FIPS 202, published August 2015."
+      }
+    ],
+    "discovery_basis": "Masked chi readout costs |L| for one state, and joint circuits over public affine tag families save gates by interpolation; whether sharing survives when the family difference vectors are themselves unknown inputs was open. The quadratic part of the chi bit at position i on translate T is (x_{b_i}+sum_{j in T} a_{j,b_i})(x_{c_i}+sum_{j in T} a_{j,c_i}), a quadratic polynomial in the subset indicator of T with only constant, linear and pairwise terms, so all 2^k translates live in a (1+k+choose(k,2))-dimensional space per position -- giving the quadratic upper bound by interpolation from subsets of size at most two, and matching lower bound because those selected outputs have linearly independent polar forms while each AND gate contributes one polar form to the span. Known differences collapse the pairwise terms to affine corrections, recovering |L|. Formalized in Lean with Mathlib-only imports, compiled locally with Lean 4.36.0, no sorry or native_decide, no credited dependencies; axioms propext, Classical.choice, Quot.sound. Duplication checked against credited submissions and open PRs for affine families, related inputs, unknown/known differences, joint and batched chi readout and gate sharing; distinct from masked readout, joint affine-tag circuits and fixed-label interpolation."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-affine-family-exact-and-frontier.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-affine-family-exact-and-frontier.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and open PRs, quadratic interpolation law for affine-family chi readout, polar-form independence lower bound, known/unknown difference dichotomy, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is joint coordinate readout of one chi layer (positions with distinct ordered neighbour pairs and no reversed pair, as in the deployed layer) over all subset translates of a k-dimensional affine family, in the free-depth XOR-AND model, at every mask, family dimension and budget. Multi-round composition, linear (XOR) readout over families, and families where only some translates are read out are separate frontiers; this result prices the single-layer joint readout those compositions build on, and identifies k=3 as the first dimension where unknown-difference sharing saves gates."
+}

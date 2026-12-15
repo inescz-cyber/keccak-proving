@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Approximate RMFE width floor: tolerating e wrong output channels still forces 2^k <= 2^d * V(k,e) against arbitrary encoder and decoder",
+  "claim": "ApproxRmfeFloor.width_floor proves the counting width floor for approximate binary polynomial packing (RMFE). Model: k channels, an arbitrary encoder phi mapping each input x : Fin k -> ZMod 2 to a binary polynomial supported below width d (coefficients at positions >= d vanish), and an arbitrary decoder psi seeing only the unreduced product phi x * phi y, required to output a vector within worst-case Hamming distance e of the coordinatewise product x * y for every input pair (x, y). Theorem: 2^k <= 2^d * V(k,e), where V(k,e) = sum_{i<=e} C(k,i) is the volume of a radius-e Hamming ball in F_2^k. Proof: the slice y = 1 gives one shared decoder output for every fiber of the encoder's coefficient readout, and that output must lie within distance e of every fiber member, so each fiber is contained in a single radius-e ball and has at most V(k,e) elements (support-of-difference injection into subsets of size at most e); there are at most 2^d fibers. Corollaries formalized or checked: exact decoding (e = 0) recovers k <= d (le_width_of_exact); at k = 32 the floor gives width at least 27 when one output channel may be wrong (V(32,1) = 33) and at least 23 when two may be wrong (V(32,2) = 529), against the exact width 52. The bound is encoder-agnostic: it applies verbatim to additive, affine, and nonlinear encoders, so no encoder class gains width against this floor at any error tolerance.",
+  "novelty": "Approximate/noisy RMFE decoding was explicitly left unpriced by the credited exact affine-normalization result, whose limitations state that approximate/noisy RMFE is not covered and affine normalization there is a different question; the credited nonlinear-encoder scalar result likewise states it does not price approximate or noisy decoding. The concurrent noisy-affine normalization law (error at most doubles under normalization) is a transfer rule that needs a width floor at a given error tolerance to exclude packings, and supplies none itself. This bundle supplies that floor: the first width lower bound for worst-case-Hamming-error RMFE decoding, valid against arbitrary encoders and decoders at every channel count, width, and error budget, with the exact-decoding floor k <= d as the e = 0 case. Checked 2026-12-14 against the 374 merged submissions and open PRs of this track: searches for approximate, noisy, hamming ball, sphere packing, covering code, and error tolerance return no competing width floor (the single noisy hit is the normalization law above, a different statement).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+      "relationship": "Credited exact affine RMFE normalization: affine packings gain exactly zero width under exact decoding. Its limitations explicitly leave approximate/noisy RMFE uncovered; the present result prices that regime with a width floor at every error tolerance."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/828",
+      "relationship": "Concurrent noisy-affine normalization law: normalizing an affine packing at most doubles worst-case Hamming error, sharp. It is a transfer rule between encoder classes and gives no width floor; the present counting floor is encoder-agnostic and supplies the floor such transfer rules consume."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+      "relationship": "Credited exact coefficient width 52 for 32 binary polynomial product channels under exact decoding. The present floor interpolates the error axis below that point: width at least 27 at one tolerated channel error and at least 23 at two, for arbitrary encoders and decoders."
+    }
+  ],
+  "research_direction": "Approximate/noisy RMFE decoding: width-error tradeoff floors for binary polynomial packing under worst-case Hamming error.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+        "title": "Affine RMFE packings gain exactly zero width: constant offsets normalize to additive packings at every k and d",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Exact-decoding affine normalization whose stated limitations flag approximate/noisy RMFE as uncovered; extended here to a width floor for approximate decoding.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/828",
+        "title": "Noisy affine RMFE packings: normalization exactly doubles worst-case error, sharp",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Concurrent worst-case-Hamming-error normalization law in the same approximate model; complementary transfer rule, no width floor.",
+        "priority_evidence": "Open PR predating this submission; checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Searched the track research branch (374 merged submissions) and open pull requests on 2026-12-14 for approximate, noisy, Hamming ball, covering code, sphere packing and width floor results; merged affine and nonlinear-encoder bundles explicitly leave approximate/noisy RMFE uncovered, and the in-flight noisy affine normalization result states a transfer rule without a width floor."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/approximate-rmfe-width-error-floor.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and Mathlib v4.36.0 and audit ApproxRmfeFloor.width_floor (axioms: propext, Classical.choice, Quot.sound). Numeric corollaries V(32,1) = 33 and V(32,2) = 529 giving width floors 27 and 23 were checked separately against the theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x8e12FC3c54456B2a17aa7c015960173eEF1FE3FD",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the approximate RMFE width-error counting floor 2^k <= 2^d * V(k,e) for worst-case Hamming error e against arbitrary encoders and decoders: fiber-in-ball argument on the y = 1 slice, Hamming ball volume bound via support-of-difference injection, exact-decoding corollary k <= d, and numeric floors at 32 channels."
+  },
+  "limitations": "This is a counting floor from the y = 1 slice only; it is not sharp in the polynomial model. At e = 0 it gives k <= d while the exact width d*(k) is about 2k (52 at k = 32), so product-structure arguments are needed for stronger floors, and the exact approximate width at each (k, e) remains open, including whether constructions approach the floor for e >= 1. Error is worst-case Hamming distance over all input pairs; average-error decoding is a different question and is not priced. The decoder sees the ordinary unreduced product; reduced/quotient products, list decoding, and decoder side information are outside the statement. No prover runtime, circuit, or gas claim is made."
+}

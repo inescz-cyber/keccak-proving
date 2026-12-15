@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Formal XOR-AND circuit lower bound for joint Keccak chi under any private fixed-direction flip: ranks 5, 7, 8 and 9",
+  "research_direction": "Keccak-f[1600] chi multiplicative complexity under private input translations, Policy v7 Cost Model A.",
+  "claim": "For every five-bit direction v encoded as Fin 32, consider the ten-output function F_v(x,t)=chi(x) concatenated with chi(x xor t*v) on one Keccak-f[1600] chi row, where t is one private bit. The Lean theorem PrivDirExact.main proves: for every m, if Rep v m holds then rankDir v <= m. Rep v m is the explicit unrestricted sequential XOR-AND circuit model: m AND gates, each the AND of two affine forms in the six original inputs and strictly earlier gates, with XOR, NOT, constants, fanout and arbitrary depth free, and every one of the ten outputs an affine form in the inputs and gate bits. rankDir is 5 for v=0, 7 for the five weight-one directions, 8 for weight two and for non-consecutive weight three, and 9 for consecutive weight three, weight four and v=31. The proof extracts a rankDir(v)-by-rankDir(v) identity of second finite differences of explicitly selected output combinations and direction pairs, and applies an injective-support dimension obstruction that factors through the m gate bits. This is a formal gate-count theorem inside Lean, not a rank computation left in prose: it upgrades the direction classification of open PR #1067 and generalizes the credited v=31 case of #1010 to all 32 directions.",
+  "novelty": "Open PR #1067 proves only the defect identity and the count of distinct defect coefficient vectors by kernel decide; its Lean statement contains no circuit model and no gate-count theorem. Credited PR #1010 prices exactly v=31 at nine AND gates, the single globally-complemented direction. No credited record prices the remaining 31 directions, and no open record states their circuit lower bounds as a Lean theorem. Direction sweep on 14 Dec 2026 over all 461 open keccak-proving research PRs (keywords flip, private, fault, direction) found #1067, #1055 (per-lane enable masking) and our own #1101/#1187 as nearest; #1187 treats only the single direction v=7 and was superseded by this general theorem. The new contribution is the formal sequential XOR-AND lower bound for every direction, with the 5/7/8/9 profile proved inside the theorem statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1067",
+      "relationship": "Open PR by another contributor: proves chi(x xor t*v)=chi(x) xor defect(v,x) and classifies the number of defect coefficient vectors as 1/4/8/16, but its artifact theorem states no circuit model or AND-gate bound. We prove the corresponding formal circuit lower bound for all 32 directions."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1010",
+      "relationship": "Credited exact cost 9 for the single direction v=31 (global complement) with one shared private bit. Our theorem recovers its lower-bound direction as one of 32 cases."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1013",
+      "relationship": "Credited exact chi cost under one known linear row relation via polar forms; same second-difference mechanism, different private-direction family."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1055",
+      "relationship": "Open PR pricing per-lane enable-masked chi at 10 AND gates per row; enable masking is a different primitive from a single private translation direction."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Read open PR #1067 and observed that its artifact formalizes only the defect identity and coefficient count, not an AND-gate theorem, the same gap that caused merit rejection of our earlier PR #1101. Generalized our kernel-checked second-difference extraction to all 32 directions, recomputed each direction-pair/output-combination table by GF(2) Gaussian elimination, and verified the extraction identities by kernel decide.",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "FIPS 202 defines the exact five-bit chi row map that the Lean artifact formalizes for the private translation case.",
+        "priority_evidence": "Publicly dated NIST standard cited only for the chi definition; no claim of research priority or authorship."
+      }
+    ]
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-private-direction-exact.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 --trust=0 (no imports) and audit theorem PrivDirExact.main; axioms are only propext and Quot.sound, with no sorry, native_decide or bv_decide. Run pnp format and pnp check on this record."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB47757Fb0dcEA0F153866A02077776153C14aa25",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "ai-assistant",
+      "harness": "workbuddy"
+    },
+    "contributions": "Identified the formalization gap in open PR #1067, generalized the kernel-checked second-difference extraction to all 32 private directions, generated the GF(2) extraction tables, and verified the resulting Lean theorem under kernel reduction."
+  },
+  "limitations": "Only the lower bound is formalized in this artifact: a matching gate construction is not included in the Lean statement. The result concerns one five-bit chi row under Cost Model A; it does not by itself price a full 320-row layer, multiple private bits, a full Keccak round, or keccak256. The rank profile 5/7/8/9 is finite and exhaustive over the 32 directions, not an asymptotic claim."
+}

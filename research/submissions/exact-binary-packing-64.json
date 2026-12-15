@@ -1,0 +1,70 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact unrestricted binary polynomial packing widths at 61 and 64 channels",
+  "claim": "For a shared additive encoder of k binary coordinates into polynomials over F₂ of input width d and an additive decoder recovering the coordinatewise products from one ordinary polynomial product, 2k ≤ d+14 whenever k ≤ 64. As previously established in #731, for each integer 0 ≤ t ≤ 9 there is such a packing with k=61+3t and d=108+6t. In particular the feasible widths are exactly d ≥ 108 at 61 channels and d ≥ 114 at 64 channels.",
+  "novelty": "The new result is the unrestricted lower bound 2k ≤ d+14 for every k ≤ 64 in the shared additive binary polynomial packing model. It excludes widths 107 at 61 channels and 113 at 64 channels. Combined with our previously credited upper bounds in #731, this proves d*(61)=108 and d*(64)=114. At a first failure, minimize total reader width, use a quadratic exchange and induction on tight supports to charge saturated blocks to small places, and tag proper subblocks. Count relation kernels on whole divisors and complementary factors. Homogeneous septic and nonic exclusions and a kernel-checked census of weighted inequalities eliminate all remaining profiles. The matching construction from #731 is rechecked locally, not claimed as new.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #731, septic-kernel-packing (pr-731-1b3c7b5ded42-c5709af1bf17)",
+      "relationship": "Our previously credited construction already proves Pack (61+3t) (108+6t) for every 0 ≤ t ≤ 9, including d*(61) ≤ 108 and d*(64) ≤ 114. The present artifact rechecks the same construction in compressed form. No new upper bound or construction priority is claimed. The new contribution is the unrestricted additive-model lower bound through 64 channels and the resulting exact widths at 61 and 64."
+    },
+    {
+      "reference": "keccak-proving #23, #37, #132, #129, #203",
+      "relationship": "Supplies the packing model, shortening, tight-divisor geometry, small-place classification and the sharp five-to-three rate. The formal chain via #203 is combined with the arbitrary-decoder pencil bound of #37."
+    },
+    {
+      "reference": "keccak-proving #343, #355, #368, #370, #376, #684",
+      "relationship": "Prior geometric cuts, independent 32-channel lower bounds (#684) and residue-profile exclusions motivate testing all disjoint subfamilies, not only the whole profile. Distinct related work includes #145, #406 and #718."
+    }
+  ],
+  "research_direction": "Binary polynomial width for parallel Keccak chi products",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/731",
+        "title": "Septic-kernel binary polynomial packing family",
+        "authors": [
+          "playfaculty"
+        ],
+        "relationship": "Our earlier credited upper-bound construction. This artifact retains its packing data and proof architecture, reconstructing the layer and quotient tables from compact data and checking their polynomial identities locally. The BitVec synthesis bridge retains the Apache-2.0 attribution to Edgars Nemše's PRs #7 and #34. The earlier bundle is not imported as a formal dependency.",
+        "priority_evidence": "Merged PR #731, head 1b3c7b5ded429f0079db4e05074094e84d7dcd41, credited as pr-731-1b3c7b5ded42-c5709af1bf17."
+      },
+      {
+        "reference": "https://github.com/sofakingdom82/keccak-proving/tree/b225b484e48ae3f33666fb18776db06f57ae97cb/research/companions/packing-width-frontier",
+        "title": "Packing width frontier companion",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "The companion establishes lower bounds of 107 at 61 channels and 113 at 64 channels, and reduces the 61-channel width-107 question to fourteen degree profiles. Its maximal-divisor, marked-place and projective relation-space methods inform this work. The present proof excludes the remaining endpoint widths using a uniform first-failure argument and tagged census. No companion proof bundle is imported.",
+        "priority_evidence": "Public companion commit b225b484e48ae3f33666fb18776db06f57ae97cb."
+      }
+    ],
+    "discovery_basis": "Extend the shortening and projective support method to disjoint tight families, including repeated factors. A finite search suggested deletion patterns and integer weights for the census. The proof checks their coverage and inequalities rather than trusting a solver. The upper-bound component rechecks the previously credited construction of #731 in compressed form."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/exact-binary-packing-64.json",
+    "reproduce": "pnp check research/submissions/exact-binary-packing-64.json --lean"
+  },
+  "dependencies": [
+    {
+      "id": "pr-203-10658d977467-62f2b67dec2e",
+      "use": "Use the sharp five-to-three bound for the 29–37 range, for tight cuts and for subprofiles, inheriting the Pack model, shortening theory and divisor arithmetic of PRs 23, 132 and 129.",
+      "importance": "The stronger rate on cuts determines the budget for the first failing channel count and ensures overlapping tight blocks glue within the degree limit."
+    },
+    {
+      "id": "pr-37-0b738e5c0371-1a95213f1c9f",
+      "use": "Use the pencil bound directly through 25 channels and on the packing remaining after cutting at a product of coprime supports.",
+      "importance": "This bounds the retained channels for small remaining widths, where the five-to-three estimate is weaker."
+    }
+  ],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the unrestricted lower bound, tagged finite certificate and exact-width closure with AI assistance. Reused and compactly reverified our previously credited upper construction from #731, retaining the original third-party attribution."
+  },
+  "limitations": "The obstruction is for the stated shared additive binary polynomial model through 64 channels, not a bound on general multiplication algorithms or on an entire Keccak prover. Above 64 channels the family supplies upper bounds, not optimality."
+}

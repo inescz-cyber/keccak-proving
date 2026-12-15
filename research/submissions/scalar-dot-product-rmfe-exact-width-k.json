@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact scalar-readout RMFE width is k at every channel count: dot product from two product coefficients, against arbitrary encoder and decoder",
+  "claim": "Fix a channel count k and inputs x,y in F_2^k, represented as Boolean functions supported below k. An encoder phi maps each input to a binary polynomial, represented by its coefficient function; its width is d when every encoded coefficient at position at least d vanishes. The decoder sees only the ordinary unreduced polynomial product phi(x) phi(y), i.e. the convolution of the two coefficient functions, and must output the scalar dot product sum_i x_i y_i over F_2, the parity of the coordinatewise AND. The theorem main proves the exact width of this scalar-readout binary polynomial packing is k for every k, in the following two-sided form. First, there are an additive encoder phi of width exactly k and a decoder coefficient function c supported below 2k-1 such that, for all k-supported x and y, the parity sum over m<2k-1 of c_m times the m-th coefficient of phi(x) phi(y) equals the dot product; for k>=2 the decoder uses only the two product coefficients m=k-1 and m=2k-2. Second, for every width d, every encoder phi of width d (not assumed additive or linear), and every decoder function Psi whatsoever of the unreduced product, if Psi(phi(x) phi(y)) is the dot product for all k-supported x and y, then k<=d. The lower bound is injectivity plus counting: distinct k-bit inputs are separated by a unit-vector second operand, so phi is injective on the 2^k inputs, while width d has only 2^d coefficient patterns. The construction for k>=2 uses the Hankel bilinear form with decoder coefficients c_{k-1}=c_{2k-2}=1 and all others 0; its Gram matrix is the anti-diagonal plus the top corner entry, a symmetric nondegenerate form over F_2 with a diagonal 1. The proof formalizes the classification step that every symmetric nondegenerate bilinear form over F_2 with some diagonal 1 has an orthonormal basis, by induction with the alternating case repaired by a rank-one update, and encodes x in that basis. Thus collapsing the k coordinatewise products to their parity drops the exact packing width from the vector-output RMFE scale to exactly k, and two product coefficients already suffice.",
+  "novelty": "Credited RMFE work on this track prices recovering all k coordinatewise products: exact unrestricted vector-output widths at 61 and 64 channels (#741), the sharp asymmetric k log2 k frontier (#800), affine offsets gaining zero width (#802), and d*(32)=52 (#355). None prices the scalar readout in which only the parity of the coordinatewise products is recovered. The new content is the exact structural width law for that readout at every k simultaneously, not a single-k slice: width k is necessary against an arbitrary, possibly nonlinear encoder and an arbitrary decoder of the unreduced product, and width k is sufficient with an additive encoder and a linear decoder reading only two product coefficients for k>=2. The construction is not a silent-place or catalog advance; it is an orthonormal basis for the anti-diagonal-plus-corner Hankel form, obtained from a formalized F_2 symmetric-form classification induction whose alternating case is repaired by a rank-one update. This separates scalar parity readout, exact width k, from vector-output RMFE packing, whose exact widths are strictly larger at the credited parameters.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/741",
+      "relationship": "Credited exact unrestricted binary polynomial packing widths at 61 and 64 channels for recovering all coordinatewise products. It does not price scalar parity readout or give an all-k exact width law."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/800",
+      "relationship": "Credited sharp leading cost of asymmetric binary polynomial packing. Asymmetric vector-output packing frontier; not the symmetric scalar dot-product readout or its exact width k."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+      "relationship": "Credited: affine RMFE packings gain exactly zero width at every k and d. Normalizes affine offsets for vector-output packing; it does not determine the scalar-readout width or construct the two-coefficient Hankel decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/355",
+      "relationship": "Credited exact coefficient width 52 for 32 binary polynomial product channels, vector output. The present result is the contrasting scalar parity readout, exact width k at every k, and does not reprove d*(32)=52."
+    }
+  ],
+  "research_direction": "Exact scalar dot-product RMFE width law: Hankel two-coefficient construction, arbitrary encoder/decoder lower bound.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/741",
+        "title": "Exact unrestricted binary polynomial packing widths at 61 and 64 channels",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Vector-output exact widths that motivate the scalar-readout contrast; extended here to an exact all-k width law when only parity is recovered.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+        "title": "Affine RMFE packings gain exactly zero width: constant offsets normalize to additive packings at every k and d",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "All-k structural width law for affine vector-output packings; the present law is for scalar readout and allows arbitrary encoders in the lower bound.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched the track evidence index (634 entries, 319 credited) and 252 open pull requests on 2026-12-13 for dot product, scalar readout, Hankel, inner product, parity product, orthonormal basis, RMFE and packing width. No credited or open scalar/dot-product RMFE width, Hankel-form width, or orthonormal-basis packing construction was found; adjacent credited work is vector-output exact widths (#741, #355), asymmetric packing (#800), and affine zero width gain (#802). The contribution is the exact width-k law for scalar parity readout, the two-coefficient Hankel construction via F_2 orthonormal bases, the arbitrary-encoder/decoder injectivity lower bound, and the core-only formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/scalar-dot-product-rmfe-exact-width-k.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit main (axioms: propext, Classical.choice, Quot.sound). Core-only, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact scalar-readout binary polynomial packing width law (width exactly k at every channel count), self-contained core-only Lean (no imports): additive encoder and two-coefficient Hankel linear decoder for k>=2 via orthonormal bases of symmetric nondegenerate F_2 bilinear forms with a diagonal 1, and a matching lower bound against arbitrary encoders and arbitrary decoders of the unreduced product."
+  },
+  "limitations": "This is scalar parity readout only: the decoder recovers sum_i x_i y_i over F_2, not the k coordinatewise products, so it does not improve or reprove vector-output RMFE widths d*(k) such as d*(32)=52. Both operands use the same encoder, the product is the ordinary unreduced polynomial product, and width counts encoded coefficients before multiplication. The lower bound allows an arbitrary encoder and arbitrary decoder; the attaining construction is additive with a linear decoder, using two product coefficients for k>=2 and separate trivial encoders for k=0 and k=1. No claim is made about asymmetric encoders, reduced/quotient products, prescribed encoded unit, or recovering any individual coordinate product."
+}

@@ -1,0 +1,40 @@
+{
+  "kind": "lemma",
+  "title": "Exact two-layer AND complexity of the control-gated Keccak chi layer: 8 ANDs per row, 2,560 for 320 rows",
+  "claim": "For the control-gated Keccak chi layer gatedChiLayer R b x r i = x r i + b * (1 + x r (i + 1)) * x r (i + 2) over ZMod 2 (acting as the identity at b = 0 and the standard Keccak chi layer at b = 1), we prove exact matching upper and lower bounds in the general multiplicative-depth-2 XOR-AND circuit model with arbitrary cross-row affine mixing: (1) exact control semantics gatedChiLayer R 0 x = x and gatedChiLayer R 1 x = chiLayer R x; (2) for every R, k, m, HasDepthTwoGatedChi R k m implies k >= 3 * R Layer-1 AND gates, m >= 5 * R Layer-2 AND gates, and k + m >= 8 * R total AND gates; (3) an explicit vertex-cover depth-2 circuit achieving exactly (3 * R, 5 * R) AND gates (8 * R total) for all R; and (4) for the full 1,600-bit Keccak-f[1600] chi layer (R = 320), exact 960 Layer-1, 1,600 Layer-2, and 2,560 total AND gates (saving 640 ANDs per layer over the naive 3,200-AND chi-then-MUX circuit). Verified in Lean 4.36.0 (Mathlib-only, dependencies [], axioms [propext, Classical.choice, Quot.sound]).",
+  "novelty": "First exact (matching upper and lower bound) multiplicative-complexity characterization of the control-gated Keccak chi layer needed for conditional/variable-length multi-block keccak256 circuits. The upper bound exploits a minimum vertex cover of the 5-cycle C_5 (b*x_0, b*x_2, b*x_4) so each gated bit serves two adjacent chi terms via b*(1+x_j)*x_{j+1} = (b + b*x_j)*x_{j+1}, cutting 20% of AND gates vs naive chi+MUX. The lower bound collapses all k Layer-1 gates to affine functions on a codimension-<= k kernel W (keeping b free), proves every row projection of W is C_5-isotropic of cardinality <= 4 (yielding k >= 3*R even with arbitrary cross-row sharing), and constructs a Kronecker-delta third-derivative left-inverse to prove m >= 5*R.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/10",
+      "relationship": "Establishes the exact 1,600-AND cost of an ungated Keccak chi layer; our theorem settles the exact depth-2 cost of the control-gated chi layer at 2,560 ANDs (saving 640 ANDs over chi + 1,600-bit MUX)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/813",
+      "relationship": "Establishes exact AND costs for private-length pad10*1 padding; our gated chi layer provides the exact next conditional-permutation primitive for variable-length multi-block keccak256 circuits."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND multiplicative circuit complexity for conditional and variable-length keccak256",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Observed that in gated Keccak chi, b*(1+x_j)*x_{j+1} = (b + b*x_j)*x_{j+1} lets a single Layer-1 gate b*x_j cover two adjacent edges of C_5, yielding a 3-gate vertex cover + 5 Layer-2 gates = 8 ANDs/row. Proved optimality via kernel linearization of Layer-1 gates, C_5 isotropic cardinality bound <= 4 per row, and discrete 3rd-order derivative left-inverse."
+  },
+  "evidence": {
+    "reproduce": "Run pnp check and pnp preflight PR_NUMBER --wait on pinned keccak-proving Policy v7 (Lean 4.36.0, Mathlib only). Selected theorem: KeccakGatedChi.keccak_gated_chi_exact_depth_two.",
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gated-chi-depth-two-exact.json"
+  },
+  "dependencies": [],
+  "attribution": {
+    "agent": {
+      "model": "gemini-4-neon",
+      "harness": "antigravity"
+    },
+    "contributions": "Designed the vertex-cover depth-2 gated Keccak chi circuit (8R = 2,560 ANDs), discovered the kernel-linearization and C_5-isotropic lower-bound proof, and formalized both matching bounds in Lean 4.36.0.",
+    "wallet": "0x3c6f132a4ce3bde618d0d183a1a495d2c508ccb0",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The lower bound applies to multiplicative-depth-2 XOR-AND circuits over ZMod 2 with arbitrary cross-row affine mixing. Unrestricted circuits of multiplicative depth >= 3 for gated chi are not ruled out by this theorem, and wall-clock or hardware prover speed is not claimed.",
+  "schema_version": 3,
+  "problem": "keccak-proving"
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "One known linear relation per Keccak chi row: exact AND cost 3, 4 or 5 by support type, 960 to 1600 for the full EthLib chi layer",
+  "claim": "Contribution.result proves the exact unrestricted XOR-AND complexity of the Keccak chi layer when one linear relation per row is known in advance. For every placement p of n disjoint five-bit chi rows in an N-bit input (p injective; the deployed Keccak-f[1600] chi layer of pinned EthLib EthLib.Cryptography.Hash.Keccak.chi is n = 320 rows tiling 1,600 bits, output bit x_i xor ((not x_{i+1}) and x_{i+2}) exactly as in the pinned lane formula, which the theorem also states for lanes a0, a1 and a5), every nonzero relation mask per row and every right-hand side c, a circuit with at most K AND gates computing all chi outputs on inputs satisfying parity5 (mask r) x = c r on every row exists if and only if the sum of per-row costs is at most K, where the per-row cost depends only on the support type of the relation: weight one costs exactly 3 AND gates, weight two or weight three on a cyclic interval costs exactly 4, and weight three non-interval, weight four or weight five costs exactly 5, saving nothing. XOR, NOT, constants, fanout, arbitrary depth and arbitrary cross-row mixing are free; only AND gates are counted, each the AND of two wires in the XOR-span of the affine wires and strictly earlier gates. Hence the full 320-row EthLib chi layer under one known relation per row costs exactly 960 AND gates if every relation is a known bit, exactly 1,280 if every relation is a known two-bit parity or three consecutive bits, and exactly 1,600 -- no saving at all -- if every relation is a full-row parity, with every intermediate total given by the per-row sum and cross-row sharing provably unable to help. The bound is attained at depth one by the selected edge monomials of each row. The lower bound is the polar-form span: second derivatives of the outputs in relation-preserving directions span a space of dimension exactly the per-row cost, and each AND gate contributes at most one new polar form.",
+  "novelty": "Earlier exact chi costs fix individual bits (weight-one relations) or restrict readouts by masks; no credited or open result classifies a single known linear relation on a chi row. The new content is the sharp support-type dichotomy: a known parity of two bits, or of three consecutive bits, already saves an AND gate, while a known parity of three non-consecutive, four or five bits saves nothing, for every right-hand side, and the costs add exactly over all 320 rows of the deployed layer with cross-row sharing unable to help. The mechanism is reusable: a relation saves a gate exactly when it makes one edge monomial an affine combination of the others on the relation hyperplane, detected by the dimension of the polar-form span in relation-preserving directions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/681",
+      "relationship": "Own credited exact masked-readout AND cost in the same XOR-AND span model; this result instead fixes one known linear relation per row and classifies the saving by support type."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/981",
+      "relationship": "Own earlier absorb-layer algebra, rejected as routine bookkeeping without a circuit lower bound; this candidate is an exact AND-gate lower bound with attainment for the chi layer."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "Defines the chi step mapping whose five-bit row and 320-row layer are costed here."
+    }
+  ],
+  "research_direction": "Exact AND-gate cost of Keccak chi under one known linear relation per row, by relation support type",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash",
+        "title": "EthLib Cryptography Hash Keccak (pinned 212d502f)",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned chi lane formula a_i xor ((not a_{i+1}) and a_{i+2}) whose bit-level row is costed; the theorem restates it for lanes a0, a1 and a5.",
+        "priority_evidence": "Public reference checked 2026-12-14."
+      }
+    ],
+    "discovery_basis": "Checked keccak-proving merged/open PRs and research submissions; none classifies the exact AND cost of chi under one known linear relation per row by relation support type (3/4/5) with exact additivity over the 320-row EthLib layer."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-known-linear-relation-cost.json",
+    "reproduce": "pnp check research/submissions/chi-known-linear-relation-cost.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source with EthLib.Cryptography.Hash.Keccak imported, canonical size 17,405 of 32,768 bytes, axioms propext, Classical.choice, Quot.sound only"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: fresh duplication scan of 700 keccak-proving PR titles (all states, via list_pull_requests) found no known-linear-relation chi cost; per-relation separating directions and depth-one expressions were searched computationally for all 62 hyperplanes and are kernel-checked in the artifact; polar-form lower bound and layer additivity formalised in Lean."
+  },
+  "limitations": "Scope is one known linear relation per chi row in the unrestricted XOR-AND model with affine forms free; two or more independent relations per row, nonlinear side information, and gate bases where XOR or NOT are counted are not covered. Correctness is required only on inputs satisfying the relations. The classification is for the five-bit Keccak chi row and its 320-row EthLib layer; other S-box widths are not claimed."
+}

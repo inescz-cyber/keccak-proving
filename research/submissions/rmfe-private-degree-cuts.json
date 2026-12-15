@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Private divisor degrees exclude the 48-in-79 and 64-in-107 binary packing profiles",
+  "claim": "For z=4 or 8 there is no finite reader family with rank 32+4z at width 51+7z satisfying the displayed deletion, private-degree and shortening inequalities. Here b is support union degree and h is projected rank. Each deletion costs at most 11 degrees and one unit of 2h-b. Private degrees add disjointly, at most eleven odd private degrees are below seven, and proper cuts obey the specified 3:2, 5:3 and 32-channel bounds. The source explains the application to binary polynomial RMFE.",
+  "novelty": "Even when the support union exceeds input width, a minimal excess violation has only odd private degrees. Selecting z heavy members contradicts shortened widths. The resulting excess cap forces overshoot, but deleting a minimum private degree then violates the residual dimension bound. This targets widths 80 and 108 rather than the earlier 79 and 107 floors.",
+  "prior_art": [
+    {
+      "reference": "tight-divisor-width-bound; two-shift-width-bound; sharp-five-to-three-packing-law; keccak-proving PR 684",
+      "relationship": "The earlier numerical width bounds motivate the explicit profile hypotheses; the argument here combines them across subfamilies."
+    }
+  ],
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/rmfe-private-degree-cuts.json",
+    "reproduce": "Check the bundled Main.obstruction declaration under the pinned full Lean policy."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted development of the private degree argument and Lean proof."
+  },
+  "limitations": "The checked result is a profile obstruction. The homogeneous Hankel radical reduction, prime count and application of earlier width theorems to arbitrary encoders are explained informally in the source, not formalized. No exact optimum is asserted.",
+  "research_direction": "Binary polynomial RMFE width lower bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analyzed minimal spanning reader families by deleting one support and charging odd private degrees to distinct projective primes."
+  }
+}

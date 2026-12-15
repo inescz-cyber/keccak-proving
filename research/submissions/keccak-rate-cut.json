@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 768 residual bits per full Keccak-256 prefix block with first-theta parities",
+  "claim": "For n+1 padded blocks, n positive, give the decoder the last block and the 320 first-theta column bits at each prefix permutation input. Keeping just lanes 5 through 16 at each such input suffices. The map from arbitrary n rate blocks to parity and kept streams is bijective. On EVERY fixed parity stream an arbitrary joint nonlinear m-bit encoder separates the input traces iff such a code has room for 768n bits. Against recording every 1600-bit input with the same side information this removes 832n+1600 bits. For every decomposition of EthLib padded blocks, equal openings force identical prefix blocks and states, and the reconstructed final permutation squeezes to EthLib keccak256.",
+  "novelty": "Capacity propagates across permutations rather than becoming fresh advice. Conditional on earlier blocks the twelve retained lanes and eight inherited lanes fix four rows, so column XOR recovers the missing row. Prefix induction and exact cardinality give all fibers simultaneously despite nonlinear feedback. This is not a one-block read count, a padding sketch or an intra-permutation checkpoint tradeoff.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #510 and #561",
+      "relationship": "Single absorb read fibers and capacity resets do not price joint boundary codes conditioned on theta observations."
+    },
+    {
+      "reference": "EthLib.Cryptography.Proofs.Hash.Keccak.BitsSponge",
+      "relationship": "Uses the verified bit sponge to transfer the reconstructed trace to the lane implementation."
+    }
+  ],
+  "research_direction": "Keccak sponge witness compression and converse bounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by triangular elimination on the pinned bit model. Compared with indexed open and merged track titles, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-rate-cut.json",
+    "reproduce": "Replay RateCut.threshold with the pinned full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the boundary code and proved its sharp threshold and digest refinement."
+  },
+  "limitations": "Lossless prefix states, not digest-only coding. Assumes parity and final block available, permits permutation replay, and does not measure proving time."
+}

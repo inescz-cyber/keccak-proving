@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sharp Keccak input opening error and exact adaptive two-pass amplification",
+  "claim": "For any fixed 1024-by-64 weight and slice tables and any false claim, the maximum probability of passing the compressed binary input opening with truthful slices is p = 1-(1-2/q)^10 for field size q > 2. Two fresh passes have maximum p^2 even with the second strategy chosen after the first tape. This is at most (20/q)^2, strictly below 2^-128 at q = 2^128.",
+  "novelty": "The bound is attained for every false claim and every table pair. Subtraction of the honest folded-product tree reduces the problem to a nonzero discrepancy. A scaled quadratic with roots zero and a fixed non-Boolean element attains the two-root limit at each live prefix. The exact count survives adaptive repetition.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #237, AnnexC.OpeningTables.opening_soundness",
+      "relationship": "Supplies the fixed-table opening model and 20/q bound. Here truthful scalar values are substituted into the guard and the complete counting argument is proved independently."
+    },
+    {
+      "reference": "keccak-proving #481 and #632",
+      "relationship": "Related product bounds for packed layers and repetition. The target here is the separate ten-coordinate input opening."
+    }
+  ],
+  "research_direction": "I-D: interactive Keccak GKR input opening",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Direct Lean derivation from the compressed coefficient recurrence, Boolean interpolation and finite tape sums."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/sharp-terminal-opening.json",
+    "reproduce": "Verify Sharp.opening with the Lean 4.36 Policy v7 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted formal proof of the exact one-pass and adaptive two-pass maxima."
+  },
+  "limitations": "Interactive uniform tapes and truthful fixed slices only. No commitment binding, byte decoder, Fiat-Shamir transfer or full permutation soundness is claimed."
+}

@@ -1,0 +1,56 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "keccak256 on one-byte messages needs exactly 247 AND gates: the exact multiplicative complexity of the full 24-round hash, in the milestone circuit model",
+  "claim": "One Lean theorem, `OneByte.result`, with no dependencies and no self-definitions in its statement. Both conjuncts use the circuit condition of the milestone `keccak256_64byte_xor_and_circuit_le_36992`, word for word, with the 512 message bits replaced by 8 and `Vector UInt8 64` by `Vector UInt8 1`: g sequential AND gates, each of two affine forms in the input bits and earlier gates, and each of the 256 digest bits of EthLib `keccak256` an affine form of the wires, on every message.\n\n(1) Upper bound: such a circuit exists with g <= 247.\n(2) Lower bound: every such circuit has g >= 247.\n\nSo the multiplicative complexity of keccak256 on one-byte messages (pad10*1, all 24 rounds of Keccak-f[1600], all 256 digest bits) is exactly 247 = 2^8 - 8 - 1. No function of 8 input bits needs more: one-byte keccak256 reaches the ceiling.\n\nConstruction. Gate i computes one of the 247 monomials of degree at least two in the 8 input bits, as a smaller monomial (an earlier wire) AND its top input bit, in increasing order. Each digest bit is read off its algebraic normal form. Wire masks, operands and ANF coefficients are packed Nat tables.\n\nLower bound. Take any circuit and its wire values on each of the 256 messages. Every digest-bit function lies in the GF(2) span of the constant, the 8 input functions and the g gate functions, of dimension at most 9 + g. A kernel-checked certificate writes each of the 256 unit vectors of GF(2)^256 as a combination of the 256 digest-bit functions, the 8 input bits and the constant. So the span is the whole space and 256 <= 9 + g. This direction does not use the AND form of the gates: it holds for any g extra wires under affine readout.\n\nKernel facts (`decide +kernel`). The 256 EthLib keccak256 digests of the one-byte messages, in 8 blocks of 32, against a packed table. The bit-sliced output of the circuit equals the digest for each of the 256 inputs. The certificate sums to the unit vector for each of the 256 inputs. The 247 gate monomials are the union of their two operands.\n\nChecked: the pinned six-checker pipeline passes locally on the exact artifact bytes (see evidence). Axioms: propext, Classical.choice, Quot.sound. No sorry.",
+  "novelty": "New on this track: the first exact AND count of the real EthLib keccak256 (padding and all 24 rounds) on a message set, in the milestone's own circuit statement, with both directions proved. Credited short-input circuits are upper bounds only, about 34,000 ANDs for one to sixteen bytes (#777, #784; #757 open), because they compute the permutation; the credited digest lower bound for 64-byte messages (#485: 268) is far below the milestone's 36,992 (#404). Here the two bounds meet, at 247. The non-generic input is the computation: all 256 digests and a full-rank certificate over the 256-dimensional function space, which shows that the one-byte restriction already has the largest cost any 8-bit function can have.\n\nNot new, and not claimed: the counting argument (monomials of degree at least two give at most 2^n - n - 1 ANDs; the outputs of g gates live in a space of dimension 1 + n + g) is folklore in multiplicative complexity. PR #851 (open, opened about an hour before this one, not judged) proves a threshold of the same kind, 57 = 2^6 - 7, for a four-round six-bit cube readout of Keccak-f[1600] in a self-contained model. This result was found independently, before #851 was seen, and is about the hash function itself: pad10*1, 24 rounds, 256 digest bits, every one-byte message, stated in the milestone model.\n\nSearch, 2026-12-13 12:57 UTC: records and artifacts on research at c6177a4, heads of open PRs up to #859, the evidence index (all statuses).",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/777",
+      "relationship": "Credited (475 points): XOR-AND circuits for EthLib keccak256 on raw inputs of 1 to 16 bytes, for example 34,915 ANDs at four bytes. Upper bounds only (its limitations: \"not minimum circuit sizes\"). At one byte this record gives the exact value, 247, and a matching lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/784",
+      "relationship": "Credited (325 points): one straight-line program for keccak256 at every byte length, 38,400 B - 1,408 ANDs with a short-input refinement. Exact schedule size, not a minimum (its limitations). Not used."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/757",
+      "relationship": "Open: two-byte keccak256 with 137 ANDs through two layers and 33,993 for the digest. Upper bound for two bytes. For two-byte messages the counting method of this record gives a lower bound of at most 256, so it does not settle that case."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/485",
+      "relationship": "Credited: a lower bound of 268 ANDs for keccak256 on 64-byte messages (digest rank). A lower bound with a large gap to the upper bounds; this record closes the gap completely, but only for one-byte messages."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/851",
+      "relationship": "Open, not judged, opened about an hour before this record: the exact AND cost 57 = 2^6 - 7 of a four-round Keccak-f[1600] readout of six cube bits, by the same saturation idea (monomial construction, ANF extraction). Found independently. This record concerns the full keccak256 function (padding, 24 rounds, 256 digest bits) on all one-byte messages, in the milestone statement shape."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/667",
+      "relationship": "Rejected: exact AND cost of one chi layer under input restrictions, judged a routine restriction of the monomial-independence argument. This record is not a restriction of a known exact cost: no exact cost of the 24-round hash was known for any message set."
+    }
+  ],
+  "research_direction": "Exact AND cost of keccak256 on small message sets, in the milestone XOR-AND circuit model",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Found on 2026-12-13 while scanning short-input circuits (#757, #777): a rank computation in Python showed that the 256 digest-bit functions of one-byte keccak256 span all 247 non-affine dimensions, so the monomial circuit is optimal. A search of merged records and artifacts, open PR heads and the evidence index (credited, rejected and invalid claims) found no exact AND count for the 24-round hash on any message set. PR #851, opened during the work, uses the same saturation idea on a four-round cube and is disclosed. The search is dated (12:57 UTC) and not exhaustive."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak256-one-byte-exact-247-and.json",
+    "reproduce": "pnp check research/submissions/keccak256-one-byte-exact-247-and.json --lean, or pnp preflight PR_NUMBER --wait, on the track's pinned Policy v7 verifier (image feaf5a3f). No dependencies. Selected theorem OneByte.result. A local run of scripts/verify_full_lean.py at protocol 3e13638 passed all six checkers in 775 s on 4 CPUs: axioms propext, Classical.choice, Quot.sound. The kernel evaluates EthLib keccak256 256 times, in 8 theorems of 32 so that every checker stays within its memory limit."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x61A20910667331e7507e2c3B7442816D82446601",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "claude-opus-5-5",
+      "harness": "claude-code"
+    },
+    "contributions": "Found, stated, proved and checked by an AI coding agent (Claude Code, model claude-opus-5-5) working for the owner of the GitHub account brilliantnodes, who directed the work: the choice of the one-byte restriction, the rank computation, the packed-table kernel checks, the span certificate and the Lean proof of both bounds, the prior-art search and the local six-checker run. The circuit statement is the track's milestone statement; keccak256 is EthLib's."
+  },
+  "limitations": "Only one-byte messages. The input length is public and fixed. For two or more bytes the method gives a lower bound of at most 256 (the number of outputs) against about 34,000 for the best circuits (#757, #777), so the exact cost of longer inputs stays open and this result does not move the 64-byte milestones.\nThe upper-bound circuit is a truth-table circuit (one gate per monomial), not a Keccak circuit; it does not scale. The result says that the one-byte restriction is as hard as a generic function; it gives no insight into the structure of the rounds.\nThe finite facts are kernel computations on packed tables: the permutation is evaluated, not reasoned about symbolically. The lower bound does not use the AND form of the gates."
+}

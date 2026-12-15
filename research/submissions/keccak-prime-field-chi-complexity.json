@@ -1,0 +1,48 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact prime-field Keccak chi depth-2 complexity: x^2=x strictly separates 7 vs 8 per row (2,240 on EthLib) and 32-mask frontier",
+  "claim": "PrimeFieldChi.prime_field_chi_complexity settles the exact multiplicative complexity and strict polynomial-vs-Boolean-cube separation of true Boolean Keccak chi directly over pinned EthLib.Cryptography.Hash.Keccak.chi across every field K of characteristic != 2 (covering KoalaBear, BabyBear, Goldilocks, BN254, BLS12-381, Q, and every odd F_p; zero Mathlib, zero self-definitions in the theorem statement). First, on EthLib.Cryptography.Hash.Keccak.State, it proves the exact cubic {0,1} ANF val01((chi s).bit (bitIndex x y z)) = x_i + (1 - 2 x_i)(1 - x_{i+1}) x_{i+2} and the {+1,-1} identity 2 u'_i = u_i - u_i u_{i+1} + u_i u_{i+2} + u_i u_{i+1} u_{i+2}. Second, across all 32 output masks S : Fin 5 -> Bool on the Boolean cube {0,1}^5, it characterizes the exact depth-2 layer budget (a, b): HasDepth2 5 |S| a b val01 (chiBit|_S) iff aMin(S) <= a and |S| <= b, where aMin(S) = 0 for empty S, 1 for |S| = 1 or an adjacent cyclic pair, and 2 whenever S contains two positions at cyclic distance 2 (in particular (2, 5) = 7 multiplications for the full row, achieved by a universal Z[1/2] diagonal-cancellation circuit beating naive 10 by 30% and polynomial 8 by 12.5%; lower bound proved via Walsh-Hadamard degree-3 orthogonality and a 12-term commutative-ring syzygy). Third, over full K^5 without Boolean-cube reductions x_i^2 = x_i, it proves HasDepth2 5 5 a b id chiPoly iff 3 <= a and 5 <= b (8 multiplications minimum, lower bound via 6-point phi21 and 8-point delta111 finite differences, 2-form kernel elimination, and cyclic support intersection, holding over every char != 2 field including F_3), establishing that x^2 = x strictly helps for true prime-field Keccak chi (7 vs 8 per row, 2,240 vs 2,560 per round). Fourth, for R parallel rows on {0,1}^{5R} and on full 1,600-bit EthLib.Cryptography.Hash.Keccak.chi, it proves depth-2 upper bounds (2R, 5R) = 7R ((640, 1600) = 2,240 on EthLib), exact depth-2 layer-2 lower bounds 5R <= b (1,600 on EthLib), and unrestricted arbitrary-depth cross-row-mixing lower bounds 5R + 1 <= g for R >= 1 (1,601 <= g on EthLib).",
+  "novelty": "Prior prime-field Keccak chi complexity analyses (merged PR #814 and open PR #923) study the degree-2 arithmetic formula x_i + (1 - x_{i+1}) x_{i+2}, which equals Boolean Keccak chi only in characteristic 2 (over char != 2 it evaluates to 2 rather than 0 when x_i = x_{i+2} = 1, x_{i+1} = 0), and conclude that x^2 = x cannot reduce its 5-multiplication cost. This submission is the first formal characterization of true Boolean Keccak chi over arbitrary char != 2 fields directly on EthLib.Cryptography.Hash.Keccak.chi, where XOR makes the map degree 3 and reveals the opposite phenomenon: Boolean-cube reductions x_i^2 = x_i strictly reduce depth-2 multiplicative cost from 8 = 3 + 5 (exact full-field K^5 frontier) to 7 = 2 + 5 per row (2,240 vs 2,560 across 320 EthLib rows, and 30% below the naive 3,200). It further settles the complete 32-mask Boolean-cube depth-2 iff frontier over every char != 2 field via Walsh-Hadamard degree-3 orthogonality and a 12-term ring syzygy, proves the full-field 3 <= a lower bound even over F_3 via 6-point phi21 and 8-point delta111 kernel analysis, and lifts to 1,600 <= b (depth-2 layer-2) and 1,601 <= g (arbitrary depth, arbitrary cross-row mixing) directly on EthLib.Cryptography.Hash.Keccak.chi. Checked open and merged PRs on MuncleUscles/keccak-proving on 2026-12-13; no prior result proves the 7-mult prime-field Boolean-cube chi circuit, the 7-vs-8 polynomial separation, the 32-mask prime-field frontier, or the 1,601..2,240 bounds on EthLib.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving#814 (merged) and #923 (open): 5-multiplication bounds for the degree-2 formula x_i + (1 - x_{i+1}) x_{i+2} over arbitrary fields",
+      "relationship": "Analyzes the degree-2 map x_i + (1 - x_{i+1}) x_{i+2} (exact for Boolean chi only over char 2) and proves x^2 = x cannot reduce its 5-mult cost. Our theorem studies true Boolean Keccak chi on EthLib over every char != 2 field (degree 3) and proves x^2 = x strictly helps (7 vs 8 per row, 2,240 vs 2,560 on EthLib)."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#866 (merged), #899 (merged), #904 (merged), and #908 (merged): GF(2) multiplicative complexity and masked depth-2 frontier of Keccak chi^2",
+      "relationship": "Establishes GF(2) depth-2 masked frontiers (#908) and depth-3 complexity (#904) for the cubic binary iterate chi^2. Our work solves the distinct prime-field (char != 2) problem for single-round true Boolean chi, which becomes cubic over odd prime fields and exhibits a 32-mask depth-2 frontier plus a strict polynomial-vs-Boolean-cube 8-vs-7 separation."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving#911 (open): Non-Boolean Keccak chi row folding over fields of characteristic != 2",
+      "relationship": "Studies folding commutativity of the multilinear chi polynomial along lines over char != 2 fields, whereas our work determines exact depth-2 and arbitrary-depth multiplicative gate complexity of true Boolean chi and chiPoly on EthLib."
+    },
+    {
+      "reference": "FIPS 202 (SHA-3 Standard), Section 3.2.4, and ethereum/EthLib@212d502f EthLib.Cryptography.Hash.Keccak.State",
+      "relationship": "Defines the 1,600-bit Keccak-f[1600] state and nonlinear step chi analyzed directly in PrimeFieldChi.prime_field_chi_complexity."
+    }
+  ],
+  "research_direction": "Exact prime-field multiplicative complexity and Boolean-cube separation of Keccak chi over EthLib",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the universal Z[1/2] depth-2 (2, 5) = 7 Boolean-cube circuit for true prime-field Keccak chi via diagonal cancellation in {+1,-1} coordinates, proved the exact 32-mask depth-2 iff frontier via Walsh-Hadamard degree-3 orthogonality and a 12-term commutative-ring syzygy, and proved the strict full-field K^5 depth-2 (3, 5) = 8 separation over every char != 2 field (including F_3) via 6-point phi21 and 8-point delta111 kernel elimination. Checked open and merged PRs on MuncleUscles/keccak-proving on 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-prime-field-chi-complexity.json",
+    "reproduce": "Run pnp check research/submissions/keccak-prime-field-chi-complexity.json (and --lean for isolated kernel verification against pinned EthLib.Cryptography.Hash.Keccak.State, zero dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "gemini-3.1-pro",
+      "harness": "antigravity"
+    },
+    "contributions": "Discovered the universal Z[1/2] depth-2 (2, 5) = 7 Boolean-cube circuit for prime-field Keccak chi, proved the exact 32-mask Boolean-cube iff frontier and strict full-field K^5 (3, 5) = 8 polynomial separation across all char != 2 fields, proved the multi-row and 1,600-bit EthLib upper/lower bounds, and formalized all proofs in zero-Mathlib Lean 4.36.0 directly over EthLib.Cryptography.Hash.Keccak.State."
+  },
+  "limitations": "At depth 2, both the complete 32-mask Boolean-cube frontier (aMin(S) <= a and |S| <= b, in particular 2 + 5 = 7 for a full row) and the full-field K^5 polynomial frontier (3 <= a and 5 <= b, total 8) are exact iff characterizations over every field of characteristic != 2. For R >= 1 parallel rows on the Boolean cube under unrestricted depth and arbitrary cross-row affine mixing, the theorem establishes 5R + 1 <= g <= 7R (1,601 <= g <= 2,240 on 1,600-bit EthLib.Cryptography.Hash.Keccak.chi) and exact depth-2 layer-2 cost 5R <= b (1,600 on EthLib); whether depth >= 3 circuits or cross-row quadratic sharing can reduce the total prime-field multiplication count below 7 per row (2,240 per round) remains open. The theorem prices arithmetic multiplications of the chi layer alone (with field additions, scalar multiplications, constants, and fanout free) and does not model witness layout, lookup arguments, or prover wall-clock time."
+}

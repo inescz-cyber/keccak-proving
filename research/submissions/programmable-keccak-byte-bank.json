@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exactly 207 nonlinear columns for a round-independent Keccak byte bank with programmable iota",
+  "claim": "Over fields of Mersenne-31, BabyBear or KoalaBear characteristic, all 24 EthLib chi/iota byte maps on a common arbitrary chi input admit affine readout from n arbitrary field-valued witness functions, the input bits and constants iff n >= 207. After theta/rho/pi, matching those bytes forces every round and the Keccak-256 digest for every message.",
+  "novelty": "Instead of exposing 1600 chi bits for free round selection, store 200 ordinary chi bytes plus seven individual outputs, saving 1393 nonlinear columns. The actual RC table supplies both empty masks and isolating singleton masks bytewise. Mixed differences on cyclic distance-two pairs kill the free affine inputs and prove independence even with global nonlinear encoders.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #496",
+      "relationship": "Sparse-radix lookup reads are a different resource. This result minimizes the dimension of a shared field bank with affine byte readout."
+    },
+    {
+      "reference": "keccak-proving #587",
+      "relationship": "Correction-table products do not measure the affine span needed to expose packed outputs for every actual iota mask."
+    }
+  ],
+  "research_direction": "Sharp prover witness costs at the programmable full-round output boundary",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned EthLib constants and bit equations. Compared against the available track digest, not a comprehensive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/programmable-keccak-byte-bank.json",
+    "reproduce": "Replay Bank.optimal with the pinned Lean formal policy and independent kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Designed the shared bank, proved the mixed-difference obstruction and verified the sponge reduction.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The bank cannot depend on the selected round. This is a cut-local affine readout bound, not a minimum for a fixed round, nonlinear decoders, sequential trace memory or unrestricted hash circuits."
+}

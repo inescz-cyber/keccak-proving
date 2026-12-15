@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact affine-guess versus AND-gate tradeoff for Keccak chi: G guesses leave exactly max(1600-2G, 960-G) ANDs",
+  "claim": "Contribution.main proves the exact tradeoff between affine guessing and AND gates for the Keccak chi layer. Model: R chi rows (R = 320 for the full 1,600-bit state), chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) per row. A scheme guesses the values of G affine forms in the 5R input bits (arbitrary affine mixing of rows and positions); for every answer pattern, an unrestricted XOR-AND circuit with m AND gates (XOR, NOT, constants, fanout and arbitrary depth free; the circuit may depend on the answers) computes every chi output bit on inputs matching those answers. Theorem: such a scheme exists if and only if max(5R-2G, 3R-G) <= m, for every R, G, m. For the full layer the exact remaining AND cost after G affine guesses is max(1600-2G, 960-G): the first 640 guesses each save exactly two AND gates, the next 320 guesses each save exactly one, and 960 guesses linearize (recovering credited pr-1033 at G = 960 and the 1600-AND chi complexity at G = 0), with a kink at G = 640 where the slope changes. Lower bound: pivot elimination on the guess coefficient rows gives at most G pivot coordinates; every chi output whose two monomial coordinates are both non-pivot has a separating pair of kernel directions (second derivative an identity matrix over the selected outputs), so those outputs' signatures factor an identity through the m gates and m is at least their number; per row that number is at least 5-2p and at least 3-p for p pivots in the row, giving both bounds. Construction: guess coordinates in position 0 of every row first, then position 2, then position 3, spread evenly across rows; the surviving monomials are exactly the AND gates needed, and dummy gates pad to any larger m. Self-contained, dependencies [].",
+  "novelty": "Credited pr-1033 prices only the endpoint G = 3R (960 guesses, zero ANDs) and the G = 0 endpoint is the 1600-AND chi complexity; open #999 and #1100 price coordinate guess-and-determine linearization (zero ANDs) for one layer / one round. No credited or open result prices the interior of the curve: how many AND gates remain after G arbitrary affine guesses, for any G between the endpoints (checked 2026-12-14 ~08:58Z: 403 open research PRs and all merges on base research; only pr-1033/#999/#1100/#1066 match guessing). The interior is not an interpolation corollary: the exact curve has a kink (slope -2 then -1) that neither endpoint determines, and the lower bound must handle answer-dependent unrestricted circuits after arbitrary row-mixing affine guesses, which the endpoint arguments do not. The mechanism is new for this frontier: pivot coordinates of the guess system select exactly the monomials that survive, kernel directions dual to the non-pivot coordinates make their second-derivative signature matrix an identity, and the two per-row counts 5-2p / 3-p produce the two slopes. It also strictly generalizes the known-relation pricing of credited pr-1013 (one known relation per row) to arbitrary guess systems at every budget.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1033",
+      "relationship": "Credited endpoint: exactly 960 affine guesses linearize the full chi layer (3 per row, zero ANDs). The present result prices every intermediate guess budget G against remaining AND gates, recovering pr-1033 at G = 960."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1013",
+      "relationship": "Credited exact AND cost under one known linear relation per row (960-1600 by support type). Related signature/polar mechanism; the present result allows arbitrary affine guess systems mixing rows at every budget G, not one relation per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/999",
+      "relationship": "Open coordinate guess-and-determine linearization budget for one chi layer (960 guessed bits, zero ANDs). Coordinate-only and endpoint-only; the present result allows arbitrary affine forms and prices the full tradeoff curve."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1100",
+      "relationship": "Open coordinate guess-and-determine linearization budget for one full Keccak-f[1600] round. Different task (full round, coordinate guesses, linearization endpoint)."
+    }
+  ],
+  "research_direction": "Exact resource tradeoffs for proving the Keccak chi layer: guessing, known relations, and AND-gate complexity.",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Fresh scan 2026-12-14 (~08:46Z and ~08:58Z): 395 then 403 open research PRs and all merges on base research paginated via gh api; credited neighbours pr-1033 (affine guessing endpoint) and pr-1013 (known relation) read in full. The unpriced interior between the 960-guess linearization endpoint and the 1600-AND endpoint was identified as the gap; the exact curve max(5R-2G, 3R-G) was verified independently by script (polar-span dimension for random and coordinate guess systems, R = 1..3, exhaustive R = 1) before formalizing."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-affine-guess-and-tradeoff-exact.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi-affine-guess-and-tradeoff-exact.json --lean; source also compiles standalone under Lean 4.36.0 with Mathlib.Tactic, axioms propext/Classical.choice/Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xb8942Cf07e39e24279C1ff800CF0cA8B09C7D44A",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Identified the unpriced affine-guess/AND tradeoff interior from a fresh credited+open scan, derived the exact curve and pivot/signature lower bound, verified the formula by independent script, and formalized the complete proof in Lean (933 lines, self-contained)."
+  },
+  "limitations": "Exact in the stated model: guesses are affine forms whose values are revealed before the circuit runs, and the circuit may depend arbitrarily on the answers; adaptive guessing interleaved with AND gates, non-affine guesses, and guessing with errors are not priced. It concerns chi layers of R independent rows (the full Keccak chi layer at R = 320); multi-round guessing tradeoffs are not claimed. AND gates are counted in the unrestricted XOR-AND model; R1CS/lookup/sumcheck costs of the surviving monomials are not directly bounded."
+}

@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Four quadratic GF(2) equations check a Keccak chi row and three cannot: 1,280 check the full layer",
+  "claim": "A quadratic checking equation for one Keccak chi row is a multilinear GF(2) polynomial of degree at most two in the ten row coordinates (five inputs x0..x4 and five outputs y0..y4), represented in the artifact as a list of monomial masks (quad, eP); it checks the row when its common zero set with the other equations is exactly the chi graph (graphB). The theorem result proves both halves of the exact row cost. First, four explicit quadratic equations q1..q4 check one row, and their row-local shifts eqs n give exactly 4n quadratic equations whose common zeros on n rows are exactly the n-row chi graph (graphN); for the 320-row Keccak-f[1600] chi layer this is 1,280 quadratic equations. Second, three quadratic equations cannot check even one row: if Q1,Q2,Q3 did, then (1+Q1)(1+Q2)(1+Q3) would equal the graph indicator on the Boolean cube while having degree at most six, but the indicator has a degree-seven monomial (coordinates 0,1,3,4,5,6,8), extracted by the seventh finite difference in those directions, which vanishes on every degree-at-most-six polynomial. So the exact quadratic-equation checking cost of a chi row is four.",
+  "novelty": "The credited total-degree result for GF(2) checking equations of the chi layer (#979) proves total degree at least 2,240 for the full layer and explicitly leaves the exact minimum number of degree-two equations open between 1,120 and the 1,600 output equations. This submission settles the one-row optimum at exactly four quadratic equations -- three are impossible by the degree-seven indicator obstruction -- and improves the full-layer quadratic construction from 1,600 to 1,280 equations. The credited quadratic-functions dimension count (#974: restriction dimension 31, 25 quadratic equations vanishing on one row graph) does not determine how many of those equations are needed to cut out the graph; the local-constraint counts (#881, #994) price arbitrary local relations by width, not quadratic polynomial equations; and the prime-field quadratic constraint floor (#563) is a different field and model. No credited or open work gives the exact quadratic-equation count for a chi row.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/979",
+      "relationship": "Credited exact total degree 2,240 for GF(2) checking equations of the chi layer; its limitations leave the degree-two equation count between 1,120 and 1,600. This submission settles the one-row optimum at four and improves the layer construction to 1,280."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/974",
+      "relationship": "Credited dimension count for quadratic functions on the chi graph (restriction dimension 31; 25 quadratic equations vanish on one row graph). It does not determine the minimum number of those equations needed to check the row, which is four here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/881",
+      "relationship": "Credited local-constraint checking counts by width (width 4-5 exactly 1,600). Arbitrary local relations, not quadratic GF(2) polynomial equations; different model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/563",
+      "relationship": "Credited nonlocal quadratic constraint floor over prime fields. Different field and constraint model from the GF(2) quadratic equations priced here."
+    }
+  ],
+  "research_direction": "Exact quadratic-equation checking cost for the Keccak chi layer.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/979",
+        "title": "Keccak chi layer over GF(2): checking equations have exact total degree 2,240",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the total-degree frontier and states the degree-two equation-count gap (1,120 to 1,600) narrowed here.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Took the degree-two equation-count gap left by the credited total-degree result. For one row, the graph indicator has ANF degree exactly seven, so three quadratic equations cannot cut out the graph: their indicator product (1+Q1)(1+Q2)(1+Q3) has degree at most six and the seventh finite difference in coordinates 0,1,3,4,5,6,8 separates it from the indicator. Four explicit quadratic equations attaining the row bound were found by search over the 25-dimensional space of quadratic equations vanishing on the row graph and are verified in the artifact; row replication gives 4n equations for n rows, 1,280 for the full layer. Compared against credited and open titles for quadratic equations, checking equations and total degree; no exact quadratic-equation count for a chi row exists."
+  },
+  "attribution": {
+    "contributions": "Formalized the exact quadratic GF(2) equation checking cost of a Keccak chi row: four explicit quadratic equations checking one row, row-local shifts giving 4n equations for n rows (1,280 for the full layer), and impossibility of three quadratic equations for one row via the degree-seven graph indicator and seventh finite difference, in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound.",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The many-row construction is row-local replication, so the nonlocal full-layer optimum is not settled: it remains between the credited 1,120 lower bound and the 1,280 construction here. Equations are multilinear quadratic GF(2) polynomials in the input and output coordinates with no auxiliary variables; auxiliary-wire or higher-degree checking systems are not priced. Scope is a single chi layer; theta, rho, pi, iota and multi-round composition are not addressed.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-row-four-quadratic-equations-exact.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

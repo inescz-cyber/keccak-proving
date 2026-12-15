@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Nonlinear encoders gain zero width in single-coefficient scalar RMFE: exact parity width k or k+1, arbitrary encoder and decoder",
+  "claim": "Binary polynomial coefficient functions are V = Nat -> Bool. For width d, S d x means x vanishes at every index at least d; X is pointwise XOR; C j u v is the parity of u p AND v (j-p) over p <= j, the j-th coefficient of the GF(2) polynomial product; D k x y is the GF(2) dot product of the first k coordinates. The theorem main proves, for every k >= 1 and every d, that a scheme exists if and only if k <= d and (k is odd or k < d). A scheme is a completely arbitrary encoder z : V -> V with no additivity, linearity or regularity assumed, one selected product coefficient index j, and an arbitrary one-bit decoder psi : Bool -> Bool, such that z maps every input supported below k to an output supported below d, and psi (C j (z x) (z y)) = D k x y for all x y supported below k. Thus the exact width is k when k is odd and k+1 when k is even, and dropping additivity of the encoder buys exactly zero width. In the lower bound psi is forced to be the identity or negation according to the value c0 = C j (z 0) (z 0), so C j (z x) (z y) = D k x y xor c0 for all supported x y; the shifted codewords s i = z (e i) xor c0 * z 0 then have Gram matrix C j (s i) (s l) = delta_{i,l} in both cases, and a combination-counting argument gives k <= d. At k = d with k even, an odd j has zero diagonal coefficient, while an even j admits a radical vector supported below d orthogonal to every s i, forcing k+1 <= d. The construction is the additive one in odd width 2r+1 with r = k/2, whose codeword Gram matrix at coefficient 2r is the identity; it is a fortiori an arbitrary encoder, so the parity law is tight against arbitrary encoders.",
+  "novelty": "The credited single-coefficient scalar RMFE parity width (#856) assumes an additive encoder, and the credited two-coefficient scalar readout (#831, in review) keeps an additive encoder and spends a second coefficient to remove the parity defect. Credited nonlinear-encoder work (#830) removes additivity for the full RMFE product-vector readout with an additive decoder, and affine offsets are normalized in #802. None of those settles the single-coefficient scalar readout against a fully arbitrary encoder: a nonlinear encoder could in principle encode the zero input nontrivially, flip the decoder, and place codewords off the additive span, which is exactly where the parity obstruction might have been circumvented. The new content is that it cannot: the decoder is forced to identity-or-negation by the zero codeword value c0, shifting every unit codeword by c0 * z 0 restores an identity Gram matrix, and the radical/diagonal parity obstruction then applies unchanged, so the exact width k for odd k and k+1 for even k holds against arbitrary encoders and arbitrary one-bit decoders, formalized core-only with no imports.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/856",
+      "relationship": "Credited exact single-coefficient scalar RMFE parity width k or k+1 for an additive encoder and arbitrary one-bit decoder. The present result removes the additivity hypothesis entirely and shows the same exact width against arbitrary encoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/830",
+      "relationship": "Credited result that nonlinear RMFE encoders gain zero width for the full product-vector readout with an additive decoder. Different readout (all k product bits, additive decoder); it does not settle the single-coefficient scalar dot-product readout with an arbitrary one-bit decoder."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/802",
+      "relationship": "Credited normalization of affine RMFE packings to additive packings at every k and d. Affine offsets in the full packing model; the present result allows a fully arbitrary encoder in the scalar single-coefficient model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+      "relationship": "Scalar dot-product RMFE readout from two product coefficients with an additive encoder, width k at every k. It spends a second coefficient; the present result prices one coefficient against arbitrary encoders and shows the parity defect is unavoidable there."
+    }
+  ],
+  "research_direction": "Exact GF(2) RMFE width for binary Keccak channels: single-coefficient scalar readout parity law against arbitrary nonlinear encoders.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/856",
+        "title": "Exact single-coefficient scalar RMFE width: k for odd k, k+1 for even k, against arbitrary encoder and one-bit decoder",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the parity width for an additive encoder in the single-coefficient scalar model; extended here by removing additivity of the encoder completely, with the zero-codeword shift restoring the identity Gram matrix.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/830",
+        "title": "Nonlinear RMFE encoders gain exactly zero width: arbitrary encoder with additive decoder normalizes, decoder additivity is the exact dividing line",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Shows nonlinear encoders gain nothing for the full product-vector RMFE readout; the present result is the scalar single-coefficient counterpart with an arbitrary one-bit decoder, where the parity obstruction is the binding constraint.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched the track evidence index (342 credited entries) and 241 open pull requests on 2026-12-13 for scalar RMFE, single coefficient, nonlinear encoder, arbitrary encoder, dot product, parity width and decoder. The only single-coefficient scalar width result is #856, whose statement assumes an additive encoder; #831 uses two coefficients; #830 and #802 concern the full product-vector readout. No arbitrary-encoder single-coefficient scalar width exists."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-nonlinear-encoder-scalar-rmfe-parity-width.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit main (axioms: propext, Classical.choice, Quot.sound). Core-only, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact single-coefficient scalar RMFE width against completely arbitrary encoders and arbitrary one-bit decoders (k for odd k, k+1 for even k, iff), showing nonlinear encoders gain zero width in this readout via the zero-codeword shift restoring an identity Gram matrix plus the radical/diagonal parity obstruction, self-contained core-only Lean with no imports."
+  },
+  "limitations": "The model is the scalar dot-product readout from one selected GF(2) polynomial product coefficient, with an arbitrary encoder, arbitrary one-bit decoder, and inputs supported below k encoded into width d. It does not price the full product-vector RMFE width d*(k), multi-coefficient readouts (where two coefficients already give width k at every k), approximate or noisy decoding, or encoders with side information. The construction attaining the bound is additive; the content is that no nonlinear encoder does better."
+}

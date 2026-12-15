@@ -1,0 +1,67 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak GKR paired grinds: sharp 5,376-trial allocation for a pooled 24-layer union budget",
+  "claim": "Consider 24 depth-one Keccak layers with the s and beta bad-count numerators 46 and 2 from the stable verifier. Under the ideal per-try guard model, allocate nonnegative integer widths a,b independently per layer. Minimize W = sum(2^a + 2^b) subject to sum(46/2^a + 2/2^b) <= 8 (a 2^-125 union budget after division by 2^128). KeccakPair.optimum proves a stronger lower bound even for the relaxation R = sum(floor(11776/2^a) + floor(512/2^b)) <= 2048. For any list of n pairs, 331 n <= 23 floor(W/32) + 2 R. Thus W >= 5376 for n=24. Twelve (7,5) and twelve (8,5) pairs attain W=5376 and R=2040. All witness denominators divide 256, so this also meets the unrounded budget. This is an allocation result for the two named terms only.",
+  "novelty": "The per-challenge grinds in #196 give no pooled-budget optimizer. A dual price for rounded blocks of 32 trials gives separate supports 276 and 55 at the two sites. Integrality after summing closes the gap left by a continuous price. The certificate allows heterogeneous schedules of arbitrary length and widths without a search cutoff. Unlike #796 this does not count full proof retries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/verifier/src/keccak.rs",
+      "relationship": "Defines EMBED_BITS = 24 and PRODUCT_BITS = 47 and checks grinds for degree 46 and opening numerator 2."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/stable_prover/keccak_gkr/src/layer.rs",
+      "relationship": "Specifies the two grinding sites. Its additional subfield filter is excluded from this ideal cost."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/196",
+      "relationship": "Establishes the individual bad-count bounds and per-challenge grinding rule. I take the two numerical coefficients as model inputs and do not use its Lean declarations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/796",
+      "relationship": "Studies repeated transcript attempts. Here the optimization variable is the allocation of individual nonce widths inside one schedule, not the number of repeated proof attempts."
+    }
+  ],
+  "research_direction": "I-D: discrete work versus soundness for the paired Keccak GKR guards",
+  "provenance": {
+    "mode": "integration",
+    "sources": [
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/verifier/src/keccak.rs",
+        "title": "Keccak GKR verifier",
+        "relationship": "Defines EMBED_BITS = 24 and PRODUCT_BITS = 47 and checks grinds for degree 46 and opening numerator 2.",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned upstream revision daa95928 predates the present calculation."
+      },
+      {
+        "reference": "https://github.com/leanEthereum/leanVM/blob/daa959283d51d0c63bb85b475db02f271df5ba84/crates/stable_prover/keccak_gkr/src/layer.rs",
+        "title": "Stable prover layer",
+        "relationship": "Specifies the two grinding sites. Its additional subfield filter is excluded from this ideal cost.",
+        "authors": [
+          "leanEthereum contributors"
+        ],
+        "priority_evidence": "Pinned upstream revision daa95928 predates the present calculation."
+      }
+    ],
+    "discovery_basis": "Searched the research branch and GitHub PRs for grinding, allocation and budget results. Derived the two integer supports by comparing adjacent powers of two and checked the optimum by exact dynamic programming. No exhaustive literature priority claim."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/gkr-grind-allocation.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/gkr-grind-allocation.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xB4324DE7093E479398Cad1C4FC971684E1d0A9dB",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "codex",
+      "model": "GPT-6"
+    },
+    "contributions": "Codex derived the rounded dual certificate, authored the Lean proof and checked the arithmetic independently with Z3 and exact dynamic programming for the contributing account."
+  },
+  "limitations": "This is an ideal design comparison. The deployed verifier fixes its widths. The proof does not change that code or derive polynomial soundness, independent randomness or nonce cost from Rust. It excludes sumcheck and other checks, transcript retries, and the prover subfield filter. The union interpretation and exactness of witness divisions are elementary external readings of the integer theorem. No end-to-end security claim."
+}

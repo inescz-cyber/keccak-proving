@@ -1,0 +1,46 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Affine guessing linearizes Keccak chi at exactly three guesses per row: 960 for the full layer",
+  "claim": "For R Keccak chi rows (R = 320 for a full 1,600-bit state), consider guessing the values of k affine forms in the 5R input bits, where chi acts on each five-bit row by chi(x)_i = x_i xor ((not x_{i+1}) and x_{i+2}) with indices modulo 5. A scheme consists of k affine guess forms together with, for every possible answer pattern, an affine readout of every chi output bit from the input bits, correct for every input state; guess forms beyond the first k are required to vanish, so the readout depends only on the first k answers. The theorem G.main proves such a scheme exists if and only if 3 * R <= k, for every R and k: the exact affine-guessing budget is three guesses per chi row. In particular linearizing a full Keccak chi layer costs exactly 960 affine guesses, and one row costs exactly three, with no scheme using one guess fewer at either size. The construction guesses the three coordinates in positions 0, 1 and 3 of every row, after which every chi output bit is affine in the remaining input bits with coefficients depending on the guessed answers. The lower bound restricts to the kernel of the guessed linear forms: there chi must be affine, so its second finite difference vanishes and every adjacent pair of coordinate functionals on each five-cycle is dependent. On a five-cycle this forces three independent relations per row annihilating the kernel; each such relation lies in the span of the guess-form coefficient rows, and dual test vectors give a 3R by 3R identity matrix factoring through the k guess forms, so pivot elimination forces k >= 3R. Arbitrary affine combinations of input bits therefore gain nothing over guessing individual coordinates.",
+  "novelty": "Open #999 prices coordinate guess-and-determine linearization of one chi layer at exactly 960 guessed input bits, characterized per row by vertex covers of the five-cycle, and leaves more general guessing unpriced. This result removes the coordinate restriction entirely: the guessed quantities may be arbitrary affine forms in all 5R input bits, mixing rows and positions freely, and the exact budget is still three per row and 960 for the full layer. The content is that affine mixing buys no saving whatsoever, for every row count R, against any choice of guess forms and any per-answer-pattern affine readout. The mechanism is also different from a per-row covering count: kernel polar vanishing forces three independent relations per row into the span of the guess rows, and an identity factorization through the guess forms prices all rows jointly. Rejected #471 found a sharp 960 threshold for affine checks mixing input and output bits that isolate a state on the chi input-output graph; here the guesses are input-only and the requirement is that chi become affine on every answer fiber, a different linearization task with the same full-layer number.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/999",
+      "relationship": "Open exact coordinate guess-and-determine linearization budget for one chi layer: 960 guessed input bits, vertex cover per row. The present result generalizes the guessed quantities from individual coordinates to arbitrary affine forms in all input bits and proves the budget is unchanged at three per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/471",
+      "relationship": "Rejected sharp 960-check affine isolation threshold for affine checks on the chi input-output graph. Distinct task: those checks mix input and output bits and isolate a state on the graph, whereas here input-only affine guesses must make chi affine on every answer fiber."
+    }
+  ],
+  "research_direction": "Exact affine-guessing budget for linearizing one Keccak chi layer: three guesses per row, 960 in full.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Coordinate guessing linearizes a chi row exactly when the guessed positions form a vertex cover of the five-cycle, at three coordinates per row. Allowing arbitrary affine guess forms raises the question whether mixing bits across positions or rows can beat three per row. On the kernel of the guessed linear forms chi must be affine, so second finite differences vanish and adjacent coordinate functionals on each five-cycle are dependent; a five-cycle then carries three independent relations annihilating the kernel. Those relations lie in the span of the guess rows and dual test vectors factor a 3R identity through the k guess forms, proving no saving is possible. Compared against credited and open titles for guessing, linearization and affine thresholds; no affine-guessing linearization budget exists.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/999",
+        "title": "Exact guess-and-determine linearization budget for one Keccak chi layer: 960 guessed bits, vertex cover per row (formal)",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the coordinate-guessing budget and per-row vertex-cover characterization that the affine-form model generalizes.",
+        "priority_evidence": "Open contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact three-affine-guesses-per-row budget (960 for a full 1,600-bit state) for linearizing a Keccak chi layer by guessing arbitrary affine forms in the input bits with per-answer-pattern affine readout, as an iff for every row count, in Lean 4.36.0 with no imports and axioms propext, Classical.choice, Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E"
+  },
+  "limitations": "The priced task is linearizing one chi layer: input-only affine guesses, after which every chi output bit must be affine in the input bits for each answer pattern. The formal model is nonadaptive; adaptive guessing strategies are not separately formalized as decision trees. It does not price output-bit checks, theta/rho/pi/iota composition, multi-round guessing, the subsequent linear solve, or digest-only computation. XOR, NOT, constants and fanout in the affine readout are free in this model.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-affine-guessing-chi-linearization-exact-960.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer over every binary gate basis: exactly five gates per row for nonlinear gates, impossible for affine gates",
+  "claim": "Gb.result proves, in core Lean 4.36.0 with imports [], a complete classification of the Keccak chi layer over all sixteen binary gate bases. A gate type is phi(a,b) = alpha xor (beta and a) xor (gamma and b) xor (delta and a and b); a circuit is a sequence of phi-gates whose two inputs lie in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows free), with every chi bit x_i xor ((not x_{i+1}) and x_{i+2}) in the span of the gates and affine wires. For n five-bit chi rows and every budget m, such a circuit exists if and only if n = 0 or (delta = true and 5*n <= m). Thus every nonlinear binary basis -- AND, NAND, OR, NOR, XNOR, implication and their variants, exactly the eight types with delta = true -- computes the full 320-row Keccak-f[1600] chi layer at exactly 1,600 gates, no basis cheaper than AND and none more expensive; and every affine basis (delta = false: XOR, XNOR-free projections, constants, negations) cannot compute even one chi row at any gate count. The frontier is exact in both directions for every basis simultaneously.",
+  "novelty": "No credited record prices the chi layer over a changed gate basis. Credited records fix the AND basis and vary the input promise, the readout, masking, gating, the ring, or the number of rounds; none classifies all sixteen binary gate types at once. A priori a basis such as NAND or OR might be expected to cost more than AND per row (each NAND must be corrected by affine terms) or less (one OR gate natively computes a disjunction that AND needs correction for); the theorem shows the exact cost is basis-invariant across all nonlinear types, while affine types collapse from expensive to impossible. The lower bound is a second-difference probe dimension argument that never uses the gate shape, which is exactly why it is uniform over bases; the upper bound simulates one AND per output inside any nonlinear basis, and the affine impossibility is by induction that every gate stays affine while chi has a nonzero second difference. This is a basis classification, not a readout combination, promise variant, census, or parameter upgrade of a credited result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/chi-layer-exact-and-bijective.json",
+      "relationship": "Unrestricted chi layer at exactly 1,600 AND gates in the AND basis; here the same frontier is proved for every nonlinear binary basis simultaneously, and affine bases are shown impossible at any budget."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-row-weight-promise-exact-and.json",
+      "relationship": "Chi layer under a row-weight promise in the AND basis; the present result keeps unrestricted inputs and varies the gate basis instead of the input promise."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-affine-family-exact-and-frontier.json",
+      "relationship": "Chi readout on an affine family of states in the AND basis; affine here describes the gate type, not the input family, and all outputs are required on all inputs."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] chi multiplicative circuit complexity over alternative binary gate bases",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the credited submission ledger on the research branch (392 records at the base head; nand, gate basis, xnor queries, zero matches), the bricks index (nand chi, gate basis chi, nor gate chi, universal gate chi queries, zero matches; binary gate chi exact matched only an unrelated R1CS record), and GitHub open and merged pull requests (nand, xnor zero; gate basis, nor gate, binary gate, universal gate matched only unrelated AND-count results; the open commutative-ring chi result prices ring multiplications, not GF(2) binary gate bases) before choosing the target. No credited, brick, or open record classifies the chi layer over binary gate bases. The proof combines a basis-uniform second-difference dimension lower bound, an AND-simulation upper bound inside any nonlinear basis, and an affine-gate induction for impossibility, formalized in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-binary-gate-basis-exact-frontier.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem Gb.result. Then run pnp format on both JSON files and pnp check research/submissions/keccak-chi-binary-gate-basis-exact-frontier.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the binary gate-basis classification after ledger, bricks, and open-PR deduplication, observed that the second-difference dimension lower bound is uniform over gate shapes while nonlinear bases simulate AND at one gate per output and affine bases stay affine, and formalized all sixteen bases in core Lean 4.36.0 with no imports."
+  },
+  "limitations": "The model counts binary phi-gates with XOR, NOT, constants and fanout free, at arbitrary multiplicative depth, for n chi rows; gate inputs and outputs are wires in the XOR-span of affine wires and earlier gates, matching the standard XOR-AND model when phi is AND. The theorem prices the chi layer alone over each binary basis, not theta/rho/pi/iota, XOR-gate counts, depth, ternary or threshold gates, or prover wall-clock speed."
+}

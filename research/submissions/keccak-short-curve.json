@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "construction",
+  "title": "Short EthLib Keccak-256 circuits: 34,915 ANDs for four bytes and five shared products at 9–15 bytes",
+  "claim": "For each byte length 1 through 16 a fixed XOR-AND circuit computes all 32 bytes of EthLib keccak256 on every raw input of that length. The theorem specifies the exact gate budget of the construction. For 4, 8, 12 and 16 bytes it is respectively 34915, 35584, 35995 and 36416 binary ANDs with free constants, XOR and fanout.",
+  "novelty": "For four bytes all 496 distinct input pairs cover the first chi and all second chi products whose two factors remain affine. Only two lanes can introduce quadratic terms in the first step. Propagating their support through theta, rho and pi leaves 563 charged products in the second step. For 9–15 bytes five first-step products in row 3 reuse row 2 products up to affine corrections: inverse rotation aligns their column terms while the differing local bits are fixed. The proof then charges 21 full steps and 256 final products.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #757 and #764",
+      "relationship": "Reuses their wire-pool and sponge proofs. Unlike the two-byte generator square in #757, the short branch propagates nonlinear support separately. The longer branch identifies duplicate products missed by live-wire counting. The 16-byte endpoint matches #764."
+    }
+  ],
+  "research_direction": "Shared quadratic products in short Keccak digests",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the support and inverse-rotation tests from EthLib indexing and adapted the cited Lean constructions. Checked each bank size inside Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-short-curve.json",
+    "reproduce": "Verify Main.shortCurve using Lean 4.36 under policy v7. Read the budget table at the raw byte length."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted circuit design, proof adaptation and verification."
+  },
+  "limitations": "Upper bounds, not minimum circuit sizes. The uniform two-byte entry is five gates above #757. No improvement at 16 bytes, no variable-length selector and no ABI padding are claimed."
+}

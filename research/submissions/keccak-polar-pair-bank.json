@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Polarized quartic Keccak fusion: exactly 19,200 XOR-stable monomial bits or 15,696 unrestricted bits for twelve pairs",
+  "claim": "For L = theta then rho then pi and Q the adjacent product bank, substitute p = Q(Ls) into the lifted double step F. Its twelve-step fold equals EthLib Keccak-f[1600]. The four evaluations at p+t,p,t,0 XOR to the polar of Q after L, independent of the linear input and constants. A shared encoder of twelve independently attainable p banks answering this mixed term for every probe t and pair exists iff m >= 19200 bits when collisions persist under common XOR translations (including affine sketches), or iff m >= 15696 without that restriction. Decoders are arbitrary.",
+  "novelty": "A chosen probe after diffusion separates every distinct bank even though only a mixed output is requested. Each row has 17 possible product patterns and their XOR differences fill all 32 rows. Thus stable collisions anywhere translate into attainable collisions, whereas unrestricted coding packs 17^3840 possibilities. The matching stable construction routes raw adjacent monomials.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #573 and #626",
+      "relationship": "Two-layer AND costs and fusion degree budgets address different resources from encoding polarized responses. EthLib supplies the lane permutation and bit correspondence."
+    }
+  ],
+  "research_direction": "Witness compression for polarized Keccak double steps",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned bit equations and five-cycle image enumeration. Compared with available local digest entries, not an exhaustive literature or unpublished-work search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-polar-pair-bank.json",
+    "reproduce": "Replay Fusion.sharp with the pinned Policy v7 Lean verifier and all six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, Lean proof and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Quadratic in formal products, quartic by composition. Independent pair inputs and arbitrary auxiliary probes, not one linked trace. No unrestricted circuit lower bound or efficient nonlinear codec claimed."
+}

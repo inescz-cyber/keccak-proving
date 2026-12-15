@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two missing chi digits per row: exactly 243 ternary or 240 quaternary repair limbs for 24 Keccak layers",
+  "claim": "At each of 24 x 5 x 64 sites retain the theta count modulo b and only the first three chi keys 2a+(1-c)+d modulo b for successive triples (a,c,d). For independent EthLib theta and chi cuts, recovering every column parity, count quotient and chi output is possible iff the auxiliary alphabet has at least 2^15360 elements. With n limbs in [0,b^w), this means wn >= 9692 for b=3 or 7680 for b=4. Thus 40-trit and 32-quaternary-digit limbs require 243 and 240 columns respectively. The proof also constructs the linked trace ending at EthLib permutation.",
+  "novelty": "One extra bit per chi row repairs both omitted keys and the retained keys' overflows. Use parity of the first four inputs in base three but just the second input in base four. Pair this with the theta carry and pack by finite rank. A single fixed residue table admits independent output-changing substitutions at every site, so arbitrary nonlinear mixing cannot reduce capacity.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #599, #605 and #617",
+      "relationship": "Joint additive witnesses, theta mixed radices and wrapping motivate the comparison. Here the decoder gets a punctured cyclic chi key table and must repair it jointly with theta carries. No submitted proof is imported."
+    }
+  ],
+  "research_direction": "Range-constrained auxiliary columns for sparse Keccak lookup layouts",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Enumerated five-bit row collisions after dropping two positions, found separating masks and lifted explicit colliding pairs to a product family over all sites."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/punctured-chi-theta-limbs.json",
+    "reproduce": "Check Main.punctured under policy v7 with Lean 4.36 and pinned EthLib and Mathlib."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted collision analysis and Lean proof.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Counts repair capacity, not retained digits or constraint gates. Necessity is for independent cuts, not reachable traces alone."
+}

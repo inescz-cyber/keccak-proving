@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Four unrestricted Keccak-f[1600] steps need at least 1,614 AND gates for every choice of four indices",
+  "claim": "For any natural indices r,s,t,v, including repetitions, every ordered XOR-AND circuit computing all 1600 EthLib KeccakBits output bits after these four steps on every state uses g >= 1614 binary AND gates. Both operands and the final readout may use arbitrary affine combinations of available wires.",
+  "novelty": "The proof constructs 1600 unit responses of sixteenth differences, not just a high-degree component. Each response contracts a forest of orthogonal pairs. A product invariant for the entire affine wire space bounds the first 14 gates by degree 15 even with shared subcircuits. Only the remaining gates can span the unit responses.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #564: degree 16 of every nonzero mask for four-step windows",
+      "relationship": "Related degree result. Here the four indices are independent and the conclusion is directly about unrestricted circuit size."
+    },
+    {
+      "reference": "keccak-proving #459: 2400 ANDs at multiplicative depth four",
+      "relationship": "That bound is numerically larger but assumes a depth cap. This proof imposes no such cap."
+    }
+  ],
+  "research_direction": "I-B: unrestricted Keccak multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Compared the supplied track digest and pinned EthLib definitions, not an exhaustive literature search. Generated sparse pair chains by searching diffusion preimages and checking cross terms. Reproved the difference and circuit arguments directly in Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-four-independent-1614.json",
+    "reproduce": "Check Four.floor4 with the pinned Lean 4.36 Policy v7 verifier. The lane certificate is reduced in the kernel and transported to all bit positions."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted certificate search, proof design and Lean formalization of the unrestricted circuit bound."
+  },
+  "limitations": "Applies to four steps only. It does not prove a bound for the full 24-step permutation and does not assert tightness."
+}

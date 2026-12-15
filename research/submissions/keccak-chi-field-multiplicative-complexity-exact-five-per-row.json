@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer over any field costs exactly five multiplications per row: 1,600 for the full layer, any characteristic",
+  "claim": "Contribution.result proves the exact arithmetic multiplicative complexity of the Keccak chi layer over every field. Fix any field K (any characteristic, including the prime fields and extension fields used by Keccak provers) and n chi rows with entries ranging over all of K. An arithmetic circuit is a sequence of multiplication gates, each the product of two wires in the K-span of the affine wires and the strictly earlier gates, so addition, subtraction, scalar multiplication, constants, fanout, arbitrary depth and arbitrary sharing across rows are all free and only multiplications are counted. For every budget m, such a circuit computes every chi output entry x_i + (1 - x_{i+1}) * x_{i+2} of every row, as a polynomial identity on all of K^(5n), if and only if 5*n <= m. In particular the 320-row Keccak-f[1600] chi layer costs exactly 1,600 field multiplications over every field: no arithmetic circuit for a prime-field prover, however it mixes rows or shares intermediate products, can evaluate a chi layer with fewer than five multiplications per row, and the five adjacent products (1 - x_{i+1}) * x_{i+2} per row attain the bound. The lower bound is characteristic-free: the polar (second-difference) forms of the 5n output entries are linearly independent over K -- the adjacent basis pair (i+1, i+2) of a row isolates exactly that row's output i, with coefficient -1 -- while the polar form of every computed wire lies in the K-span of the gates' polar forms, so the gate count is at least the dimension 5n.",
+  "novelty": "Credited work prices the chi layer in the Boolean XOR-AND model over GF(2) (exactly 1,600 AND gates) and in GF(2) rank-1 constraint systems, and the credited mixed quadratic/cubic frontier prices auxiliary pair-product slots for quadratic readouts over fields of characteristic not two. None of these is the arithmetic-circuit question a prime-field prover faces: with field addition and scalar multiplication free, gates multiplying arbitrary K-linear combinations of earlier gates, entries ranging over the whole field rather than {0,1}, and arbitrary cross-row sharing, how many field multiplications does one chi layer need? Boolean arguments do not transfer directly, because over a general field a gate can form scalar multiples and differences of earlier products and the identity x^2 = x is unavailable, so a priori sharing or cancellation could beat five per row, and characteristic two and odd characteristic could in principle differ. The theorem rules all of this out at once: the exact frontier is five multiplications per row over every field of every characteristic, with the adjacent-product circuit optimal. Searches for arithmetic circuit, multiplicative complexity over a field, commutative ring, prime-field multiplication, polynomial identity and Hessian across open, closed and merged PRs found no arithmetic-circuit frontier for the chi layer; the nearest neighbours are the GF(2) AND optimum, the GF(2) R1CS witness floor, the characteristic-not-two pair-product-slot readout frontier, and an open prime-field constraint-degree budget, each a different model and quantity.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving credited submission chi-layer-exact-and-bijective: full chi layer exactly 1,600 AND gates over GF(2)",
+      "relationship": "Boolean XOR-AND model on bit inputs. Here the model is arithmetic circuits over an arbitrary field with free addition and scalar multiplication and entries ranging over the whole field; the exact frontier is again five per row, in every characteristic, which the Boolean result does not imply because scalar multiples, subtraction and non-Boolean entries are available to the circuit."
+    },
+    {
+      "reference": "keccak-proving credited submission chi-mixed-frontier: pair-product slots for quadratic readouts over fields with 2 nonzero",
+      "relationship": "Prices auxiliary pair-product slots W against cubic readouts C for 24 unrolled chi layers in characteristic not two. Here there are no readout slots: the quantity is the multiplication-gate count of an unrestricted arithmetic circuit computing the chi layer itself, over every field including characteristic two, exact at five per row."
+    },
+    {
+      "reference": "keccak-proving credited submission chi-r1cs-witness-floor: exactly 38,400 rank-1 GF(2) constraints for the full permutation",
+      "relationship": "Constraint-system cost over GF(2) for the witnessed round graph. Here the cost is multiplication gates in an arithmetic circuit over an arbitrary field evaluating one chi layer as a polynomial identity; the per-layer frontier 1,600 is exact and characteristic-free."
+    },
+    {
+      "reference": "keccak-proving open PR #559: prime-field degree budget for nonlocal Keccak chi constraints",
+      "relationship": "Bounds total constraint degree of sound polynomial constraint systems over F_p with Boolean inputs and auxiliary wires. Here inputs range over the whole field and the model is arithmetic-circuit evaluation, not constraint satisfaction; the result is an exact multiplication count, not a degree budget."
+    }
+  ],
+  "research_direction": "keccak: exact arithmetic multiplicative complexity of the chi layer over every field -- prime-field prover multiplication frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer is priced here as an arithmetic circuit over an arbitrary field.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Keccak provers over prime and extension fields pay for field multiplications, and the chi layer is the only nonlinear step, so its arithmetic multiplicative complexity is the per-layer multiplication floor for any such prover. The Boolean optimum of five AND gates per row does not settle the field question: free scalar multiplication and subtraction, gates multiplying arbitrary linear combinations of earlier gates, and entries ranging over the whole field (so x^2 = x is unavailable) could a priori allow sharing or cancellation below five per row, possibly differently in characteristic two. The polar second-difference form over K resolves it uniformly: it vanishes on affine wires, is K-linear in the wire, so every computed wire's polar form lies in the span of the gates' polar forms, and the 5n output polar forms are independent because the adjacent basis pair of a row isolates exactly one output with coefficient -1, nonzero in every characteristic. The five adjacent products per row attain the bound. Formalized in Lean with Mathlib-only imports, compiled locally with Lean 4.36.0, no sorry or native_decide, no credited dependencies; axioms propext, Classical.choice, Quot.sound. Duplication checked against credited submissions and open, closed and merged PRs for arithmetic circuit, field multiplicative complexity, ring, prime-field multiplication, polynomial identity and Hessian; distinct from the GF(2) AND optimum, GF(2) R1CS floors, characteristic-not-two pair-product readout slots and prime-field constraint-degree budgets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-field-multiplicative-complexity-exact-five-per-row.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-field-multiplicative-complexity-exact-five-per-row.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of credited submissions and PRs, characteristic-free polar-form lower bound and adjacent-product construction for arithmetic circuits over any field, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is one chi layer (n rows, in particular the 320-row Keccak-f[1600] layer) evaluated as a polynomial identity over an arbitrary field, counting only multiplication gates with addition and scalar multiplication free. It does not price arithmetic circuits that only agree with chi on Boolean inputs while using x^2 = x reductions, constraint systems with auxiliary witness wires, or the linear theta-rho-pi-iota layers and multi-round composition, which build on this per-layer frontier."
+}

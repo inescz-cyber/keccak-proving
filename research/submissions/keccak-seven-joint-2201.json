@@ -1,0 +1,90 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Seven unrestricted Keccak-f[1600] rounds require at least 2,201 AND gates by joint support expansion",
+  "claim": "For any seven EthLib Keccak-f[1600] round indices, every chronological XOR-AND circuit that computes the entire 1,600-bit state after those rounds on every input needs at least 2,201 binary AND gates. Gate operands may take arbitrary affine combinations of input bits and earlier gate values. Outputs may freely combine inputs and all gates affinely. JointSeven.result discharges all certificates internally.",
+  "novelty": "Improves the single-mask 1,800 bound to 2,201. A hypothetical 2,200-gate circuit has a space of output masks cancelling every gate beyond gate 633. Its support contains at least 33 output bits. Different bits may use different masks, but all constrain the same kernel of at most 1,266 input measurements. We construct 500 leading coordinates per output with pairwise intersection at most 188. Cauchy–Schwarz forces the union to exceed 1,266. The triangular equations force an injective measurement on that union. This uses 175 packed forests and bounds all intersections by verifying relative rotations of 25 lane certificates.",
+  "limitations": "Full-state, unrestricted seven-round lower bound only. The exact minimum, digest-only circuits and 24 rounds are separate questions.",
+  "research_direction": "Exploit simultaneous output cancellations to obtain unrestricted multi-round lower bounds from low-overlap sets of pivots.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+      "relationship": "Our previous proof forces a moving direction twice and rejoins the original weighted contraction. This proof reuses that lemma and the packed verifier, replacing the single-mask rank bound and all numerical witnesses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/722",
+      "relationship": "Our prefix-cut argument for one mask gives the starting dimension argument. Here we use the support of the entire space of suffix cancellations."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+      "relationship": "We adapt the seven-round ANF, weighted matching, EthLib bridge and chronological model, and start the search at these forests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/493",
+      "relationship": "Theta-neutral column pairs in the lower levels informed our search."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/513",
+      "relationship": "Our timed-out attempt introduced the free-direction method. No earlier gate count is assumed."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,800 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Our previous proof forces a moving direction twice and rejoins the original weighted contraction. This proof reuses that lemma and the packed verifier, replacing the single-mask rank bound and all numerical witnesses.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/722",
+        "title": "Six unrestricted rounds of Keccak-f[1600] require at least 1,818 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Our prefix-cut argument for one mask gives the starting dimension argument. Here we use the support of the entire space of suffix cancellations.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,726 AND gates",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "We adapt the seven-round ANF, weighted matching, EthLib bridge and chronological model, and start the search at these forests.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/493",
+        "title": "Six unrestricted rounds of Keccak-f[1600] require at least 1,662 AND gates",
+        "authors": [
+          "PowerVANO"
+        ],
+        "relationship": "Theta-neutral column pairs in the lower levels informed our search.",
+        "priority_evidence": "Earlier public work on this track."
+      }
+    ],
+    "discovery_basis": "We observed that all masks supported by a fixed prefix share its measurement kernel. A pivot isolated in its highest lane remains triangular after every bit rotation. We searched for alternative forests, balanced pivots across input lanes, then exchanged pivots to reduce worst pair intersections. An independent coordinate-level decoder replayed 12,500 rows and all 1,279,200 unordered pairs of rotated sets."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-seven-joint-2201.json",
+    "reproduce": "Replay JointSeven.result in the standalone bundle. JointCut.many and JointCut.expansion handle all active bits. Spaced.overlap reduces intersection counts to shifted packed words. LaneData.every and LaneData.checked supply the finite certificates. RowsProof.test connects the polar equations to the common kernel."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbA47Be24732a915072baCadF63C4088AF9bCb5e5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "sofakingdom82 directed the research with OpenAI Codex. Codex developed the simultaneous cancellation proof, balanced the 175 forests, implemented the packed intersection verifier and formalized the result. We adapt our prior two-layer rejoining, Lord-Bogdanoff’s seven-round algebra and search seeds, and PowerVANO’s column-pair geometry.",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex",
+      "workflow": "Offline pivot search, independent replay, Lean and six kernel checks."
+    }
+  }
+}

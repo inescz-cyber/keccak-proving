@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Low-weight encoder outputs of a silent place are annihilator-heavy: subset-sum kernel bound, channel coarsening, sharp unit threshold",
+  "claim": "Kernel-verified in self-contained core Lean (no imports). For a silent place of arity a at degree n (abstract decoder functionals mu_j, diagonals d_t, cross span W, as in PR #662) and any channel subset U of size t, let e_U be the subset XOR (sum) of the encoder words in U, os the complementary a-t words, and M v = e_U*v mod g. Then: (1) subset-sum kernel bound 2^(2a-t) <= 2^n*|ker M| on span(os), i.e. |ker M| >= 2^(2a-n-t), by fiber injection into W x ker M plus 2^a*|W| <= 2^n; M sends span(os) into W because every term is a cross product. (2) Filter arithmetic: |ker M| <= 2^s implies 2a <= n+s+t. With the cited annihilator cardinality |ker M| <= 2^max(deg gcd(e_U,g)-1,0), an encoder output of weight t < 2a-n is never a unit and deg gcd(e_U,g) >= 2a-n-t+1. (3) Channel coarsening: decoder evaluation on the merged diagonal (subset XOR of diagonals over U) reads off membership in U, and merged diagonal subset XORs (equal bits on U) are independent mod W, so merging U into one channel preserves the decoder criterion. (4) Sharpness by decide at the credited (7,11) place g=3683 (type 3,3,5): every weight<=2 encoder output has gcd(e_U,g) >= 4 (degree>=2, as (2) forces), and a weight-3 output (subset mask 13) is a unit, so the unit threshold t < 2a-n = 3 is exact.",
+  "novelty": "Not a slice, checker, or restatement of PR #662/#665: #662 credited the word-only kernel bound (t=1) and #665's checker packaging was merit-rejected as a routine bridge; neither states anything about arbitrary encoder outputs e_U. The subset-sum bound is not obtained by applying #662 to the coarsened place: that gives kernel exponent 2a-n-2t+1, weaker by t-1, because it discards the complementary span. The complement-span fiber argument, the weight-versus-annihilator tradeoff, the exact unit threshold, and coarsening independence are new. Live survey 2026-12-12: 267 credited submissions, research head bf5507a1, 257 open PRs; no low-weight/subset-sum annihilator result. Rational-free superadditivity falsification (278 types, degrees 9-16) found no counterexample, motivating this invariant over a witness slice.",
+  "prior_art": [
+    {
+      "reference": "pr-52 (credited): silent catalog to degree 8, decoder criterion",
+      "relationship": "Defines silent places and decoder equations used here."
+    },
+    {
+      "reference": "PR #662 (ours, credited): annihilator dimension theory",
+      "relationship": "Word-only (t=1) kernel bound and counting infrastructure adapted here; subset-sum statement not in its credited package."
+    },
+    {
+      "reference": "PR #552 (ours, credited): (7,11) witnesses",
+      "relationship": "Source of the g=3683 sharpness instance."
+    },
+    {
+      "reference": "center-search-10-11 (credited): annihilator lemma",
+      "relationship": "Prose word annihilator lemma; no encoder-output weight tradeoff."
+    }
+  ],
+  "research_direction": "Linked-CRT silent places: encoder-output annihilator invariant and channel coarsening.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/662",
+        "title": "Kernel-verified annihilator filter for silent places: dimension theory and kernel bound",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited dimension theory; counting infrastructure adapted, subset-sum theorem new.",
+        "priority_evidence": "Merged on research 2026-12-12, credited 225 points."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/552",
+        "title": "Silent (7,11) places exist: kernel-verified witnesses for the 19 arity-7 degree-11 types",
+        "authors": [
+          "Ahtisham0"
+        ],
+        "relationship": "Our credited witnesses; g=3683 instance reused for sharpness.",
+        "priority_evidence": "Merged on research 2026-12-11, credited 475 points."
+      }
+    ],
+    "discovery_basis": "Live survey 2026-12-12 (267 submissions, head bf5507a1); weight-gcd profiles of (7,11)/(9,14) witnesses suggested the exact threshold, proved by complement-span fiber counting."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/low-weight-encoder-annihilator.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/low-weight-encoder-annihilator.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9203a15542B2EF852097742d9759BDc7f23DA5e1",
+    "contributions": "Subset-sum kernel bound, coarsening, sharp threshold, decide instance, Lean formalization; agent did survey/search/verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Abstract decoder/linear-map hypotheses explicit, as in PR #662; annihilator cardinality in terms of deg gcd(e_U,g) is cited polynomial structure, not reproved. No catalog, exact-maximum, width, or rational-factor-necessity claim; the falsification search is motivation, not evidence."
+}

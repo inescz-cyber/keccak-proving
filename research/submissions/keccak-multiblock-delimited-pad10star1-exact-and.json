@@ -1,0 +1,50 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Multi-block bit-oriented private-length FIPS 202 pad10*1 with d-bit delimited suffix costs exactly B*r - d - 2 AND gates",
+  "claim": "For a B-block Keccak/FIPS-202 sponge of rate r bits with an arbitrary fixed d-bit delimited domain-separation suffix suf : Fin d -> Bool (d = 0 raw Keccak-256, d = 2 SHA3-256/512 suffix 01, d = 4 SHAKE128/256 suffix 1111) and private bit length l in [0, B*r - d - 2] given by its unary selector t_k = [k < l] alongside an unconstrained message register M, the padded B*r-bit stream places M_k for k < l, suf(k - l) for l <= k < l + d, the opening pad10*1 one at k = l + d, and the closing pad10*1 one at the final bit ((l + d + 1) / r + 1) * r - 1 of the active final block (handling cross-block spillover when l + d lands on the last bit of a block). KeccakMultiblockDelimPadAnd.result proves, in pure Lean 4.36.0 with zero imports, that a sequential AND circuit with GF(2)-affine readout computes this full multi-block delimited pad10*1 stream if and only if B * r - d - 2 <= m. All delimited-suffix bits and multi-block pad10*1 opening/closing ones (including block-boundary spillover) are computed at zero AND cost via telescoping unary-selector affine readout, while second finite differences in (l = j vs j+1, M_j = 0 vs 1) factor the (B*r - d - 2) identity matrix through the m gates, forcing m >= B*r - d - 2 by GF(2) pivot elimination. Concrete instantiations: B-block Keccak-256 exact 1088*B - 2 (2,174 for 2 blocks), SHA3-256 exact 1088*B - 4 (1,084 for 1 block), SHAKE256 exact 1088*B - 6 (1,082 for 1 block), SHAKE128 exact 1344*B - 6 (1,338 for 1 block), SHA3-512 exact 576*B - 4 (572 for 1 block).",
+  "novelty": "Credited PR #968 settles one-block bit-oriented private-length pad10*1 without domain suffix (r - 2 gates) and explicitly lists multi-block private-length absorption as an open limitation, while #915 characterizes delimited-suffix injectivity without pricing AND-gate circuits. This result closes both gaps simultaneously with a single exact iff theorem B*r - d - 2 <= m across all block counts B >= 1, all rates r, and all d-bit FIPS 202 delimited suffixes (including cross-block closing-one spillover), proving every suffix and pad bit is affine-free and no cross-block or cross-bit gate sharing can save even one AND gate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/968",
+      "relationship": "Credited exact r - 2 AND-gate cost for 1-block bit-oriented private-length pad10*1 without delimited suffix (B = 1, d = 0). Our result generalizes #968 along both multi-block B >= 1 (including cross-block closing-one spillover) and arbitrary d-bit FIPS 202 domain-separation suffixes (SHA3-256, SHAKE128/256, SHA3-512)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/813",
+      "relationship": "Credited exact 1,080-AND cost for 1-block byte-oriented private-length pad10*1. Distinct granularity and scope: multi-block, bit-oriented, arbitrary d-bit delimited suffix, exact iff at every (B, r, d)."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/915",
+      "relationship": "Credited delimited-suffix domain-separation injectivity frontier. That establishes encoding injectivity; our result prices the exact AND-gate circuit complexity of multi-block private-length delimited pad10*1."
+    }
+  ],
+  "research_direction": "Exact AND-gate cost of multi-block bit-oriented private-length FIPS 202 pad10*1 with arbitrary delimited domain suffix.",
+  "provenance": {
+    "mode": "extension",
+    "discovery_basis": "Extending the one-block bit-oriented private-length pad10*1 frontier (#968) to B blocks and d-bit FIPS 202 domain-separation suffixes via telescoping unary-selector affine readout for multi-block spillover and GF(2) pivot elimination on second finite differences.",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/968",
+        "title": "Bit-oriented private-length pad10*1 costs exactly r-2 AND gates at rate r: 1,086 for Keccak-256",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the B = 1, d = 0 base case that this theorem generalizes to arbitrary block counts B >= 1 and arbitrary d-bit FIPS 202 delimited domain suffixes.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ]
+  },
+  "attribution": {
+    "contributions": "Formalized the exact B*r - d - 2 AND-gate frontier (iff) for multi-block bit-oriented private-length FIPS 202 pad10*1 with arbitrary d-bit delimited domain suffix (Keccak-256, SHA3-256, SHAKE256, SHAKE128, SHA3-512) in pure Lean 4.36.0 with zero imports.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "wallet": "0xA084a1B97D21d6Ab43BA60e60A484005C5376A60"
+  },
+  "limitations": "Prices the multi-block delimited pad10*1 masking and suffix/padding layer given the unary bit-length selector as input; does not price deriving the unary selector from a binary length, enforcing selector monotonicity, or joint gate sharing with internal Keccak-f[1600] permutation rounds.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-multiblock-delimited-pad10star1-exact-and.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit KeccakMultiblockDelimPadAnd.result (imports: none; axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

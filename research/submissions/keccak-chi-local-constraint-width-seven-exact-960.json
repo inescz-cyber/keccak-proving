@@ -1,0 +1,55 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Width seven buys nothing for Keccak chi local constraints: exactly 960 constraints, as at width six",
+  "claim": "Contribution.result settles width seven in the local-constraint model for checking the Keccak chi layer, in exactly the model of the credited staircase through width six: a constraint is an arbitrary relation depending on at most w of the input/output bits of the layer (a lookup table or custom gate of width w), constraints may cross rows, tables are arbitrary, and a system checks the layer when exactly the chi graph points satisfy every constraint. For n chi rows, in particular the 320-row Keccak-f[1600] layer, every width-seven checking system has at least 3n constraints, and 3n width-six constraints suffice; at n = 320 the exact width-seven optimum is 960 constraints, the same as at width six. Widening the lookup from six bits to seven buys nothing at all. The obstruction is a new witness family: in row r, witness a has every row bit equal to 1 except x_a = y_a = 0, and all other rows zero; it is off the graph because the input 1 - e_a forces y_{a+4} = 0. A coordinate set of size at most three excludes none of the five witnesses of a row, and a set of size at most seven excludes at most two of them (finite check over the 1,024 row coordinate sets). Hence a width-seven constraint excludes witnesses from at most one row (two rows would need at least four coordinates each) and at most two witnesses there, so each row needs three constraints of its own, disjoint across rows. The attaining system pairs adjacent output equations (0,1), (2,3), (4,0) at width six.",
+  "novelty": "The credited local-constraint staircase proves width at most three impossible, width four and five exactly 5n, and width six exactly 3n, and its limitations state explicitly that whether width seven saves further is left open. This closes that stated gap: width seven also costs exactly 3n (960 for the full layer), so the first saving past width six cannot come at width seven. The credited width-six lower bound cannot be stretched to width seven with its witness family (x_a = y_a = 1, else 0): a seven-coordinate set can exclude four of those five witnesses. The new all-ones-except-x_a-y_a witness family is what caps a seven-coordinate set at two excluded witnesses while keeping the four-coordinate minimum for excluding any, which is exactly the combination the counting argument needs at width seven.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/881",
+      "relationship": "Credited exact local-constraint width staircase through width six (width <= 3 impossible, width 4-5 exactly 5n, width 6 exactly 3n) in the same arbitrary-relation model; its limitations state that whether width seven saves further is left open. The present result closes exactly that gap, reusing the width-six paired-equation construction for the upper bound and a new witness family for the width-seven lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/814",
+      "relationship": "Credited exact five multiplications per chi row over any field (arithmetic-circuit model). Different cost model: multiplication gates with free addition, not local relations/lookup tables on input/output bits; neither result implies the other."
+    }
+  ],
+  "research_direction": "Exact local-constraint (lookup/custom-gate) width staircase for checking the Keccak chi layer",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/881",
+        "title": "Keccak chi checking by local constraints: width 3 impossible, width 4-5 exactly 1,600, width 6 exactly 960",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the staircase through width six and states the width-seven question as open; this submission answers it in the same model.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer is checked here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Read the stated width-seven limitation of the credited local-constraint staircase. Its witness family caps a six-coordinate set at two excluded witnesses but a seven-coordinate set can exclude four of them, so the counting breaks at width seven. Searched the off-graph row points whose every three-coordinate projection lies in the graph projection (so excluding one needs at least four coordinates): there are 50, in ten rotation orbits, and three orbits cap a seven-coordinate set at two excluded witnesses. The cleanest orbit is all row bits 1 except x_a = y_a = 0. With it, the one-row / two-witness counting of the width-six proof extends verbatim to width seven, since two rows would need 4 + 4 > 7 coordinates. Compared against credited and open track titles for local constraints and lookup width; no width-seven pricing exists."
+  },
+  "attribution": {
+    "contributions": "Formalized the exact width-seven local-constraint frontier for checking the Keccak chi layer: the all-ones-except-x_a-y_a witness family, the finite row-exclusion facts (size <= 3 excludes none, size <= 7 excludes at most two) by kernel decide on masks, the disjoint per-row counting giving 3n, and the paired-equation width-six construction attaining it, in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound.",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope is one chi layer (n rows, in particular the 320-row Keccak-f[1600] layer) checked by local relations on input/output bits with no auxiliary witness variables, in the credited staircase model. Width eight and above, auxiliary variables, randomized checking, and the linear theta-rho-pi-iota layers are not priced here; whether width eight reaches 2n (paired triple equations attain 2n, but a matching lower bound needs a sharper charging argument than the witness counting used here) is left open by this statement. The row-exclusion facts are finite checks over the 1,024 coordinate sets of a row, formalized by kernel decide with no native_decide.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-local-constraint-width-seven-exact-960.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

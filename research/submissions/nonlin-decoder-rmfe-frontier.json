@@ -1,0 +1,86 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Nonlinear-decoder and fully nonlinear binary RMFE packing frontier over GF(2)[X], binary fields, and arbitrary integral domains",
+  "claim": "NonlinDecoderRmfe.nonlinear_decoder_rmfe_frontier establishes a unified five-part packing frontier for single-product binary Reverse Multiplication-Friendly Embeddings (RMFEs) without decoder linearity, and in Parts 4-5 without encoder linearity either. (1) Universal char-2 domain multiplier rigidity: for any characteristic-2 integral domain R, any GF(2)-linear encoder phi : GF(2)^k -> R, any completely arbitrary (possibly nonlinear) decoder psi : R -> GF(2)^k with psi(phi(x)*phi(y)) = x AND y, and any distinct nonzero multipliers p != q in R, every w GF(2)-linearly independent vectors in the (p,q)-multiplier subspace {x | exists y, q*phi(y) = p*phi(x)} satisfy 3w <= 2k, and every 3-step (p,q)-chain (x,y,u,v) collapses to x = 0. (2) Unconditional GF(2)[X] polynomial RMFE frontier: for every k, d, GF(2)-linear phi of width d (degree < d), and arbitrary nonlinear psi, 4k <= 3d + 3; moreover at k = 6, 8 <= d (ruling out d = 7 via a verified 127-case hyperplane obstruction certificate), with explicit tightness witnesses at (k,d) in {(3,3), (4,5), (5,6)}. (3) Finite char-2 field packing bounds with arbitrary nonlinear decoder: over any finite characteristic-2 field of size 2^m with GF(2)-linear phi and arbitrary nonlinear psi, 2 | m implies 2k <= m (giving k <= 32 in GF(2^64) and k <= 64 in GF(2^128)) and 3 | m implies 3k <= 2m; explicit finite-field witnesses at (m,k) in {(2,1), (3,2), (4,2), (5,3), (6,3)} show both bounds are sharp and that 2 | m is strictly necessary (since GF(8) attains k = 2 > 3/2 and GF(32) attains k = 3 > 5/2). (4) Asymmetric fully nonlinear integral-domain cardinality floor: for any finite commutative integral domain D of arbitrary characteristic, any k >= 1, and completely arbitrary (nonlinear) phi1, phi2, psi with psi(phi1(x)*phi2(y)) = x AND y, 3^k - 2^(k-1) <= |D|; concrete corollaries force m >= 3, 5, 7, 26, 51, 102 in GF(2^m) for k = 2, 3, 4, 16, 32, 64, k <= 19 over KoalaBear (|F| = 2130706433), and k <= 97 over KoalaBear^5. (5) Exact k = 2 finite-field sharpening: over any finite commutative field F of any characteristic with completely arbitrary phi1, phi2, psi, 8 <= |F| (ruling out |F| = 7 via Wilson's product and Cauchy/Lagrange), sharp at GF(2) for k = 1 and GF(8) for k = 2.",
+  "novelty": "Prior credited RMFE lower bounds in keccak-proving (asymptotic-binary-packing-rate, binary-field-packing-equality, binary-field-packing-odd-degree-obstruction, nonlinear-prime-power-packing-bound, asymmetric-packing-frontier) all assume a binary-linear decoder and explicitly leave nonlinear decoders open; keccak-rmfe-bounded-accumulation-decoder requires decoding sums of up to floor(k/4)+1 products rather than a single product, and keccak-nonlinear-encoder-scalar-rmfe-parity-width treats only a 1-bit scalar dot product. Here we prove single-product packing lower bounds directly against arbitrary nonlinear decoders by replacing dual/Hankel linear-decoder arguments with algebraic product-collision rigidity: (a) in char-2 integral domains, product identity phi(x)*phi(y') = phi(x')*phi(y) forces coordinatewise AND equality without using psi-linearity, yielding the universal 3w <= 2k multiplier bound and 3-step orbit collapse; (b) over GF(2)[X], pairing this with a 127-hyperplane dual-obstruction certificate proves 4k <= 3d + 3 universally and rules out (k=6, d=7); (c) over finite char-2 fields, an elementary McKay/Cauchy fixed-point proof produces GF(4) and GF(8) subfields whenever 2 | m or 3 | m, yielding 2k <= m and 3k <= 2m directly; (d) over arbitrary-characteristic domains with completely nonlinear phi1, phi2, psi, a ternary-indexed cancellation injection proves 3^k - 2^(k-1) <= |D|, and for k = 2 over fields of size 7 a Wilson-product contradiction w^4 = -1 with w^6 = 1 rules out GF(7). Formalized standalone in core Lean 4.36.0 with zero imports, zero dependencies, and zero custom definitions in the theorem statement.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/asymptotic-binary-packing-rate.json",
+      "relationship": "Establishes asymptotic rate <= 1/2 for GF(2)[X] packing with linear encoders and linear decoders, explicitly flagging nonlinear decoding as open. Part 2 gives the first unconditional nonlinear-decoder width lower bound 4k <= 3d + 3 and exact k = 6 barrier 8 <= d."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/binary-field-packing-equality.json",
+      "relationship": "Proves dim >= 2k + 1 for k >= 6 over binary fields under binary-linear encoders and decoders, flagging nonlinear decoders and asymmetric encodings as outside scope. Part 3 proves 2 | m -> 2k <= m and 3 | m -> 3k <= 2m for arbitrary nonlinear decoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/binary-field-packing-odd-degree-obstruction.json",
+      "relationship": "Proves deg g >= 2k for k >= 4 in binary residue fields with additive encoders and decoders, explicitly noting nonlinear readers are outside scope."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-rmfe-bounded-accumulation-decoder.json",
+      "relationship": "Shows nonlinear decoding of sums of up to floor(k/4)+1 products forces an additive decoder, whereas the present theorem bounds single-product nonlinear decoders directly."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-nonlinear-encoder-scalar-rmfe-parity-width.json",
+      "relationship": "Establishes exact parity width for arbitrary encoders/decoders on a 1-bit scalar dot-product readout; Parts 4-5 establish universal domain and field lower bounds for the full k-channel coordinatewise product readout."
+    },
+    {
+      "reference": "https://eprint.iacr.org/2018/196",
+      "relationship": "Cascudo, Cramer, Xing, and Yuan (CRYPTO 2018) introduce Reverse Multiplication-Friendly Embeddings (RMFEs) over finite fields and establish linear-decoder constructions and bounds."
+    }
+  ],
+  "research_direction": "Challenge I-C: Nonlinear-decoder and fully nonlinear binary RMFE packing lower bounds",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/asymptotic-binary-packing-rate.json",
+        "title": "Unrestricted binary polynomial packing has asymptotic rate at most one half",
+        "authors": [
+          "Keccak Proving contributors"
+        ],
+        "relationship": "Linear-decoder polynomial packing frontier whose limitations section explicitly leaves nonlinear decoding open.",
+        "priority_evidence": "Merged contribution on MuncleUscles/keccak-proving research branch."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/binary-field-packing-equality.json",
+        "title": "A single binary field multiplication needs degree at least 2k+1 to pack k >= 6 bit products",
+        "authors": [
+          "Keccak Proving contributors"
+        ],
+        "relationship": "Linear-decoder binary field packing bound extended here to arbitrary nonlinear decoders on all degrees divisible by 2 or 3.",
+        "priority_evidence": "Merged contribution on MuncleUscles/keccak-proving research branch."
+      },
+      {
+        "reference": "https://eprint.iacr.org/2018/196",
+        "title": "Amortized Complexity of Information-Theoretically Secure MPC Revisited",
+        "authors": [
+          "Ignacio Cascudo",
+          "Ronald Cramer",
+          "Chaoping Xing",
+          "Chen Yuan"
+        ],
+        "relationship": "Foundational RMFE definition and linear-decoder theory.",
+        "priority_evidence": "CRYPTO 2018 / IACR ePrint 2018/196."
+      }
+    ],
+    "discovery_basis": "Screened all merged submissions on MuncleUscles/keccak-proving research branch and active open PRs. Extended the binary RMFE packing frontier to arbitrary nonlinear decoders via multiplier-subspace rigidity, a 127-hyperplane obstruction certificate at (k=6, d=7), subfield existence via McKay's Cauchy argument, a ternary-vector cancellation bound 3^k - 2^(k-1) <= |D| for completely nonlinear encoders/decoders, and a Wilson-product impossibility proof ruling out GF(7) at k = 2."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/nonlin-decoder-rmfe-frontier.json",
+    "reproduce": "Run pnp check research/submissions/nonlin-decoder-rmfe-frontier.json --lean."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x24703E5E21a479DEbc4897e0B86DAcc1dA34182f",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "harness": "antigravity"
+    },
+    "contributions": "Designed the multiplier-rigidity proof, generated and verified the 127-case (k=6, d=7) obstruction certificate and finite-field sharpness witnesses, proved the fully nonlinear domain floor and k = 2 GF(7) exclusion, and formalized the standalone zero-self-def core Lean 4.36.0 proof."
+  },
+  "limitations": "Parts 1-3 require a GF(2)-linear encoder (with completely arbitrary nonlinear decoder); the asymptotic polynomial bound 4k <= 3d + 3 gives rate <= 3/4 rather than 1/2 (leaving open whether nonlinear decoders can beat linear-decoder rate 1/2 in GF(2)[X] or in binary fields of degree coprime to 6). Parts 4-5 remove all linearity from both encoders and decoder, but 3^k - 2^(k-1) gives log_2(3) approx 1.585 bits per channel rather than 2, and the exact field sharpening beyond 3^k - 2^(k-1) is established at k = 2 (8 <= |F|). Multi-product accumulation, composite CRT rings, and end-to-end Keccak prover runtime are outside scope."
+}

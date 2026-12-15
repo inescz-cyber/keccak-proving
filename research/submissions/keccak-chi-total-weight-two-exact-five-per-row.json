@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi under a total-weight-two promise still costs exactly five gates per row: 5n arbitrary nonlinear gates iff",
+  "claim": "Contribution.result settles the exact gate cost of n Keccak chi rows under the total-weight-two promise that exactly two of the 5n input bits are 1 (correctness is required only on promised states, formalized as the existence of two distinct input positions carrying the ones). In the model where m arbitrary nonlinear auxiliary gates (arbitrary Boolean functions of the input) are available and every chi output must be an affine GF(2) combination of the constant, the input coordinates, and the gates, such a readout exists if and only if m >= 5n; for the 320-row Keccak-f[1600] chi layer the exact cost is 1,600 gates. The global promise therefore saves nothing at all, even though at most two rows are nonempty on any promised state and the remaining rows are identically zero there. The obstruction is that all 5n quadratic parts stay independent modulo affine functions on the promised domain: for each output, a four-point functional supported on weight-two states inside its row (the pairs {i+1,i+2}, {i+2,i}, {i,i+3}, {i+3,i+1}) annihilates every affine function and extracts exactly that output's quadratic coefficient. A pigeonhole on the gate-coefficient masks of the 2^(5n) output combinations then shows m < 5n gates cannot span the outputs, for arbitrary gate functions and arbitrary cross-row mixing.",
+  "novelty": "The credited row-weight promise result prices each row promised to have a fixed Hamming weight and explicitly does not price promises on the whole state weight. This settles the whole-state case at total weight two, where intuition suggests a large saving because almost every row is empty: there is no saving whatsoever, in the stronger arbitrary-nonlinear-gate model with affine readout. The four-point weight-two functionals inside each row keep all 5n quadratic parts independent modulo affine functions on the promised domain, which is the exact obstruction.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1068",
+      "relationship": "Credited exact AND cost of chi under a per-row Hamming weight promise (five per row at weights two and three, none otherwise), explicitly not pricing whole-state weight promises. The present result is the whole-state counterpart at total weight two: exactly five gates per row, no saving, in the arbitrary-gate affine-readout model."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1089",
+      "relationship": "Arbitrary nonlinear gates cannot beat ANDs on the unpromised chi layer (exactly five per row). The present statement shows the same exact cost persists under the total-weight-two promise, where the domain is a tiny fraction of the cube; the extraction functionals are supported inside the promised domain."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/687",
+      "relationship": "Exact XOR-AND multiplicative complexity five of one unpromised chi row. Here the five-per-row cost is proved for n rows jointly under a global weight promise, with arbitrary cross-row mixing."
+    }
+  ],
+  "research_direction": "Exact gate cost of Keccak chi under a total Hamming weight promise",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines the Keccak chi step (Section 3.2.4) priced here under a total-weight promise.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1068",
+        "title": "Keccak chi layer under a row-weight promise: exactly five ANDs per row at weights two and three, none otherwise",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Credited per-row weight promise result whose stated scope excludes whole-state weight promises, settled here at total weight two.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Asked whether a whole-state Hamming weight promise can save chi gates, as left open by the credited per-row weight result. At total weight two almost every row is empty, yet each output's quadratic part is still detected inside the promised domain: the four weight-two states in its row with one-pairs {i+1,i+2}, {i+2,i}, {i,i+3}, {i+3,i+1} form a functional annihilating constants and coordinates (each vertex has even incidence, four points) and extracting exactly the i-th quadratic coefficient. Hence the 5n quadratic parts are independent modulo affine functions on the promised domain, and a pigeonhole on gate-coefficient masks bounds any arbitrary-gate affine readout below by 5n. Compared against credited and open track titles for weight promises and Hamming weight costs; no whole-state weight pricing exists."
+  },
+  "attribution": {
+    "contributions": "Formalized the exact five-gates-per-row cost of Keccak chi under the total-weight-two promise, for arbitrary nonlinear auxiliary gates with affine GF(2) readout and arbitrary cross-row mixing: four-point weight-two extraction functionals inside each row plus a pigeonhole on gate-coefficient masks for the lower bound, neighbour products for the construction, in Lean 4.36.0 core-only with axioms propext, Classical.choice, Quot.sound.",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope is one chi layer of n five-bit rows under the total Hamming weight exactly two promise, in the arbitrary-nonlinear-gate model with affine GF(2) readout; correctness is required only on promised states. Other total weights, per-row weight promises (credited separately), theta, rho, pi, iota, and multi-round composition are not priced here.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-total-weight-two-exact-five-per-row.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

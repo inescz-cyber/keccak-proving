@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer with up to seven don't-care row patterns: exactly five ANDs per row, no savings",
+  "claim": "Dc.result proves, in core Lean 4.36.0 with imports [], the exact unrestricted XOR-AND complexity of the Keccak chi layer when the circuit is allowed to err on a don't-care set of row patterns. For n five-bit chi rows, any k <= 7 forbidden row patterns s : Fin k -> (Fin 5 -> Bool), and every budget m, a circuit whose gates are ANDs of wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows free), and whose output wires agree with every chi bit x_i xor ((not x_{i+1}) and x_{i+2}) on all states in which no row equals any forbidden pattern, exists if and only if 5*n <= m. Thus don't-cares buy nothing: even if the circuit may produce arbitrary output whenever some row is one of up to seven prescribed patterns -- for the full 320-row Keccak-f[1600] chi layer the correctness set then has density at most (25/32)^320, an exponentially small fraction of all states -- the layer still costs exactly 1,600 AND gates. The bound is uniform in the choice of forbidden patterns and in n.",
+  "novelty": "No credited record prices don't-care (forbidden-pattern) correctness for the chi layer: credited frontiers require correctness everywhere, on an affine family, under a known linear relation, or under a weight promise, and the approximate-AND record bounds output error of degree-two approximators rather than exactness off a don't-care set. The mechanism is new: for each output position i, the eight cosets of the probe-direction span {0, e_i+e_{i+1}, e_{i+2}+e_{i+3}, e_i+e_{i+1}+e_{i+2}+e_{i+3}} partition the 32 row patterns, so with at most seven forbidden patterns some coset is entirely allowed; placing all rows in that coset gives second-difference probes whose four corners are all correctness points and which isolate every chi output, forcing the full five-per-row lower bound at arbitrary depth and cross-row sharing. This is an exact frontier for a don't-care model, not a readout combination, census, gated/masked variant, or parameter upgrade of a credited result.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/chi-layer-exact-and-bijective.json",
+      "relationship": "Unrestricted full chi layer at exactly 1,600 AND gates with correctness on every state; here the same frontier is shown to persist when correctness is required only off a don't-care set of up to seven row patterns per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/1068",
+      "relationship": "Open reserve PR pricing the chi layer under a per-row Hamming-weight promise (weights two and three cost five per row, other weights affine). The don't-care model is different: the forbidden patterns are arbitrary, correctness is required on the complement of a union of row-pattern subcubes, and there is no weight at which the cost collapses."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/801",
+      "relationship": "Closed PR on approximate AND complexity: degree-two approximators leave an output with error at least one quarter. Here gates have arbitrary depth and the circuit must be exact off the don't-care set; the conclusion is an exact gate frontier, not an error lower bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-affine-family-exact-and-frontier.json",
+      "relationship": "Chi readout on an affine family of states with unknown differences; the don't-care correctness set is not an affine family but the complement of forbidden row patterns, and its exact frontier is flat in the number of forbidden patterns up to seven."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND multiplicative circuit complexity under don't-care sets and partial correctness",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the credited submission ledger on the research branch (384 records) for forbidden-pattern, don't-care, approximate, pattern-promise and robust chi results (none); queried the bricks index (forbidden pattern chi, dont care chi, approximate chi AND, chi row pattern promise, rotation promise chi: all zero matches among 341 indexed bricks); searched GitHub open and merged PRs in MuncleUscles/keccak-proving (forbidden pattern, dont care, pattern promise, exception pattern, robust chi: zero; approximate chi: only the closed degree-two error PR #801 and the open junta-approximation PR #1066, both different models). The coset-avoidance probe construction was then developed and formalized from scratch in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-dontcare-patterns-exact-and.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem Dc.result, axioms propext, Classical.choice, Quot.sound only. Then run pnp format on both JSON files and pnp check research/submissions/keccak-chi-dontcare-patterns-exact-and.json in a keccak-proving worktree with the pinned pnp tools."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the don't-care row-pattern frontier after ledger, bricks, and open/merged-PR deduplication; found the coset-avoidance probe argument (eight probe cosets versus at most seven forbidden patterns) giving isolating second-difference probes inside the correctness set; formalized the circuit model, probe isolation, counting lower bound, and the five-per-row upper construction in core Lean 4.36.0 with no imports and no credited dependencies."
+  },
+  "limitations": "The model counts binary AND gates with XOR, NOT, constants and fanout free, at arbitrary multiplicative depth, for n chi rows with correctness required only on states where no row equals one of k <= 7 prescribed forbidden patterns (the same pattern list for every row). It does not price don't-care sets that depend on the row index, lists of eight or more patterns, output-error approximation, or XOR-gate, depth, width, or memory costs. The threshold seven is where the coset-avoidance argument applies; whether eight forbidden patterns can ever save an AND gate is not decided here."
+}

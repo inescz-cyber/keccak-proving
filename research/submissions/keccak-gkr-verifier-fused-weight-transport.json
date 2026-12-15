@@ -1,0 +1,64 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "The stable Keccak GKR verifier can skip its 1,600-entry weight table between layers: 3,225 field multiplications per transition become 2,635 plus 11 per segment",
+  "research_direction": "Challenge I-D: exact, transcript-preserving cost refinement of the pinned stable leanVM Keccak GKR verifier (the claim handed from one layer to the next)",
+  "claim": "In stable leanVM at d3228718, verify_layer ends by storing weights[j] = lane_weights[j/64] * eq_z[j%64] (1600 products, keccak.rs:193) and transposing them through theta, rho and pi (linear_transpose, keccak.rs:90-108, additions only); the next layer reads them only in its position check at_local = sum over lanes of eq_lane[l] * dot(eq_z', W[l]) (keccak.rs:171-177) and in its round-constant sums over lane 0 (keccak.rs:141-146). With A(x) = sum over y of eq_lane[x+5y] and R(r) = sum over z of eq_z[(z+r) mod 64] * eq_z'[z], the position check equals sum over l of lane_weights[PI l] * ((eq_lane[l] + A(x-1)) R(RHO l) + A(x+1) R(RHO l + 1)), and each round-constant sum over a bit set B equals sum over the 11 lanes feeding lane 0 of lane_weights[PI l] * S_B(shift), S_B(r) = sum over z in B of eq_z[(z+r) mod 64]. Lean proves both identities for every commutative ring, every PI and RHO and all inputs, so every require decides identically and the transcript is untouched. Writing each algorithm once over a field interface and counting stored entries once, the pinned transition costs exactly 3,225 multiplications and 6,425 additions, the fused one 2,635 and 2,660 (R stored at the 40 shifts RHO and RHO+1, which cover every lane), and each segment's round-constant sum costs 0 and |B| pinned against 11 and 11|B|+11 fused. At the deployed KECCAK_DEPTH = 12 (11 transitions, 2 segments) a verify_keccak falls from 35,475 to 29,227 multiplications and from 70,754 to 30,371 additions.",
+  "novelty": "Credited PR 226 proves linear_transpose is the weight adjoint of theta, rho and pi, and credited PR 550 factors the verifier's slot opening; open PR 591 factors the prover's next-claim weights before the same transpose but still materialises all 1600 entries. None removes the stored table: here the adjoint is pushed onto the next layer's rank-one check, which collapses to 40 cyclic correlations of the two eq_z tables.",
+  "limitations": "The verifier loops are transcribed into Lean with file and line citations; the Rust patch is not compiled or benchmarked. Counts are generic field operations under E::sum and dot's fold from zero; eq tables, lane_weights, the iota segment weights and the final layer (whose weights open() still needs stored) are shared and not counted. The round-constant bit sets are left generic in the per-segment count; the deployed totals use the pinned KECCAK_RC popcounts, computed outside Lean.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L89-L108",
+      "relationship": "Pinned linear_transpose, transcribed as gT, colT and WT."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L165-L199",
+      "relationship": "Pinned verify_layer steps 4 and 5: the at_local check and the stored weights, transcribed as atLocal and wt."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/keccak.rs#L140-L146",
+      "relationship": "Pinned round-constant sums over lane 0, transcribed as iotaOrig."
+    },
+    {
+      "reference": "https://github.com/leanEthereum/leanVM/blob/d3228718029c792de015f75f469624ba2ac8f080/crates/verifier/src/hash.rs#L36-L48",
+      "relationship": "Pinned KECCAK_RHO and KECCAK_PI, transcribed as rhoK and piK."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/226",
+      "relationship": "Credited adjoint characterisation of linear_transpose; used here in the other direction, on the next layer's check."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/550",
+      "relationship": "Credited factoring of the verifier's slot opening; a different loop, and the savings add."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/591",
+      "relationship": "Open prover-side factoring before the transpose; it keeps the 1600-entry table, this verifier change removes it."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/673",
+      "relationship": "Our pending verifier projection-check saving in the same function; a different step, and the savings add."
+    }
+  ],
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the pinned verify_layer hand-off against the next layer's only two reads of the stored weights, moved the transpose onto the rank-one check, and counted both schedules with one generic implementation; searched keccak-proving PRs for linear_transpose, at_local and weight-table work."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9E1c7928e6f1714F29297f1daBEB1D48C46ed510",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "PowerVANO, with Claude Code, derived the fused schedule, proved both identities for arbitrary tables and the exact operation counts in Lean.",
+    "agent": {
+      "harness": "claude-code",
+      "model": "claude-opus-5-5"
+    }
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-gkr-verifier-fused-weight-transport.json",
+    "reproduce": "pnp check research/submissions/keccak-gkr-verifier-fused-weight-transport.json --lean"
+  }
+}

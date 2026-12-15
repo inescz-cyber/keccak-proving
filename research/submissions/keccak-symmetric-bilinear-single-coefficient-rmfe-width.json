@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Single-coefficient RMFE width for every nondegenerate symmetric bilinear form: parity-alternating type decides k or k+1",
+  "claim": "Model: the artifact formalizes the classification in an elementary Bool model with no library imports. Vectors are functions Fin k -> Bool with coordinatewise xor as addition and the constant-false function as zero, i.e. F2^k; the target B is a Bool-valued form assumed biadditive in each argument with respect to xor, symmetric, and nondegenerate, i.e. a nondegenerate symmetric bilinear form over F2. For an arbitrary encoder E of width d (the same encoder for both operands, supported on coefficients below d), one chosen coefficient t of the xor-convolution of the two encodings, and an arbitrary one-bit decoder, the theorem SymRmfe.result proves this scalar readout recovers B(x,y) for all x,y if and only if k <= d and the width-k case is not a type mismatch: not (k even and B non-alternating), and not (k odd and B alternating). Hence the exact minimal width is k when channel parity matches the alternating type of B, and k+1 in the mismatch cases. The dot product is the non-alternating special case, so odd k costs k and even k costs k+1; a nondegenerate alternating form reverses the parity, costing k for even k and k+1 for odd k. The lower bound polarizes the coefficient around the zero input to write B as a sum over the effective coefficient positions, counts those positions against the k channels by pigeonhole and nondegeneracy, and at width k uses the diagonal pairing of the coefficient: in the even non-alternating case the diagonal coefficient vanishes identically, and in the odd alternating case the middle linear form must vanish, leaving at most k-1 effective positions. The construction decomposes B into reversed pairs of linear forms, peeling hyperbolic blocks for the alternating part (dimension counted combinatorially by finite enumeration, no rank theory) and inserting the diagonal functional in the middle when B is non-alternating, then reads the middle coefficient of the product.",
+  "novelty": "Credited single-coefficient results fix the target to the dot product: #856 gives exact width k for odd k and k+1 for even k, and #873 shows nonlinear encoders gain zero width for that same dot-product target. #831 prices the dot product from two coefficients at width k. None of them classifies other bilinear targets. This result determines the exact width for every nondegenerate symmetric bilinear form and identifies the governing invariant: whether the alternating type of B matches the parity of k. In particular alternating targets reverse the familiar dot-product parity, a phenomenon invisible in the dot-product-only statements. The encoder is arbitrary (not assumed additive or linear), the decoder is an arbitrary one-bit function, and the coefficient index is arbitrary, so the obstruction is a property of the bilinear target itself.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+      "relationship": "Credited exact scalar-readout RMFE width k for the dot product from two product coefficients, arbitrary encoder and decoder. The present result uses one coefficient and classifies all nondegenerate symmetric bilinear targets, where width k can fail by type mismatch."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/856",
+      "relationship": "Credited exact single-coefficient width for the dot product: k for odd k, k+1 for even k. The dot product is the non-alternating special case of the present classification; alternating forms reverse the parity."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/873",
+      "relationship": "Credited result that nonlinear encoders gain zero width in single-coefficient scalar RMFE for the dot product, with exact parity width. The present theorem keeps arbitrary encoders and decoders but varies the bilinear target over all nondegenerate symmetric forms."
+    }
+  ],
+  "research_direction": "Exact single-coefficient scalar RMFE width for nondegenerate symmetric bilinear targets over F2, by alternating type and parity.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/873",
+        "title": "Nonlinear encoders gain zero width in single-coefficient scalar RMFE: exact parity width k or k+1, arbitrary encoder and decoder",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the dot-product single-coefficient parity frontier that the present result generalizes to all nondegenerate symmetric bilinear forms.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/831",
+        "title": "Exact scalar-readout RMFE width is k at every channel count: dot product from two product coefficients, against arbitrary encoder and decoder",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Shows two coefficients always suffice at width k for the dot product; the present result prices the one-coefficient restriction across bilinear targets.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Generalized the dot-product parity obstruction by asking which bilinear targets a single product coefficient can represent. Polarizing around the zero input turns any successful readout into a reversed-pair decomposition of B over the effective coefficient positions; counting gives k <= d, and at d = k the diagonal pairing forces the alternating type of B to match the parity of k. Conversely every nondegenerate symmetric B decomposes into reversed linear-form pairs of width k or k+1 according to that type, by hyperbolic peeling of the alternating part plus the diagonal functional. Compared against credited and open track titles for RMFE, bilinear, symmetric and alternating targets; no classification of bilinear targets for single-coefficient readout exists."
+  },
+  "attribution": {
+    "contributions": "Formalized the exact single-coefficient RMFE width classification for nondegenerate symmetric bilinear forms, in an elementary Bool model (Fin k -> Bool with xor addition, biadditive symmetric nondegenerate target) equivalent to the F2 statement, with no library imports: polarization and effective-position counting for the lower bound, diagonal-pairing type obstruction at width k, and reversed-pair decomposition of symmetric forms for the construction, in Lean 4.36.0 with axioms propext, Classical.choice, Quot.sound.",
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Scope is scalar readout of one nondegenerate symmetric bilinear form from a single coefficient of the product of two encodings by the same arbitrary encoder, with an arbitrary one-bit decoder. The formal statement uses the equivalent Bool model described in the claim (Fin k -> Bool, xor addition, biadditive target) rather than a field/module library formulation. It does not price vector-valued RMFE packing widths, multi-coefficient readout beyond the stated frontier, different encoders for the two operands, reduced or quotient products, or degenerate targets.",
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-symmetric-bilinear-single-coefficient-rmfe-width.json",
+    "reproduce": "Compile the artifact source (no imports) with Lean 4.36.0 and audit the stated theorem (axioms: propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": []
+}

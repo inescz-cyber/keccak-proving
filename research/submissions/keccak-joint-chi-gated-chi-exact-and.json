@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint unconditional and control-gated Keccak chi layers cost exactly ten AND gates per row: 3,200 for the full layer",
+  "claim": "J.result proves, in core Lean 4.36.0 with imports [], the exact unrestricted XOR-AND complexity of computing both the Keccak chi layer and its control-gated variant on the same input. For n five-bit chi rows sharing one control bit b and every budget m, a circuit whose gates are ANDs of wires in the XOR-span of the affine wires and strictly earlier gates (XOR, NOT, constants, fanout, arbitrary depth and arbitrary sharing across rows and variants free) computes every forward chi bit x_i xor ((not x_{i+1}) and x_{i+2}) and every gated bit x_i xor (b and (not x_{i+1}) and x_{i+2}) of every row if and only if 10*n <= m. For the 320-row Keccak-f[1600] chi layer the joint cost is exactly 3,200 AND gates: strictly less than the 4,160 of computing the unconditional layer (1,600) and the depth-two gated layer (2,560) separately, a saving of exactly 960 gates, because the five chi products per row are shared and only the five control multiplications b*p_i are new. The lower bound is tight at every depth: no deeper circuit, and no cross-row sharing, can go below ten AND gates per row.",
+  "novelty": "The exact joint frontier for the unconditional and control-gated chi layers on a common input is not in the credited records. Credited records price the variants separately: the forward chi layer at exactly 1,600 AND gates (chi-layer-exact-and-bijective) and the control-gated chi layer at exactly 8 AND gates per row at multiplicative depth two, 2,560 for the full layer (keccak-gated-chi-depth-two-exact), whose stated limitations leave unrestricted-depth gated circuits and joint readouts unpriced. Neither states what sharing between the two variants can save. The answer is not the sum of the separate costs: sharing the five chi products per row saves exactly 960 gates on the full layer, yet the joint cost still exceeds the gated-only depth-two cost by two gates per row. The lower bound shows the ten polar (second-difference) forms of the joint outputs per row are linearly independent -- adjacent-pair evaluations isolate the unconditional bits, control-pair evaluations isolate the gated bits, and the cross terms vanish -- so every one of the ten directions is forced at arbitrary depth with arbitrary cross-row mixing. This prices the conditional-permutation primitive needed when a variable-length keccak256 circuit must read both the permuted and the unpermuted state.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-gated-chi-depth-two-exact.json",
+      "relationship": "Exact depth-two cost 8 ANDs per row for the control-gated chi layer alone; the joint unconditional-plus-gated cost at unrestricted depth is settled here at 10 per row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/chi-layer-exact-and-bijective.json",
+      "relationship": "Exact 1,600-AND cost of the unconditional chi layer alone; joint sharing with the gated variant saves 960 gates against separate computation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/keccak-chi-joint-forward-inverse-exact-ten-per-row.json",
+      "relationship": "Joint forward-inverse chi exact ten ANDs per row via polar-form independence; the same method is applied here to the unconditional/gated pair, whose polar forms split into adjacent-pair and control-pair blocks."
+    }
+  ],
+  "research_direction": "Keccak-f[1600] XOR-AND multiplicative circuit complexity for conditional and variable-length keccak256",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Searched the credited submission ledger on the research branch (354 records), all open pull requests (about 300), and the track objective before choosing the target. The gated-chi depth-two record explicitly leaves unrestricted-depth and joint costs open; no credited or open record prices the joint unconditional-plus-gated readout. The construction shares the five chi products per row and adds five control multiplications; the lower bound is a polar-form counting argument formalized from scratch in core Lean."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-joint-chi-gated-chi-exact-and.json",
+    "reproduce": "Extract the artifact source and compile with Lean 4.36.0 --trust=0 (imports []); theorem J.result. Then run pnp format on both JSON files and pnp check research/submissions/keccak-joint-chi-gated-chi-exact-and.json."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xe0c9fE1885867762E2B6DEdba9Da634B27e45F8c",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Selected the joint unconditional/gated chi frontier after ledger and open-PR deduplication, designed the shared-product construction, proved the polar-form lower bound by an evaluation-matrix counting argument, and formalized both directions in core Lean 4.36.0 with no imports."
+  },
+  "limitations": "The model counts binary AND gates with XOR, NOT, constants and fanout free, at arbitrary multiplicative depth, for n chi rows sharing one control bit; the gated bit is x_i when b=0 and the chi bit when b=1. The theorem does not price XOR gates, depth, or the gated layer alone at unrestricted depth, and does not claim wall-clock or hardware prover speed. Rows are the five-bit FIPS 202 chi rows; theta/rho/pi/iota are affine or permutations and are not priced here."
+}

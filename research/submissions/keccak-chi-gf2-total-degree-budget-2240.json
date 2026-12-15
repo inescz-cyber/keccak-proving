@@ -1,0 +1,58 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi layer over GF(2): checking equations have exact total degree 2,240",
+  "claim": "Contribution.result proves the exact total-degree budget for checking the Keccak chi layer graph by polynomial equations over GF(2). Each equation is a multilinear polynomial in the input/output bit coordinates of n chi rows (320 rows for the Keccak-f[1600] layer), given by its coefficient function, of degree at most d_j, and the common zero set of the system is exactly the chi graph. Then the degrees sum to at least 7n, in particular at least 2,240 for the full layer, however nonlocal the equations are and however they mix rows. The bound is attained: one equation of degree 7n checks the layer, so the total-degree frontier is exact. As a corollary, a quadratic GF(2) system checking the full layer needs at least 1,120 equations. The proof identifies the graph indicator with the product of the shifted equations, so its algebraic normal form degree is at most the total degree; but the indicator factors over rows, each row indicator has ANF degree exactly seven (top monomial x0 x1 x3 x4 y0 y1 y3 with coefficient one, no monomial of degree eight or more), and disjoint row variables make the layer indicator degree exactly 7n, with the top coefficient the product of the row top coefficients.",
+  "novelty": "Degree budgets for Keccak chi constraint systems were known only in odd characteristic: a prime-field budget (p-1) sum deg >= (p-1)(1600+a) + 960 with auxiliary wires, and an exact prime-field quadratic floor of 1,600 constraints per layer for the correction model. Those arguments do not transfer to GF(2), where x^2 = x collapses polynomial functions to multilinear form and the booleanity mechanism changes completely; rank-1 GF(2) counts price only a strict subclass of quadratic equations, and local-constraint results price locality width rather than degree. This theorem closes the GF(2) case with a sharp frontier: total degree at least 2,240 for the layer, attained by a single equation, so no nonlocal mixing of rows and no trade of equation count against degree can beat the budget. The obstacle is twofold: the row indicator degree drops from the naive ten to exactly seven through cancellations in the product over output equations, and arbitrary nonlocal equations could in principle cancel against each other, which the indicator product identity and top-coefficient extraction rule out. Searches for total-degree, GF(2) degree-budget, Boolean polynomial system and equation-degree chi results across open, closed and merged PRs found no GF(2) total-degree frontier; the nearest neighbours are the odd-prime degree budget, the prime-field quadratic floor, the quadratic restriction dimension of one row, and rank-1 constraint counts.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #559: a prime-field degree budget for nonlocal Keccak chi constraints",
+      "relationship": "Proves (p-1) sum deg >= (p-1)(1600+a) + 960 over odd prime fields with auxiliary wires. Here the field is GF(2), where that argument collapses, there are no auxiliary wires, and the total-degree bound 2,240 is exact with a matching single-equation construction."
+    },
+    {
+      "reference": "keccak-proving PR #563: exact nonlocal quadratic constraint floor for prime-field Keccak chi corrections",
+      "relationship": "Exact count 1,600 of quadratic constraints per layer over odd prime fields for the correction model on all field inputs. Here equations are over GF(2) on bit coordinates, the priced quantity is total degree across all degrees, and the quadratic corollary is a floor of 1,120 equations rather than an exact count."
+    },
+    {
+      "reference": "keccak-proving PR #974: quadratic functions on the Keccak chi graph span exactly degree four, dimension 31, 25 quadratic equations",
+      "relationship": "Computes the restriction space of quadratic functions on one chi row graph and its equation-space dimension. Here the object is a defining equation system for the whole layer graph and its total degree, lower-bounded through the degree-seven row indicator and its top coefficient."
+    },
+    {
+      "reference": "keccak-proving PR #110: witnessed Keccak round states need exactly 38,400 rank-1 GF(2) constraints",
+      "relationship": "Exact count for the rank-1 subclass of quadratic GF(2) constraints, five per row. Here arbitrary multilinear equations of any degree are allowed and nonlocal across rows, and the exact frontier is in total degree, which rank-1 counting cannot express."
+    }
+  ],
+  "research_direction": "keccak: exact GF(2) total-degree budget for polynomial equation systems checking the chi layer -- constraint-checking cost frontier",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "National Institute of Standards and Technology"
+        ],
+        "relationship": "Defines Keccak-f[1600] and its chi step (Algorithm 4), whose layer graph is checked by GF(2) polynomial equations here.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      }
+    ],
+    "discovery_basis": "Odd-prime degree budgets leave the GF(2) case open because x^2 = x collapses polynomial functions to multilinear form. The graph indicator of one chi row has algebraic normal form degree exactly seven, not the naive ten from the product of the five output equations: brute-force Mobius inversion over the 1,024 row points gives 503 nonzero coefficients, top monomials of degree seven including x0 x1 x3 x4 y0 y1 y3, and none of degree eight or more. Over n rows the indicator factors over disjoint row variables, so its degree is exactly 7n with top coefficient the product of row top coefficients. Any GF(2) equation system defining the graph satisfies indicator = product of (1 + q_j) pointwise, hence total degree at least 7n by ANF product subadditivity, and one equation 1 + indicator attains 7n. Formalized in Lean with Mathlib-only imports, no sorry or native_decide, no credited dependencies; the row degree facts are kernel decide checks over the 1,024 row coordinate sets. Duplication checked against open, closed and merged PRs for total-degree, GF(2) degree-budget, Boolean polynomial system and equation-degree chi results; distinct from the odd-prime degree budget, prime-field quadratic floor, quadratic restriction dimension, and rank-1 constraint counts."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi-gf2-total-degree-budget-2240.json",
+    "reproduce": "pnp check research/submissions/keccak-chi-gf2-total-degree-budget-2240.json --lean; locally compiled with Lean 4.36.0 against Mathlib (no credited dependencies), theorem Contribution.result, no sorry or native_decide."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2Bfd15650682e957701CdC2F6a5D55CBe6F5c686",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of PRs, row-indicator degree computation, indicator product total-degree lower bound, Lean formalization, submission record drafting."
+  },
+  "limitations": "Scope is one chi layer (n rows, in particular the 320-row Keccak-f[1600] layer) checked by multilinear GF(2) equations in the input/output bit coordinates with no auxiliary variables; the exact minimum equation count at fixed degree two (between 1,120 and the 1,600-equation output-equation construction), auxiliary-variable systems, and the linear theta-rho-pi-iota layers are not settled here. The total-degree bound itself is exact and attained."
+}

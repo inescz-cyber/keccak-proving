@@ -1,0 +1,63 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact AND cost of private-length pad10*1 for one-block Keccak-256: 1,080 gates iff with a unary length selector",
+  "claim": "Consider one-block Keccak-256 padding with a private byte length l, 0 <= l <= 135, so the pad10*1 block fits in the 136-byte rate. The circuit inputs are the 135 unary length-selector bits t_b = [b < l] for b = 0..134 and an arbitrary 1,080-bit message register M (bits at or beyond the length are unconstrained and must be masked out). The output is the full 1,088-bit padded rate block: byte b < 135 is M's byte b if b < l, the byte 0x01 if b = l, and 0x00 if b > l; byte 135 is 0x81 if l = 135 and 0x80 otherwise. A representation with m gates lists m AND gates in sequence, gate j being the AND of two affine forms in the input bits and the previous gate bits (arbitrary sharing and depth), and writes every output bit as an affine function xor a xor-sum of the m gate bits; correctness is required for every l <= 135 and every message register M. The theorem main proves such a representation exists if and only if m >= 1,080. The construction uses one AND per message bit, g_{b,k} = t_b and M_{b,k}, with the pad byte supplied by the affine selector difference t_{b-1} xor t_b. The lower bound is a span obstruction certified by second finite differences at valid selector patterns: flipping the selector coordinate b (length b to b+1) and the message coordinate (b,k) extracts exactly output bit (b,k) and no other of the 1,080 message outputs, so the extraction matrix is the identity while any representation factors it through its m gates; an identity of size m+1 cannot factor through m gates, by pivot elimination on the gate index. The extraction does not use the AND form of the gates, so the 1,080 floor holds for any m gate bits under affine parity readout, and plain AND gates already attain it. Hence a known padding boundary is AND-free, but masking a private length into a one-block Keccak-256 rate block costs exactly 1,080 AND gates in this model.",
+  "novelty": "Padding costs on this track are priced for a known boundary, where pad10*1 layers are AND-free (#70), as exact witness widths of the arbitrary-length absorption cut (#601), and as byte-exact characterizations of the padding function itself (#619). None of those prices the circuit cost of inserting the pad when the length is private: the message register bits beyond the length are unconstrained, so the padded block must actively mask them with the length selector. The new content is the exact threshold 1,080 = 135 x 8 AND gates for that masking, with a unary length selector as input, arbitrary gate sharing and depth, and affine parity readout, attained by the obvious one-AND-per-message-bit circuit and matched by a second-finite-difference extraction lower bound evaluated only at valid selector patterns (lengths b and b+1), so the selector monotonicity relations cannot be used to share gates below 1,080. This separates the private-length padding cost from the known-boundary cost: the entire 1,080 is the price of not knowing where the message ends.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/70",
+      "relationship": "Credited: pad10*1 block layers cost exactly 0 AND gates for a known padding boundary. It does not price masking a private length, where selector bits must multiply the message register."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/601",
+      "relationship": "Credited exact binary and ternary witness widths for the arbitrary-length Keccak-256 absorption cut. Prices cut width given the message tail, not the AND-gate cost of forming the padded block from a length selector and an unmasked message register."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/619",
+      "relationship": "Byte-exact characterization of EthLib pad10*1 padding. Characterizes the padding function; it does not determine its AND-gate complexity under a private length."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/31",
+      "relationship": "Credited multi-block keccak256 sponge equivalence with pad10*1 and exact permutation count. It does not price the padding layer's AND gates for a private length."
+    }
+  ],
+  "research_direction": "Exact AND-gate complexity of private-length pad10*1 masking for one-block Keccak-256 with a unary length selector.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/70",
+        "title": "Padding is AND-free: n pad10*1 block layers cost 0 gates and commute with the sponge state",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Establishes the known-boundary padding cost is zero; extended here to a private length, where the exact cost is 1,080 AND gates with a unary selector.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/601",
+        "title": "Exact binary boundary and ternary mixed witness costs for arbitrary-length Keccak-256 absorption",
+        "authors": [
+          "Track contributors"
+        ],
+        "relationship": "Prices absorption-cut witness widths at arbitrary length; the present result prices the AND gates that form the padded block itself.",
+        "priority_evidence": "Merged credited contribution predating this submission."
+      }
+    ],
+    "discovery_basis": "Searched the track's credited contributions (evidence index, 314 credited) and open pull requests (250) for pad, unary, one-hot, private length, variable-length, masking, length selector and 1080; no private-length padding AND-cost result exists, and adjacent work is limited to known-boundary AND-free padding (#70), absorption-cut witness widths (#601), padding characterizations (#619) and sponge equivalence (#31). The contribution is the exact 1,080 threshold in the unary-selector masking model, the valid-pattern second-finite-difference lower bound with pivot elimination, and the core-only formalization."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-pad10star1-private-length-exact-1080-and.json",
+    "reproduce": "Compile the artifact source with Lean 4.36.0 and audit main (axioms: propext, Quot.sound). Core-only, no imports."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xCD9EF000DfB722CB541477c578F1E854F1d35a4E",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized the exact AND-gate complexity of private-length pad10*1 masking for one-block Keccak-256 (1,080 gates iff, unary length selector, arbitrary sharing and depth, affine parity readout), self-contained core-only Lean (no imports): one-AND-per-message-bit construction and valid-pattern second-finite-difference span lower bound with pivot elimination."
+  },
+  "limitations": "The model is the single-block case l <= 135 with the 135 unary selector bits t_b = [b < l] given as circuit inputs and correctness required at valid selector patterns for arbitrary message-register bits. It does not price deriving the selector from a binary length, enforcing selector validity, multi-block private-length absorption, joint optimization of the padding layer with the permutation (where known or masked input bits can save first-round gates), or digest-only computation. Gates are sequential ANDs of affine forms in the inputs and previous gate bits with affine parity readout."
+}

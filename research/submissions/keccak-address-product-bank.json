@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "construction",
+  "title": "EthLib Keccak-256 for 16 to 24 bytes: 36,736 AND gates for a raw Ethereum address",
+  "claim": "For each natural d at most 8, one XOR-AND circuit on the 128+8d message bits computes all 32 bytes of EthLib keccak256 for every input of length 16+d bytes using at most 36,416+80d binary ANDs. At d=4 this gives 36,736. The statement uses induction over reachable wire pools with free constants, XOR and fanout, charging each parallel product once.",
+  "novelty": "A uniform routing formula packs the first chi layer into five rows of 192+16d products. In each row the lane coming from theta column 3 has only 8d potentially live bits. The two products incident to that lane share the same inverse rotation schedule, with the remaining positions supplied by affine readout. Three full lanes per row complete the bank. The proof then charges 22 full layers and only 256 final products, linking the result to EthLib outputByte.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #757, #745, #359",
+      "relationship": "Adapts the wire-pool proof of #757, replacing its two-byte pair basis by a variable-width product bank. Unlike the restricted 32-byte inputs of #745 or 64-byte domain of #359, all bits of each 16 to 24 byte message are free."
+    }
+  ],
+  "research_direction": "Variable-width product banks for Keccak address hashing",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Adapted the two-byte Lean construction using EthLib indexing, theta and rotation definitions. Comparisons are limited to the supplied track digest."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-address-product-bank.json",
+    "reproduce": "Verify Main.addressHash in the attached Lean 4.36 artifact under policy v7. Specialize d to 4 for the 20-byte case."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted routing design, Lean proof and verification."
+  },
+  "limitations": "Raw bytes, not hexadecimal text or ABI-padded words. No optimality, second-layer savings, XOR cost or 32-byte input bound is claimed."
+}

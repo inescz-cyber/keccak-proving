@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Eight unrestricted Keccak-f[1600] rounds require at least 2,107 binary AND gates",
+  "claim": "For any eight EthLib round indices, every chronological XOR-AND circuit computing all 1,600 bits of the resulting Keccak-f[1600] state on every full-state input needs at least 2,107 binary AND gates. Each operand may depend affinely on the inputs and all earlier gates, and each output affinely on all inputs and gates. JointEight.result has no certificate hypothesis.",
+  "novelty": "Improves the eight-round bound from 1,854 to 2,107. We use 125 forests with 256 leaves each. Two-bit intermediate directions allow extra freedom to construct the trees, while the selected paths reproduce an exact single-bit node after the first two contractions. Each output bit supplies 240 triangular pivots, with at most 48 in common between any two bits. With at most 2,106 gates, cancelling the suffix after 551 gates exposes at least 45 active output bits. The union bound from Cauchy–Schwarz then exceeds 1,102, the maximum number of prefix measurements. The proof checks all rotations and the strict inequality internally.",
+  "limitations": "Full-state circuits for eight rounds. This gives a lower bound only. Digest circuits, the optimum, and the full 24 rounds remain separate questions.",
+  "research_direction": "Extend joint support expansion to eight rounds using packed forests with 256 leaves and two-bit intermediate directions.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/724",
+      "relationship": "We adapt our eight-round ANF bridge and packed forests. The first proof isolated 1,600 outputs by degree. Here new forests additionally certify many equations for the common prefix kernel."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/781",
+      "relationship": "Our joint support theorem and rotation checker apply to the new 256-leaf certificates after adjusting the dimensions and overlap thresholds."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+      "relationship": "We adapt the two-contraction rejoining proof to six remaining contractions and a wider packed direction format."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+      "relationship": "The weighted matching method and chronological circuit model underlie our eight-round argument and the earlier 1,854 proof."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/493",
+      "relationship": "Theta-neutral column pairs in the lower levels informed our search."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/774",
+      "relationship": "A separate eight-round 1,854 submission. We build on our earlier #724 and do not use the independent search from #774."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/724",
+        "title": "Eight unrestricted rounds of Keccak-f[1600] require at least 1,854 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "We adapt our eight-round ANF bridge and packed forests. The first proof isolated 1,600 outputs by degree. Here new forests additionally certify many equations for the common prefix kernel.",
+        "priority_evidence": "Earlier public submission in this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/781",
+        "title": "Seven unrestricted Keccak-f[1600] rounds require at least 2,201 AND gates by joint support expansion",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Our joint support theorem and rotation checker apply to the new 256-leaf certificates after adjusting the dimensions and overlap thresholds.",
+        "priority_evidence": "Earlier public submission in this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,800 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "We adapt the two-contraction rejoining proof to six remaining contractions and a wider packed direction format.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,726 AND gates",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The weighted matching method and chronological circuit model underlie our eight-round argument and the earlier 1,854 proof.",
+        "priority_evidence": "Earlier public work on this track."
+      }
+    ],
+    "discovery_basis": "We generated alternatives for each of the 25 lanes, keeping the extra two-bit directions needed to complete the forest but selecting paths returning to singleton nodes. We selected five trees per lane and exchanged pivots to reduce worst-case intersections. An independent coordinate implementation decoded the artifact and replayed 6,000 rows and 1,279,200 pairs."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-eight-joint-2107.json",
+    "reproduce": "Replay JointEight.result in the standalone bundle. KeccakFreePath.rejoin handles the moving direction. LaneData.every and LaneData.checked verify the witnesses and overlaps. RowsProof.test gives the equations used with JointCut.expansion."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbA47Be24732a915072baCadF63C4088AF9bCb5e5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "sofakingdom82 directed this work with OpenAI Codex. Codex adapted our joint support proof to eight rounds, searched and balanced the 125 forests, independently checked the data and formalized the result. We credit Lord-Bogdanoff for the weighted contraction and circuit foundation, and PowerVANO for column-pair geometry.",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex",
+      "workflow": "Offline pivot search, independent replay, Lean and six kernel checks."
+    }
+  }
+}

@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact order 192 of the Keccak theta step: theta^192 is the identity, theta^64 and theta^96 are not (formal)",
+  "claim": "The Keccak theta step, as a linear map on the 1600-bit state with lanes (x,y) in (ZMod 5)^2 and bit position z in ZMod 64, has exact order 192. Writing C for column parity, theta induces M(C)[x][z] = C[x][z] + C[x-1][z] + C[x+1][z-1] on parities, and the accumulated correction after k steps telescopes to M^[k] C + C. Frobenius in characteristic two gives M^[64] C = C + shift(1,0) C + shift(4,0) C, whose cube is the identity, so theta^[192] is the identity on every state. Neither maximal proper divisor of 192 is a period: theta^[64] and theta^[96] both move the state whose column parity is the delta array at (0,0), since M^[64] delta and M^[96] delta are 1 at (1,0) and (2,0) respectively where delta is 0. Hence the exact order of theta is 192 = 64 * 3, the same order as the rho-pi step but for a different reason: a factor 64 from Frobenius on the parity map and a factor 3 from cubing the three-term shift sum.",
+  "novelty": "Neighbouring track work gives the exact order 192 of the rho-pi step, the exact order 1536 of the fused pi-rho-theta linear layer, the theta fixed subspace, and an explicit inverse of theta. None states the order of theta alone. The parity-map Frobenius identity M^[64] = 1 + shift(1,0) + shift(4,0) and the telescoping correction M^[k] C + C are the exact mechanism: theta's period is 192, so iterating theta alone cycles with period 64*3 and no smaller period, which bounds every theta-only diffusion or slide argument that treats theta as an involution-like or short-period step.",
+  "prior_art": [
+    {
+      "reference": "Open track PR #465: exact order 192 of the Keccak rho-pi step",
+      "relationship": "Order of the rho-pi bit permutation; the order of the theta step alone is a different linear map and is not classified there."
+    },
+    {
+      "reference": "Open track PR #917: exact order 1536 of the Keccak pi-rho-theta linear layer",
+      "relationship": "Order of the fused linear layer; the theta factor's own order and its parity-map mechanism are not stated there."
+    },
+    {
+      "reference": "Credited research theta-fixed-subspace",
+      "relationship": "Fixed states of theta; the full period of theta and the non-periods 64 and 96 are not classified there."
+    },
+    {
+      "reference": "Open track PR #143: Keccak-f[1600] bijection with explicit inverse including theta column-parity inverse",
+      "relationship": "Invertibility of theta; its exact multiplicative order is not stated there."
+    }
+  ],
+  "research_direction": "Exact period and iteration algebra of the Keccak theta step via its column-parity map",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Theta induces M(C)[x][z]=C[x][z]+C[x-1][z]+C[x+1][z-1] on column parities; M is a sum of three commuting shifts, so Frobenius gives M^[2^m] as a three-term shift sum, M^[64]=1+shift(1,0)+shift(4,0), and cubing gives the identity since (1+t+t^4)^3=1 in GF(2)[t]/(t^5-1). The theta correction telescopes to M^[k]C+C. Delta-parity witnesses at (1,0) and (2,0) exclude periods 64 and 96. Double collision check 2026-12-14: open PR searches for theta order/period returned only rho-pi order #465, fused linear-layer order #917, theta inverse #143 and theta fiber #840; credited research tree has theta-fixed-subspace but no theta-order slug; this slug is absent from research. Local Lean 4.36.0 --trust=0 compile clean against Mathlib, namespace-first with no import lines in source, standard three axioms."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-theta-order-192-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-theta-order-192-frontier.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. Neighbouring order results are cited in prior art and no dependency is reused."
+  },
+  "limitations": "The exact order is proved for theta alone on the full 1600-bit state. The order of theta composed with chi or iota, and the cycle structure of theta beyond its period (for example the dimension of each theta eigenspace over extension fields), are not classified here."
+}

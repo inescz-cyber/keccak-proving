@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Private-length pad10*1 selector validity defect: invalid selectors prove a strictly longer message",
+  "claim": "SelectorDefect.result determines exactly what the private-length pad10*1 masking construction proves when selector validity (monotonicity) is not enforced. For every unary selector t on 135 positions and every message register M with byte values, the construction's 136-byte output block (masked message bytes, pad bit from the selector difference t(b-1) xor t(b), final byte 0x80/0x81) is exactly EthLib's pad10*1 padded block (padded 1088) of an actual message whose length is actualLen = one past the last true selector bit. The selector weight never exceeds the actual length, with equality iff the selector is a threshold t_b = [b < actualLen]. Hence every non-threshold selector proves the Keccak-256 hash of a strictly longer message than its selector weight (and than its first-zero position) claims: length-extension malleability of the private-length circuit without monotonicity constraints. Explicitly, the resurrection selector true,false,true,...,true has first zero at position 1 and weight 134, yet forces actual length 135, so a one-byte claimed length can carry a full 135-byte message (with byte 1 forced to 0x01) into the digest.",
+  "novelty": "Checked 2026-12-13 against keccak-proving PRs (open+closed+merged): searches for 'invalid selector keccak', 'length malleability keccak' and 'padding length extension selector' returned 0 hits; 'selector monotonicity' and 'unary selector validity' return only the credited private-length exact-cost paper #813, whose limitations state that enforcing selector validity is not priced or analyzed there. Open #820 prices deriving the selector from a binary length (exact AND count); it does not state the output law for an invalid witness selector. This bundle is the defect/dichotomy counterpart: no gate count is claimed; the output block of an arbitrary selector is identified bit-for-bit with EthLib's padded block of the actual-length message, and the claimed-vs-actual length gap is characterized exactly (strict iff non-threshold).",
+  "prior_art": [
+    {
+      "reference": "keccak-proving PR #813 (merged): Exact AND cost of private-length pad10*1 for one-block Keccak-256: 1,080 gates iff with a unary length selector",
+      "relationship": "Prices masking at valid selector patterns and states selector-validity enforcement as a limitation. This bundle analyzes exactly the invalid-selector case it excludes. No dependency declared; the construction is restated and identified with EthLib's padded block directly."
+    },
+    {
+      "reference": "keccak-proving PR #820 (open): Deriving the unary length selector from a binary length: exactly 127 AND gates",
+      "relationship": "Prices selector derivation, which makes validity automatic when the selector is derived rather than witnessed. Different question from the witness-selector defect proved here."
+    },
+    {
+      "reference": "EthLib at pinned commit 212d502f, Cryptography/Proofs/Models/KeccakBits (padded, messageBits, padding) and Proofs/Hash/Keccak/BitsSponge",
+      "relationship": "Pinned pad10*1 model imported for the bit-level identification blockBits = padded 1088 (actualMsg)."
+    }
+  ],
+  "research_direction": "pad10*1 Keccak-256 private-length proving: selector validity, length soundness of masking circuits",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Analysis of the credited private-length masking construction outside its valid-selector hypothesis: output bytes above the last true selector position are zero, the byte at that position plus one is the pad byte 0x01, and the final byte matches length actualLen, so the block is always a valid padded block — of the actual length, not the claimed length. Weight and first-zero claimed lengths are at most actualLen with equality iff threshold. Formalized for the Keccak-256 rate (135 selector positions, 136-byte block) with bit-level identification against EthLib's padded 1088 via messageBits_get and padding_get. Duplicate check 2026-12-13 via gh search/issues on keccak-proving (invalid selector, length malleability, selector monotonicity, unary selector validity, padding length extension)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/private-length-selector-validity-defect.json",
+    "reproduce": "pnp check research/submissions/private-length-selector-validity-defect.json --lean under Policy v7; locally the artifact source compiles against EthLib pin 212d502f (BitsSponge) with Lean 4.36.0, axioms [propext, Classical.choice, Quot.sound], zero sorry/admit/native_decide. The theorem is SelectorDefect.result."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x2161258CDde4065182C83A6e792b6e5841cCB7B5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted: identification of the selector-validity defect and actual-length law, Lean formalization including EthLib padded-block identification, duplicate check."
+  },
+  "limitations": "One-block private length at the Keccak-256 rate (135 selector positions); multi-block private-length absorption is not analyzed. The identification is at the padded-block level (EthLib padded 1088); digest equality follows by determinism of the sponge permutation and squeeze, not restated as a separate EthLib keccak256 equation. Bytes of the actual message at zero-selector positions before the actual length are forced (0x01 at drops, 0x00 in zero runs), so the length extension is constrained, not arbitrary. No gate count for enforcing monotonicity is claimed."
+}

@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Folding Keccak-f[1600] in pairs: 960 binary cut columns at cubic degree, none at quartic",
+  "claim": "For n independent second-chi inputs Q of weight two and m weight-one XOR-linear witness bits, feasibility at budget d >= 3 is equivalent to d >= 4 or m >= 960n. This holds both for direct chi taps and for arbitrary decoders required only to be affine in Q at fixed witness below degree four. The strict layout commits x=0,2,4 at each (y,z), covering every adjacent product. Its twelve paired transitions equal EthLib keccakF on all lane states. Thus 960 reusable auxiliary columns cost 11520 cells over twelve rows.",
+  "novelty": "The lower bound does not require coordinate selection, local encoding or a prescribed product decomposition. Polarizing chi on the global encoder kernel makes adjacent restrictions dependent. Two probes per five-cycle then distinguish kernel elements, so the witness and 640n probes inject all 1600n bits. Global XOR mixing cannot save a column.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #532 and #596",
+      "relationship": "Affine chi cuts and mixed-degree pair readouts are related. Here the encoded signals are the diffused inputs to the second chi, and the cost is a shared linear sketch under weighted substitution."
+    },
+    {
+      "reference": "EthLib KeccakBits and BitsPermutation",
+      "relationship": "Uses the bit semantics and lane refinement to check the complete folded schedule."
+    }
+  ],
+  "research_direction": "Binary AIR witness width for paired Keccak transitions",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two-probe injection from the five-cycle polar equations. Search limited to the supplied track digest and pinned library."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/folded-chi-cut-width.json",
+    "reproduce": "Replay FoldCut.optimal with Policy v7 and Lean 4.36.0."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted proof design, Lean formalization and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Formal cut degree, not unrestricted AIR degree after expansion. Excludes nonlinear sketches, implicit constraints and savings from correlated trace states. Boundary columns are not counted."
+}

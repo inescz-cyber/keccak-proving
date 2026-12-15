@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Every Keccak byte needs all eight Frobenius taps: 4,800 packed columns and 38,400 products for 24 independent cuts",
+  "claim": "For any characteristic-two field of size 256 and any XOR-preserving byte bijection P, Octet.optimal implements EthLib's entire permutation by splitting each lane into eight bytes and evaluating chi corrections as sums of eight products with Frobenius conjugates. For n positive independent cuts, lossless storage of the packed word bank is possible iff width is at least 200n. Universal coordinatewise AND of two such banks needs exactly 1600n products when each gate reads one right word at one Frobenius exponent, with arbitrary global left preprocessing and field-linear output mixing. Thus one cut costs 200 words and 1600 products; 24 cost 4800 and 38400.",
+  "novelty": "A one-bit left mask makes the right map a nonzero two-valued projection. Squaring its unique linearized polynomial propagates any missing coefficient around the entire Frobenius cycle. Isolating each right word forces every address and exponent even under cross-cut readout. Interpolation on the eight basis vectors supplies the matching evaluator.",
+  "prior_art": [
+    {
+      "reference": "Keccak-proving #585 and #594",
+      "relationship": "GF(16) row products and a programmable byte bank address different gate and storage models. Here the obstruction is the support of a GF(256) linearized polynomial."
+    }
+  ],
+  "research_direction": "Binary tower packing and nonlinear cost of Keccak witness generation",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the tap coverage argument from the two-valued projection identity and proved it against the pinned bit model. Linearized polynomial interpolation itself is classical."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-octet-frobenius.json",
+    "reproduce": "Check Octet.optimal using the pinned policy 7 full Lean verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted model design, proof development and verification."
+  },
+  "limitations": "Independent banks, not compression of a linked trace. Counts exclude fixed linear operations. No unrestricted circuit bound, specific Binius implementation audit or runtime claim."
+}

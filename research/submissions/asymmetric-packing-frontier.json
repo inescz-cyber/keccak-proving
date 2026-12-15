@@ -1,0 +1,54 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Sharp leading cost of asymmetric binary polynomial packing: k log₂ k even with subpolynomial spare width",
+  "claim": "Pack k independent binary products with two possibly different linear encoders of coefficient widths a,b and linear recovery from one unreduced polynomial product. Write c=a−k (injectivity forces a≥k). For every t≥0, kt+(c+1)(2t+2) ≤ b+max(t−1,0)+(c+1)2^(t+1). In particular, for k = 2^s and a = k, every packing satisfies b ≥ k(s − 2) + s + 3, an explicit k log₂ k − O(k) lower bound. Conversely, for every positive n with (k−1)(n+1)<2^n there exists a packing with a=k and b=(k−1)n+1. The theorem proves the sharp leading constant uniformly: for positive integer r, s≥8r² and 2^s≤k<2^(s+1), some packing at a=k has rb≤(r+1)ks, while every packing with c+1≤2^floor(s/(2r)) satisfies rb≥(r−1)ks. Thus allowing any subpolynomial number of spare left coefficients leaves the optimum right width (1+o(1))k log₂ k. For the 64 parallel χ products of a Keccak lane, restricting one operand to 64 coefficients rules out even a 256-coefficient opposite operand (b ≥ 265). Allowing one spare coefficient (a = 65) still rules out 192 coefficients on the other side (b ≥ 212).",
+  "novelty": "The leading-one converse at a = k already follows from #536. Here a sharper finite bound extends the converse to arbitrary subpolynomial left redundancy, and a matching construction gives the uniform two-sided law b_min = (1 + o(1)) k log₂ k. Filter polynomial relations on the right code by degree and count only the leading coefficient image at each level. Multiplying a relation by a safe multiplier times the Frobenius cover divided by a leading pivot forces the pivot bit to vanish on a common left test space. A kernel condition keeps the products in the left encoder’s image at a dimension cost proportional to the spare width. Summing these incremental rank losses instead of charging the final exceptional set at every shift gives linear additive loss for a = k = 2^s. For existence, greedily choose distinct Frobenius orbits and independent binary linear readings on polynomials of degree below k. A residual polynomial times the previous minimal polynomials certifies a usable point by root count. Cofactors encode the right operand; the decoder removes their nonzero local scales without increasing input width.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving #536, asymmetric-rmfe-width (Lord-Bogdanoff)",
+      "relationship": "#536 introduces the shift/common-multiple obstruction at a = k. Its full parameterized bound already implies a leading-one asymptotic converse at zero redundancy: taking t near log₂ k − 2 log₂ log₂ k makes its per-shift loss t·2^(t+1) + t only O(k / log k). Although its selected statement includes a mixing hypothesis, its internal widthBounds proof does not use it. Our filtered bound sharpens the finite estimates (b ≥ 265 at k = a = 64; b ≥ 212 at k = 64, a = 65) and extends the converse to arbitrary nonzero subpolynomial left redundancy. The matching asymptotic existence construction yields the uniform two-sided law b_min = (1 + o(1)) k log₂ k."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving #534, coefficient-systematic operand (Lord-Bogdanoff)",
+      "relationship": "Fixes the consecutive monomial basis and obtains a quadratic obstruction. Here even at width k the left basis is free, and the construction selects it via independent local readings."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving #59, #357, #731 and #741; leanEthereum/leanVM #721",
+      "relationship": "Shared-encoder width bounds, projective-place counts and finite shared-encoder constructions address the balanced problem. This result prices separate input widths; it does not improve d*(64) or require a common encoding."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving #772, #742 and #743",
+      "relationship": "Those charge a quotient or field multiplication. Extension points here are only a proof device for constructing linear maps; multiplication is ordinary binary polynomial convolution, with no quotient-size hypothesis."
+    }
+  ],
+  "research_direction": "Asymmetric binary RMFE width frontier for parallel Keccak chi channels",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/536",
+        "title": "A mixing minimum-width binary operand forces superlinear RMFE width on the other",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "The starting question and shift/common-multiple obstruction. The filtered leading-image proof, redundant-image guard, matching greedy orbit construction and uniform squeeze are developed here. No proof source or bundle is imported.",
+        "priority_evidence": "Public PR #536, head d4e85df2b7d32bd69c315305f63ba901a1586752."
+      }
+    ],
+    "discovery_basis": "Compared the track brief, research submissions and public PR titles for asymmetric, systematic, field, quotient and balanced packings, then examined the claim of #534 and the statement and proof of #536. The distinction is a two-sided sharp asymptotic law robust to nonzero left redundancy. This is not a claim of global literature priority."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/asymmetric-packing-frontier.json",
+    "reproduce": "pnp check research/submissions/asymmetric-packing-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Developed and formalized the filtered relation bound, safe multiplier argument, independent-orbit construction and uniform two-sided theorem with AI assistance."
+  },
+  "limitations": "Sharp in the leading term, not an exact finite optimum or a determination of the lower-order terms. The proof uses unrestricted binary linear maps, not nonlinear decoding. Existence is not an optimized table generator. No claim of a balanced packing improvement, deployed prover speedup, or full Keccak circuit lower bound."
+}

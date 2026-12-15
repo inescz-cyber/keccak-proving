@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact coordinate guess-and-determine linearization budget for one Keccak-f[1600] round: 1,537 guessed bits, 63 can stay free (formal)",
+  "claim": "For one Keccak-f[1600] round, call two input coordinates adjacent when they occur together in a quadratic monomial of some theta-chi output bit (equivalently, some output bit has nonzero second finite difference in those two directions; rho/pi only permute output bits and iota only adds constants, so this is the full-round quadratic monomial graph). A set of unguessed coordinates linearizes the round exactly when it is independent in this graph, i.e. every output bit has vanishing second finite differences in all unguessed direction pairs and is therefore affine once the guessed coordinates are fixed. The largest independent set has exactly 63 coordinates: any two distinct positions in one z-slice are adjacent, so at most one unguessed position per slice, and occupying all 64 slices would force the x-coordinate to step by one on every consecutive slice, inconsistent around the 64-cycle modulo 5; the 63 positions (n,0,n) for n<63 attain the bound. Hence a coordinate guess set linearizing one full round needs at least 1537 guessed bits, and 1537 suffice. Coordinate guessing is therefore far more expensive than the 960 affine guesses that linearize a bare chi layer: theta mixing destroys the per-row vertex-cover structure.",
+  "novelty": "Credited track work prices affine guessing for a bare chi layer at exactly 960 and explicitly leaves theta/rho/pi/iota composition unpriced; open work prices coordinate guessing for a bare chi layer at 960 by per-row vertex covers. Neither prices coordinate guessing after theta mixing. Here the monomial graph of the full round is analyzed directly: same-slice positions form cliques, consecutive slices interact unless x steps by one, and the 64-versus-5 cycle mismatch caps unguessed coordinates at 63, giving the exact 1537 coordinate budget and separating coordinate guessing from affine guessing for a full round.",
+  "prior_art": [
+    {
+      "reference": "Credited research keccak-affine-guessing-chi-linearization-exact-960",
+      "relationship": "Affine guesses linearize a bare chi layer at 960; theta/rho/pi/iota composition is explicitly not priced there. This record prices coordinate guesses for the composed round."
+    },
+    {
+      "reference": "Open track PR #999: guess-and-determine linearization budget for one Keccak chi layer, 960 guessed bits",
+      "relationship": "Coordinate guessing without theta mixing, by per-row vertex covers. Theta mixing changes the monomial graph and the exact budget to 1537."
+    },
+    {
+      "reference": "Open track PR #1093: quadratic independence of the theta-chi layer",
+      "relationship": "Linear independence of the 1600 quadratic parts; the monomial graph's independent sets and guessing budget are not classified there."
+    },
+    {
+      "reference": "Credited research keccak-theta-order-192-frontier",
+      "relationship": "Period of theta alone; guessing/linearization of the composed round is not treated there."
+    }
+  ],
+  "research_direction": "Guess-and-determine linearization and monomial-graph structure of Keccak rounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Monomial-graph analysis: theta-bit supports are centre plus left column at the same z plus right column at z-1, so adjacent positions differ in z by at most one and the diagonal (dx,dz)=(1,1) never occurs, while any two distinct same-slice positions are adjacent by explicit output choice over the five dx cases. Hence an unguessed set has at most one position per z-slice and cannot occupy all 64 slices (x would step by one around a 64-cycle modulo 5), capping it at 63, attained by (n,0,n) for n<63. Double collision check 2026-12-14: 380 open PR titles contain no theta-chi/full-round coordinate-guessing or 1537 title (nearest open #999 coordinate chi guessing, #1093 theta-chi quadratic independence); credited research tree (390 submissions) has affine chi guessing 960 with theta composition explicitly unpriced and no coordinate round-guessing slug; slug absent from research. Local Lean 4.36.0 --trust=0 compile clean, namespace-first artifact with no import lines, axioms propext/Classical.choice/Quot.sound."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-round-coordinate-guessing-linearization-1537.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-round-coordinate-guessing-linearization-1537.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. Neighbouring results are cited in prior art and no dependency is reused."
+  },
+  "limitations": "Coordinate guesses only, for one round: adaptive guessing, affine guess forms (which can exploit theta-bit forms), multi-round guessing, and the subsequent linear solve are not priced. The formal statement is over the theta-chi output bits; rho/pi permute output bits and iota adds constants, which do not change quadratic monomials or second finite differences."
+}

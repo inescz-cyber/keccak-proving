@@ -1,0 +1,32 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Keccak chi in 2-, 4- and 8-bit chunks: exact 19,200, 9,600 and 4,800 query floors and invertible optimal readout",
+  "claim": "For 24 independently supplied EthLib chi inputs and c in {2,4,8}, q reads of w <= c Boolean output columns from a shared two-operand c-bit correction table with wire addresses and affine XOR readout exist iff q*w >= 38400. Even arbitrary joint response functions require this budget and an onto linear response decoder. At q = 38400/c all c columns are necessary and the decoder is bijective. Contiguous chunks give a fold equal to EthLib Keccak-f[1600] for every initial state.",
+  "novelty": "The lower bound permits global mixing between cuts and free affine input terms. Mixed differences force each unit output vector into the decoder image. Conversely an embedding routes all sites into arbitrary rectangular budgets, including partially used queries. The same table implements the actual permutation.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #579, #587 and #592",
+      "relationship": "Related five-input layouts, correction tables and SIMD witnesses. Here the resources are paired chunk queries and exposed Boolean columns, with a tight decoder condition."
+    }
+  ],
+  "research_direction": "Decomposed lookup budgets for Keccak-f[1600]",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived by polarizing the pinned chi formula and routing its adjacent pairs. Comparison limited to the supplied track digest, not an exhaustive priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi-chunk-query-frontier.json",
+    "reproduce": "Check ChunkBank.frontier with the pinned Policy v7 Lean 4.36 verifier."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted model design, proof development and verification.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "The lower bound is for independent chi cuts, not reachable traces alone or nonlinear decoders. Counts exclude address wires and do not price a commitment protocol."
+}

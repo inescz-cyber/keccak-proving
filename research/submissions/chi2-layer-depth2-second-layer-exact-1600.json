@@ -1,0 +1,40 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Full 320-row second chi iterate at depth two: exactly 1,600 second-layer AND gates, cross-row sharing cannot help",
+  "claim": "In the affine-operand XOR-AND model (first-layer gates are ANDs of two affine forms in the 1,600 input bits; second-layer gates are ANDs of two affine combinations of inputs and first-layer values; outputs are affine combinations of inputs and all gate values; XOR, NOT, constants and fanout free), every depth-two circuit computing chi composed with chi on all 320 rows of the Keccak chi layer needs at least 1,600 second-layer AND gates, for every first-layer gate set however shared across rows, and 1,600 second-layer gates suffice. The obstruction is the third mixed difference: it vanishes on affine forms and first-layer gates, and the 1,600 cubic ANF coefficients of the layer (one cubic monomial per output bit) form an identity matrix, so the second-layer coefficient vectors of the 1,600 outputs must span a 1,600-dimensional space.",
+  "novelty": "The credited one-row depth-two result for the second chi iterate (three first-layer and five second-layer gates per row) states as a limitation that cross-row sharing for the full 320-row layer is not proved, suggesting 960 + 1,600 if a transversal argument transfers. This bundle settles the second-layer half exactly and unconditionally: no sharing of first-layer gates across rows, and no mixing of rows inside second-layer operands, can bring the second layer below 1,600, because each output carries a private cubic monomial and third differences kill everything except second-layer terms. The open fused double-chi result prices degree-three gates and explicitly does not price multiplicative depth or AND straight-line programs. Searches on 2026-12-13 for second-layer chi, chi^2 layer, double chi layer, depth-two chi layer and cross-row chi across open, closed and merged PRs found only the credited one-row result and the open cubic-gate item.",
+  "prior_art": [
+    {
+      "reference": "Accepted track contribution: exact depth-two AND frontier of the second Keccak chi iterate, three first-layer and five second-layer gates, eight total (one five-bit row)",
+      "relationship": "Proves the per-row frontier and states cross-row sharing for the full 320-row chi^2 layer at depth two is not proved; this bundle proves the full-layer second-layer optimum is exactly 1,600 for arbitrary shared first-layer gates, via third-difference cubic-coefficient independence across all rows."
+    },
+    {
+      "reference": "Open track PR: exact cubic-gate complexity of the fused double-chi Keccak layer, 1,600 degree-three gates",
+      "relationship": "Prices degree-three gates for the fused layer and explicitly does not price multiplicative depth or AND straight-line programs; this bundle prices the depth-two AND second layer instead."
+    },
+    {
+      "reference": "FIPS 202, Keccak-f[1600] chi step",
+      "relationship": "Defines the chi row map whose second iterate on 320 rows is priced here."
+    }
+  ],
+  "research_direction": "Exact multiplicative-depth budgets for Keccak chi iterates at layer scale",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Read the stated cross-row-sharing limitation of the credited one-row chi^2 depth-two result; computed the cubic ANF monomial of each of the five chi^2 output positions (exactly one per output, five distinct triples per row) and observed the third mixed difference isolates it while vanishing on affine and first-layer terms, giving a rank/dependence obstruction of 1,600 across rows. Compared against open and credited track titles on 2026-12-13."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/chi2-layer-depth2-second-layer-exact-1600.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/chi2-layer-depth2-second-layer-exact-1600.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. The depth-two affine-operand model follows the credited one-row chi^2 result cited in prior art; the full-layer third-difference obstruction and construction are new."
+  },
+  "limitations": "Depth exactly two and the second chi iterate on the chi layer only; theta/rho/pi/iota composition and unrestricted-depth AND cost are not priced. The construction attaining 1,600 second-layer gates uses 8,000 first-layer coordinate-product gates and does not optimize the first layer: whether 960 first-layer gates (three per row) can be achieved simultaneously with 1,600 second-layer gates under cross-row sharing remains open. The chi row map is transcribed from FIPS 202 rather than imported from EthLib."
+}

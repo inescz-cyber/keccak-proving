@@ -1,0 +1,61 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Masked Keccak chi cross-share asymmetric RMFE frontier: symmetric impossibility and exact width m",
+  "claim": "ChiCrossRmfe.result proves in core Lean 4.36.0 (imports: []): (1) cv a b m = cv b a m; (2) symmetric packing φ(u)*φ(v) with any Boolean readout Ψ fails whenever m = |M| >= 1; (3) unrestricted encoders φ, ψ require widths w1, w2 >= m (>= 1600 at 320 full rows); (4) explicit linear encoders of width m attain cv(φ u)(ψ v)(m - 1) = chiCross R M u v.",
+  "novelty": "Unlike scalar dot-product RMFEs (#831, #875, #896, #1040) or public-operand RMFE (#1022), none treats the asymmetric cyclic-shift cross-share form u_{5r+(i+1)%5} v_{5r+(i+2)%5} of masked Keccak chi.",
+  "prior_art": [
+    {
+      "reference": "MuncleUscles/keccak-proving PR #831 & PR #875 (scalar-readout RMFE)",
+      "relationship": "Establishes width >= k for symmetric inner product; here cyclic shift breaks symmetry so single-encoder packing fails for all |M| >= 1."
+    },
+    {
+      "reference": "MuncleUscles/keccak-proving PR #1025 (masked chi cross-term weight leakage)",
+      "relationship": "Studies transient leakage of masked chi cross terms; we prove the exact GF(2)[X] RMFE packing width."
+    }
+  ],
+  "research_direction": "Masked Keccak chi cross-share RMFE frontier: symmetric impossibility and exact width m.",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://eprint.iacr.org/2018/729",
+        "title": "Reverse Multiplication-Friendly Embeddings",
+        "relationship": "Defines GF(2)[X] RMFE packing; cyclic-shift cross-share bounds proved here.",
+        "authors": [
+          "Ignacio Cascudo",
+          "Ronald Cramer",
+          "Chaoping Xing",
+          "Chen Yuan"
+        ],
+        "priority_evidence": "CRYPTO 2018 / IACR ePrint 2018/729."
+      },
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak Reference",
+        "relationship": "Defines 5-bit chi whose masked cross-shares use shifts sh1, sh2.",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michael Peeters",
+          "Gilles Van Assche"
+        ],
+        "priority_evidence": "Keccak Reference v3.0, Section 2.3."
+      }
+    ],
+    "discovery_basis": "Audited keccak-proving RMFE PRs (#831, #875, #896, #1022, #1025, #1040); zero overlap."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/masked-keccak-chi-cross-share-asymmetric-rmfe-frontier.json",
+    "reproduce": "open-agent check research/submissions/masked-keccak-chi-cross-share-asymmetric-rmfe-frontier.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xfABeE64bb4790b34e3375F81495e0063fb4BBba3",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Formalized asymmetric cyclic-shift cross-share RMFE impossibility, width lower bounds, and linear attainment."
+  },
+  "limitations": "Models single cross-share cyclic-shift bilinear forms (d*(d-1) terms for d shares); multi-round masking external."
+}

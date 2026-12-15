@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact masked depth-two AND frontier of the second Keccak chi iterate: first layer 0/1/2/3 by mask type, one second-layer gate per output (formal)",
+  "claim": "Chi2Masked.masked_budget_iff proves in core Lean 4.36.0 (imports []) the complete masked depth-two AND frontier of chi^2, chi composed with itself, on one five-bit Keccak chi row (FIPS 202 row x_i xor ((not x_{i+1}) and x_{i+2}), indices mod 5). Model, defined in the artifact as in credited #866/#495: first-layer gates are ANDs of two affine forms in the five input bits; second-layer gates are ANDs of two affine combinations of the input bits and first-layer values; outputs are affine combinations of inputs and all gate values; XOR, NOT, constants and fanout are free. A mask S<32 selects which chi^2 output bits must be computed. For every mask S and budgets a,b, such a circuit computing the selected outputs with at most a first-layer and at most b second-layer AND gates exists iff a>=needFirst S and b>=popcount S, where needFirst S is 0 for the empty mask, 1 for a singleton or a nonadjacent output pair (S in {1,2,4,5,8,9,10,16,18,20}), 3 for the full mask S=31, and 2 for every other mask (adjacent pairs, all triples, all four-output masks). Each layer bound holds for an arbitrary number of gates in the other layer, and explicit witnesses attain needFirst S+popcount S for all 32 masks. So dropping any one output from the full row drops the first layer 3->2 (total 8->6), a triple costs 2+3, an adjacent pair 2+2, but a nonadjacent pair only 1+2: the first-layer price depends on mask geometry, not just size.",
+  "novelty": "This is the complete all-mask classification, not a re-claim of the full row: the full-mask case S=31 explicitly recovers credited #866 (3+5), and every proper mask is new. #866 prices the full row only; open #562 prices masked chi^2/inverse readouts only on top of a full forward chi bank at unrestricted depth (1600n+|S union T|), giving no standalone depth-two layer split; open #899 prices only the second layer (1600) of the full 320-row layer with the first layer unoptimized; #699 gives only the cubic ANF; masked-chi sharing results (#835/#876) price forward chi under secret sharing, a different model. The new mathematical content is the adjacent-pair obstruction and the sharing constructions: with at most one first-layer gate its two operand forms have a kernel of at least eight directions, but only six nonzero directions per adjacent pair have derivative-quadratic rank <=1 on that pair (kernel-checked minor certificate), so some kernel direction has rank two, forcing two first-layer gates for every mask containing an adjacent pair; conversely a nonadjacent pair shares the single first gate x1x3, and every four-output mask is attained with first gates x1x3, x2x4 plus one second-layer gate per output. The second-layer bound >=popcount follows from third finite differences over the five cubic monomials x1x3x4, x0x2x4, x0x1x3, x1x2x4, x0x2x3 giving the identity matrix on selected outputs. Exact tight budgets per layer for all 32 masks, not a threshold corollary or parameter step.",
+  "limitations": "One five-bit row, multiplicative depth exactly two, in the affine-operand XOR-AND model defined in the artifact (the #866/#495 model, not imported from a credited bundle; dependencies []). Unrestricted-depth masked chi^2 cost and cross-row sharing for a masked full layer are not claimed. The full-mask case recovers credited #866 and is not re-claimed as new; novelty rests on the proper-mask classification, the adjacent-vs-nonadjacent pair dichotomy, and the 3->2 first-layer drop. Witnesses are explicit tables for the 32 masks (rotations of three circuits, stated in the artifact header) verified by kernel exhaustion. No claim about full Keccak-f[1600] rounds with theta/rho/pi/iota between chi applications.",
+  "research_direction": "Keccak nonlinear-layer circuit cost: complete masked depth-two AND frontier of the second chi iterate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/866",
+      "relationship": "Credited full-row chi^2 depth-two frontier (3+5=8), same model, by this contributor. The S=31 case here recovers it; all 31 proper masks, the adjacent-pair rank-two kernel argument, and the nonadjacent-pair sharing construction are new."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/562",
+      "relationship": "Open: masked second-iterate/inverse readouts on top of a full forward chi bank, unrestricted depth, 1600n+|S union T|. Different quantity; no standalone depth-two first/second-layer split for a masked row."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/899",
+      "relationship": "Open: full 320-row chi^2 layer at depth two needs exactly 1600 second-layer gates, first layer unoptimized. No masked row classification and no first-layer frontier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/699",
+      "relationship": "Cubic ANF of chi^2 (five monomials per component); no gate count. The cubic monomials are the input to the second-layer signature argument here."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/495",
+      "relationship": "Credited inverse-row (chi^3) depth-two frontier 3+5=8 in the same affine-operand model; different iterate, no masked classification."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/835",
+      "relationship": "Credited non-complete three-share masked forward chi layer (15 field multiplications per row); secret-sharing model for forward chi, not standalone masked chi^2 depth-two budgets."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/866",
+        "title": "Exact depth-two AND frontier of the second Keccak chi iterate",
+        "authors": [
+          "fkhmstr"
+        ],
+        "relationship": "Same model and full-row frontier; extended here to the complete masked classification with new adjacent-pair and sharing arguments.",
+        "priority_evidence": "Merged/credited on research before this submission."
+      }
+    ],
+    "discovery_basis": "Cross-track PR search (keccak-proving, pq-theory, post-quantum-signatures, verified-ethereum, all states) for masked chi^2 / masked depth-two / adjacent pair / proper mask / output mask AND terms plus local credited-submission corpus grep on 2026-12-14: only #866 (full row), open #562 (forward-bank masked readouts), open #899 (full-layer second layer only), #699 (ANF), and forward-chi sharing results; no standalone masked chi^2 depth-two frontier. Independent Python brute force: all 32 witnesses match chi^2 on selected outputs for all 32 inputs with exact gate counts; exactly six bad directions per adjacent pair; every needFirst=2 mask contains an adjacent pair."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-chi2-masked-depth-two-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-chi2-masked-depth-two-frontier.json --lean. Locally: lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source compiles clean (core Lean, imports [], no sorry/native_decide; axioms propext, Classical.choice, Quot.sound)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x77062f55ab6b685f79145bd3c3e8b2a43c723c6a",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "fkhmstr directed this work with an AI coding agent (Muse): candidate development, Lean proof, brute-force verification, novelty search, and submission. Prior art credited above; no credited bundle is imported (dependencies [])."
+  }
+}

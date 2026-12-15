@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact 7,656-bit shared register bank and sharp per-register fanout for 24 Keccak diffusion layers",
+  "claim": "Each of five decoders keeps its own y row across 24 arbitrary input states. One shared binary register bank must let them produce every theta output before fixed rho-pi routing. Exactly 7,656 bits suffice instead of the 7,680 raw column parities, even allowing nonlinear joint encoding and decoding. At minimum width every register can affect at least two distinct output sites in EACH decoder with its local row zero. A single construction attains exactly two everywhere. Its round fold through rho, pi, chi and iota equals EthLib keccakF on every lane state.",
+  "novelty": "Normalize the column parities against one anchor per round. The paired accesses differ by the cyclic step (2,-1) on the 5 by 64 torus. Connectivity gives injectivity; equal endpoint populations rule out singleton changes. With any one row blank the other rows can still realize the full codebook. At saturation the encoder on that family is onto, forcing even nonlinear decoders to inherit the distance obstruction.",
+  "prior_art": [
+    {
+      "reference": "Keccak proving #575",
+      "relationship": "Counts third-layer XOR gates at fixed depth. Here the resource is a shared register cut with local side information and unrestricted computing depth."
+    },
+    {
+      "reference": "Keccak proving #576",
+      "relationship": "Studies inverse theta depth and single-output cost, not simultaneous forward row decoding."
+    }
+  ],
+  "research_direction": "Keccak diffusion register pressure and wiring",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived from the pinned EthLib bit equations and a cycle code argument. Checked the supplied track digest for overlap, not an exhaustive literature search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-row-bus.json",
+    "reproduce": "Replay RowBus.optimum with the pinned formal verifier for keccak-proving."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "Designed the encoding and proved both sharp bounds and the permutation bridge.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Independent layer inputs, not solely reachable traces. Counts shared bits, not sequential peak memory or gates. Fanout means functional sensitivity."
+}

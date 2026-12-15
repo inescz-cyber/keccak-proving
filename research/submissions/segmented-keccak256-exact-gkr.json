@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact adaptive GKR soundness for every segmentation of EthLib pad10*1 Keccak-256 over KoalaBear⁵",
+  "claim": "For any byte message and any ordered partition of its EthLib padded stream into n segments of at most L blocks, choose w with 3200n ≤ 2^w. Over a field of characteristic 2130706433 and order q = 2130706433^5, the proof constructs a signed quadratic circuit of D = 144L layers on 3200n wires evaluating all segments in parallel on arbitrary starting states. It covers every faithful such circuit and every ordering of the wires.\n\nBefore sampling, the prover supplies cut states T starting at zero; the claimed digest must be the first 32 bytes squeezed from the final state. The verifier samples one dense mask, checks one weighted claim by w quadratic folds and one affine handoff per layer, and compares only with the encoded segment inputs at the end. Provers may depend on the entire mask and challenge history. Consistent cuts exist, admit zero rejections and imply the executable EthLib keccak256 digest. For every inconsistent trace, hence for any wrong digest passing the outer format checks, the minimum rejection fraction is exactly (1−1/q)·((1−2/q)^w·(1−1/q))^D. The minimum is attained. False acceptance is strictly below 2^−128 when 1+(2w+1)D ≤ 129056130. The statement uses integer tape counts.",
+  "novelty": "A single theorem interpolates between checking the whole sponge serially and checking every block in parallel. It does not assume a correct permutation, a reference transcript or a per-layer soundness bound. In particular a broken cut is an error in a compiled output vector on the very inputs used in the terminal check. All cut errors therefore incur one initial mask factor, not a union bound or a second game. Even with one segment per block the number of scalar fold rounds grows only logarithmically in the block count at minimal w.\n\nThe two-plane circuit fits 3200 wires per segment by overlapping column-pair products with the two leftover theta factors. It fuses public absorb signs into the first layer, uses idle layers for short segments and performs 24 rounds per active block. A direct minimization over history-dependent messages proves the sharp survival product, including zero-discrepancy continuations. No predecessor table is sent at layer boundaries.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/487",
+      "relationship": "Source of the quadratic fold and asymmetric one-opening move for L+AB. Its Keccak theorem needs characteristic two and a single affine claim. Here the actual verifier is optimized directly by backward induction over arbitrary-size padded tables, including honest plays and a batch mask."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/201",
+      "relationship": "Signed Keccak over odd characteristic and a multilayer budget; not this verifier. We implement all six quadratic stages of each round including absorb at round zero and prove exact adaptive soundness without a per-layer error assumption."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/761",
+      "relationship": "Signed one-permutation verifier with a full predecessor table in each layer. Here only two scalars per quadratic and one per handoff are used after the cuts and mask."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/768",
+      "relationship": "Exact dense-mask discrepancy game for fixed sponge links assuming exact permutations. We use the dense-mask principle but prove all permutations inside the same game, with no exact-permutation oracle."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/739",
+      "relationship": "Shared challenge for padded boundaries with exact permutation calls. Our check instead batches the outputs of compiled segments and ends at their input opening."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/737",
+      "relationship": "Conditional discrepancy-chain budget for the padded sponge. Here causal prover messages, folds, terminal comparison and the matching optimum are derived from a concrete verifier."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/364",
+      "relationship": "Packed characteristic-two Annex C composition for a permutation. The present protocol is unpacked, in odd characteristic, and includes arbitrary cuts of an executable byte hash."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/95",
+      "relationship": "Open proposal for batched single permutations over KoalaBear extensions. Our batch consists of variable-length segments of one hash; its links, idle steps, output binding and attained rejection product are part of the theorem."
+    }
+  ],
+  "research_direction": "Cost and interactive soundness of Keccak-specific GKR reductions for padded Ethereum byte hashes.",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/487",
+        "title": "An attained exact adaptive soundness error for an unpacked Keccak-f[1600] GKR verifier over every round count",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Source of the quadratic fold and asymmetric one-opening move for L+AB. Its Keccak theorem needs characteristic two and a single affine claim. Here the actual verifier is optimized directly by backward induction over arbitrary-size padded tables, including honest plays and a batch mask.",
+        "priority_evidence": "Merged PR #487, present on research at 23e90148e836195663fc281d972bd8433d776fd2."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/201",
+        "title": "Exact +-1 bipolar Keccak-f[1600] arithmetization over KoalaBear^5 with 120-layer adaptive GKR soundness",
+        "authors": [
+          "hrishikeshio"
+        ],
+        "relationship": "Signed Keccak over odd characteristic and a multilayer budget; not this verifier. We implement all six quadratic stages of each round including absorb at round zero and prove exact adaptive soundness without a per-layer error assumption.",
+        "priority_evidence": "Merged PR #201, present on research at 23e90148e836195663fc281d972bd8433d776fd2."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/768",
+        "title": "Exact adaptive error for a dense quadratic GKR check of every padded Keccak-256 sponge link",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Exact dense-mask discrepancy game for fixed sponge links assuming exact permutations. We use the dense-mask principle but prove all permutations inside the same game, with no exact-permutation oracle.",
+        "priority_evidence": "Merged PR #768, present on research at 23e90148e836195663fc281d972bd8433d776fd2."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/761",
+        "title": "Signed Keccak-f[1600] over KoalaBear^5: sharp 48-challenge error for a full-table sumcheck reduction",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Signed one-permutation verifier with a full predecessor table in each layer. Here only two scalars per quadratic and one per handoff are used after the cuts and mask.",
+        "priority_evidence": "Merged PR #761, present on research at 23e90148e836195663fc281d972bd8433d776fd2."
+      }
+    ],
+    "discovery_basis": "Adapted the one-opening verifier idea to signed segment circuits with arbitrary boundaries. Proved the circuit, tape minimization, dense batching, prefix invariant and numeric security bound locally against Mathlib and EthLib. No prior proof bundle is imported."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/segmented-keccak256-exact-gkr.json",
+    "reproduce": "pnp check research/submissions/segmented-keccak256-exact-gkr.json --lean"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "Designed the segmented reduction and formalized the circuit and exact soundness proof with AI assistance."
+  },
+  "limitations": "Interactive public coins; this is not the packed leanVM Annex C transcript, a Fiat–Shamir or PCS proof, or a zero-knowledge claim. The cut states are public and fixed before the uniform mask of 3200n field elements. The verifier handles dense affine forms; the theorem gives no fast wiring evaluation or runtime claim. The exact optimum is for each fixed trace and faithful circuit, not a lower bound on all protocols. The digest comparison is deterministic: a trace claims its final squeeze. The field is specified by order and characteristic, not a software representation. The partition and width bounds are parameters; the 128-bit guarantee uses the stated budget."
+}

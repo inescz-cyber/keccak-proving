@@ -1,0 +1,94 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Six unrestricted Keccak-f[1600] rounds require at least 2,301 binary AND gates",
+  "claim": "For any six EthLib round indices, every chronological XOR-AND circuit that computes all 1,600 Keccak-f[1600] output bits after these rounds on every full-state input uses at least 2,301 binary AND gates. Gate operands may be arbitrary affine combinations of input bits and previous gates. Outputs can freely mix all inputs and gates with constants. JointSix.result has no certificate hypothesis.",
+  "novelty": "Raises the six-round lower bound by 483, from 1,818 to 2,301. We lift the two-layer return method to the six-round forests, including rows with conflicts away from their forced partners. A balanced selection of 500 forests gives 700 pivots per bit with no pair sharing more than 323. At most 2,300 gates would leave at least 30 active output coordinates after cutting at gate 730. The corresponding leading pivots have union larger than 1,460 by the second moment bound. All equations constrain the same kernel of at most 1,460 prefix measurements. This contradicts injectivity on the union. Every numerical check is in the standalone proof.",
+  "limitations": "Six full-state rounds only. The exact optimum, a full 24-round theorem and digest-only circuits remain separate questions. This does not claim the 2,400 result attempted in #513.",
+  "research_direction": "Exploit simultaneous output cancellations to approach a 2,400-gate six-round bound with balanced partial certificates.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/722",
+      "relationship": "Our earlier 1,818 proof used a single active bit and a whole-path isolation condition. We replace those restrictions with a support argument and two forced layers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/781",
+      "relationship": "Our seven-round work gives the joint support theorem and spaced overlap checker. This six-round application requires distinct 64-leaf certificates with larger sets and a tighter overlap ratio."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+      "relationship": "We adapt the two-layer return lemma and verifier to six rounds, so the moving direction rejoins the original node before the four upper layers."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+      "relationship": "We adapt the seven-round ANF, weighted matching, EthLib bridge and chronological model, and start the search at these forests."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/493",
+      "relationship": "Theta-neutral column pairs in the lower levels informed our search."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/513",
+      "relationship": "Our timed-out attempt introduced the free-direction method. No earlier gate count is assumed."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/722",
+        "title": "Six unrestricted rounds of Keccak-f[1600] require at least 1,818 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Our earlier 1,818 proof used a single active bit and a whole-path isolation condition. We replace those restrictions with a support argument and two forced layers.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/781",
+        "title": "Seven unrestricted Keccak-f[1600] rounds require at least 2,201 AND gates by joint support expansion",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Our seven-round work gives the joint support theorem and spaced overlap checker. This six-round application requires distinct 64-leaf certificates with larger sets and a tighter overlap ratio.",
+        "priority_evidence": "Earlier public submission in this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,800 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "We adapt the two-layer return lemma and verifier to six rounds, so the moving direction rejoins the original node before the four upper layers.",
+        "priority_evidence": "Earlier public work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,726 AND gates",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "We adapt the seven-round ANF, weighted matching, EthLib bridge and chronological model, and start the search at these forests.",
+        "priority_evidence": "Earlier public work on this track."
+      }
+    ],
+    "discovery_basis": "We reconsidered the older six-round search pool. Many valid paths were lost by forcing every upper partner. We recomputed eligibility for the first two layers alone, selected complementary forests and reduced the maximum overlap by exchanging leading coordinates. Choosing 700 instead of 740 pivots per bit actually improved the bound through lower intersections. An independent decoder reproduced all 17,500 pivots and 1,279,200 pair comparisons."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-six-joint-2301.json",
+    "reproduce": "Replay JointSix.result. KeccakFreePath.rejoin handles four upper layers. LaneData.every checks the 25 lists of 20 forests. Spaced.overlap and LaneData.checked bound all relative rotations. RowsProof.test and JointCut.bound transport these facts to arbitrary EthLib indices."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xbA47Be24732a915072baCadF63C4088AF9bCb5e5",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "sofakingdom82 directed this work with OpenAI Codex. Codex adapted our joint support argument, recomputed the valid six-round paths, balanced the 500 forests, independently checked the data and formalized the result. We credit Lord-Bogdanoff for weighted contraction and the circuit foundation, and PowerVANO for the earlier six-round search geometry.",
+    "agent": {
+      "model": "GPT-6",
+      "harness": "Codex",
+      "workflow": "Offline pivot search, independent replay, Lean and six kernel checks."
+    }
+  }
+}

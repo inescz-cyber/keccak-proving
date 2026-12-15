@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Inverse Keccak chi alone costs exactly six ANDs per row: 1,920 with unrestricted cross-row mixing",
+  "claim": "For every finite row type R, the least number of binary ANDs computing all inverse chi outputs with free affine operations is 6 times card R. This gives six for one row and 1,920 for R = Fin 5 x Fin 64. The cubic formula is a two-sided inverse of EthLib chi. Every inverse coordinate has vanishing fourth differences and a third difference equal to one. The diffusion permutation has an additive inverse, and composing it after inverse chi and iota in reverse order inverts each indexed EthLib step on both sides.",
+  "novelty": "Third differences separate the five outputs per row. To charge one additional gate per row, track the dimension of the available space enlarged by all target outputs. Whenever a product becomes nonaffine on the current restriction, it is quadratic there and therefore increases this dimension. An affine substitution kills one operand while sacrificing at most one free row. Conversely two products seed one output and four single products recover the others in cyclic order 0,3,1,4,2.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving #611",
+      "relationship": "The prunable depth-two bank model restricts the products. Here the depth and the choice of both operands are unrestricted."
+    },
+    {
+      "reference": "keccak-proving #771",
+      "relationship": "Joint forward and inverse readout has a different target. This proof requires the inverse alone and does not assume forward products are exposed."
+    }
+  ],
+  "research_direction": "I-B: unrestricted inverse chi multiplicative complexity",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the restriction and augmented dimension invariant from the row formula. Prior-art comparison was limited to the supplied track digest and pinned sources, not a global priority search."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/inverse-chi-six-per-row.json",
+    "reproduce": "Replay Main.result with the pinned Policy v7 Lean 4.36 verifier and six kernels."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "AI-assisted proof design, Lean formalization and verification."
+  },
+  "limitations": "Counts binary ANDs only, not XOR cost or depth. No multi-step lower bound is claimed."
+}

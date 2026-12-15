@@ -1,0 +1,44 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Exact second-derivative census of one full Keccak-f[1600] round: every state attained, exactly 154^320 vanishing direction pairs (formal)",
+  "claim": "For one full Keccak-f[1600] round (theta, rho, pi, chi, iota with arbitrary round constant c), the second finite derivative in directions a, b is the constant bilinear defect bilin (lin a) (lin b), where lin is the theta-rho-pi linear part and bilin A B is the state with bit A[x+1][y][z]*B[x+2][y][z] + B[x+1][y][z]*A[x+2][y][z] at lane (x,y), bit z. Two exact census facts hold for this defect. First, it is surjective: every one of the 2^1600 states occurs as the second derivative of the round for some ordered pair of directions. Second, exactly 154^320 ordered direction pairs (a, b) have vanishing second derivative. The mechanism is that lin is a bijection (theta is injective by a Frobenius argument on the column-parity map, whose 64th iterate is a three-term shift sum; rho-pi is a bit permutation with explicit inverse), so direction pairs are counted row by row: on each of the 320 chi rows (y, z), the defect vanishes iff A[x+1]B[x+2] = A[x+2]B[x+1] for all x, which holds for exactly 154 of the 1024 row pairs, and every row pattern is attained. Hence vanishing second derivatives are neither rare nor generic: their count is 154^320 out of 2^3200 direction pairs, while the image is nevertheless everything.",
+  "novelty": "Track work gives the second derivative of a single chi row (60 vanishing nonzero distinct direction pairs per row, stated limitation: one chi row only, no theta/rho/pi or full-round claim) and the integral threshold of a full round (second derivative constant, third derivative zero, sharpness witness), but neither counts the vanishing direction pairs of a full round nor determines the image of its second derivative. This submission closes exactly that census gap for the full theta-rho-pi-chi-iota round: surjectivity onto all states and the exact count 154^320, via bijectivity of the theta-rho-pi linear part and the 154-per-row census. It is a different family from affine-approximation, coordinate-guessing, parity-zero trail and Walsh-spectrum items: a higher-order differential census of the full round.",
+  "prior_art": [
+    {
+      "reference": "Open track PR #1063: exact Keccak chi derivative frontier (one row, 60 vanishing pairs)",
+      "relationship": "Single chi row only, with the stated limitation that no theta/rho/pi or full-round claim is made; the full-round vanishing census 154^320 and surjectivity are not stated there."
+    },
+    {
+      "reference": "Open track PR #778: exact integral threshold of a Keccak round",
+      "relationship": "Proves second-derivative constancy and third-derivative vanishing for a full round; it does not count vanishing direction pairs or determine the second-derivative image."
+    },
+    {
+      "reference": "Credited research keccak-theta-order-192-frontier",
+      "relationship": "Period of theta alone; bijectivity of theta composed with rho-pi and the round second-derivative census are different statements."
+    },
+    {
+      "reference": "Open track PR #1115: parity-zero differential trail frontier of one round",
+      "relationship": "First-order differential trail probability; the second-derivative (higher-order) census is a different measurement."
+    }
+  ],
+  "research_direction": "Higher-order differential census of full Keccak-f[1600] rounds",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Row census computed over GF(2): of 1024 ordered row pairs (A,B) in (ZMod 5 -> ZMod 2)^2, exactly 154 satisfy A[x+1]B[x+2]=A[x+2]B[x+1] for all x, and every row defect pattern is attained; theta-rho-pi bijectivity lifts the row census to 154^320 direction pairs and global surjectivity. Double collision check 2026-12-14: open PR search for 'second derivative' returned only #1063 (one chi row) and #778 (integral threshold constancy), neither with a vanishing-pair census or image determination; credited research tree has no second-derivative slug; this slug is absent from research. Local Lean 4.36.0 --trust=0 compile clean, namespace-first artifact with no import lines, axioms propext/Classical.choice/Quot.sound, canonical-size gate PASS 29501B."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-round-second-derivative-frontier.json",
+    "reproduce": "Run the trusted open-agent check research/submissions/keccak-round-second-derivative-frontier.json (no dependencies)."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x7b1EB8533B6a8a2FaE101a782C13984BD9cE4d75",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "The Lean statement, proofs and this record were prepared by an AI coding agent for the signing wallet. Neighbouring results are cited in prior art and no dependency is reused."
+  },
+  "limitations": "One full round with arbitrary iota constant; the census is for ordered direction pairs and the exact second derivative, not for two or more rounds, where the defect is no longer bilinear. The rho offsets are packed six bits per lane in the artifact definition, with the standard offset table spelled out in its doc comment."
+}

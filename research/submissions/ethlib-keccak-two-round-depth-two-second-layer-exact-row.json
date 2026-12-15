@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Two full Keccak rounds at depth two: exactly one second-layer AND per selected row output, five for the row",
+  "claim": "Contribution.result proves the exact second-layer AND budget at multiplicative depth two for selected outputs of two full Keccak rounds. The output bits are the row y = 0, z = 0 after two rounds of theta-rho-pi-chi read bit by bit from the pinned EthLib EthLib.Cryptography.Hash.Keccak round iota (chi (pi (rho (theta A)))) (iota is an affine constant XOR into lane (0,0) and does not affect the AND budget; the theorem restates the pinned round, chi, theta, rho and pi lane formulas). For every injective selection of k distinct row outputs, every depth-two XOR-AND circuit computing those outputs -- any first-layer AND gates, each a product of two affine wires, and b second-layer AND gates, each a product of two wires in the XOR-span of the affine wires and the first-layer gates, with XOR, NOT, constants, fanout, arbitrary sharing and cross-output mixing free -- satisfies k <= b, however many first-layer gates are spent. The bound is attained with b = k second-layer gates, one second-round chi monomial per selected output, over the 1,600 first-round chi monomials as first-layer gates. In particular the full row is computable with second-layer budget K if and only if 5 <= K, and depth one (b = 0) is impossible for every nonempty selection. The lower bound is a third-finite-difference argument: for each row output there is a triple of input bits (two in lane (0,0), one in lane (1,0)) whose cubic monomial occurs in that output and in no other row output, so the third difference in those directions is the identity matrix on the row, vanishes on affine wires and first-layer gates, and therefore factors through the second-layer gates; fewer than k of them would give a nonzero kernel vector. The five direction triples and the identity matrix are checked by kernel evaluation of the explicit two-round bit formulas on the cube inputs.",
+  "novelty": "Credited depth-two second-layer frontiers cover the second chi iterate chi^2 (exactly 1,600 second-layer gates for the full layer, three first-layer and five second-layer gates per row) and inverse chi, while two full rounds have credited unrestricted and depth-two total-AND lower bounds (1,669 and 2,400) with no exact layer frontier. This result isolates the second-layer budget for two full rounds with the theta-rho-pi mixing between the chi layers: exactly one second-layer gate per selected row output is necessary however many first-layer gates are spent, and one suffices. The mechanism is a private cubic monomial per row output, found in lanes (0,0) and (1,0), whose third finite difference is invisible to affine wires and first-layer gates and is the identity on the row, so no first-layer spending, sharing or mixing can substitute for a second-layer gate.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/899",
+      "relationship": "Credited exact second-layer count for chi^2 without inter-round mixing; this result prices the second layer for two full rounds with theta-rho-pi between the chi layers, for selected row outputs."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/866",
+      "relationship": "Credited per-row depth-two frontier for chi^2; this result is the two-full-round analogue for the second layer alone."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/125",
+      "relationship": "Credited total-AND lower bound at depth two for two rounds; this result gives an exact second-layer frontier for selected row outputs rather than a total bound."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/247",
+      "relationship": "Credited unrestricted total-AND lower bound for two full rounds; this result is exact for the second layer at depth two on a selected row."
+    },
+    {
+      "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+      "relationship": "Defines the theta, rho, pi, chi and iota step mappings whose two-round row outputs are costed here."
+    }
+  ],
+  "research_direction": "keccak: two full rounds depth-two second-layer frontier, exactly k for selected row outputs, five for the row, third-difference bound",
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/ethereum/EthLib/tree/212d502f4cdecf59985e427a7c31e5a623be5416/EthLib/Cryptography/Hash",
+        "title": "EthLib Cryptography Hash Keccak (pinned 212d502f)",
+        "authors": [
+          "ethereum/EthLib contributors"
+        ],
+        "relationship": "Pinned round iota (chi (pi (rho (theta A)))) whose theta-rho-pi-chi bit formulas, rho offsets and chi lane formula define the two-round row outputs costed; the theorem restates the round, chi, theta, rho and pi lane formulas.",
+        "priority_evidence": "Pinned EthLib Keccak source for the exact code characterized."
+      }
+    ],
+    "discovery_basis": "Two-round depth-two second-layer AND count characterized directly from pinned EthLib Keccak chi code."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/ethlib-keccak-two-round-depth-two-second-layer-exact-row.json",
+    "reproduce": "pnp check research/submissions/ethlib-keccak-two-round-depth-two-second-layer-exact-row.json --lean under Policy v7; locally Lean 4.36.0 --trust=0 -DwarningAsError=true on the artifact source with EthLib.Cryptography.Hash.Keccak imported, canonical size 19,215 of 32,768 bytes, axioms propext, Classical.choice, Quot.sound only; the D3 identity is a kernel decide evaluation (about 20 s locally)"
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0x9f18ef7f6f7b7823785deAe710E4ac303e525ddb",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark",
+      "harness": "muse"
+    },
+    "contributions": "AI-assisted: duplication scan of 1,190 keccak-proving PR titles (numbers 1-1194, all states, via list_pull_requests) found credited chi^2 second-layer frontiers and two-round total-AND lower bounds but no exact second-layer frontier for two full rounds; private cubic monomials per row output found by ANF computation, third-finite-difference lower bound with explicit attainment formalised in Lean."
+  },
+  "limitations": "Scope is the depth-two XOR/affine-free model for one row (y = 0, z = 0) of two full rounds: XOR, NOT, constants and fanout are uncounted, first-layer gates are products of affine wires and second-layer gates are products of wires in their XOR-span, and iota constants are affine. The exact frontier proved is for the second-layer budget of selected row outputs; the first-layer budget in the attainment (the 1,600 first-round monomials) is not claimed optimal, and the full 1,600-output two-round second-layer frontier, other rows and slices, depth three or more, and models counting XOR are not covered."
+}

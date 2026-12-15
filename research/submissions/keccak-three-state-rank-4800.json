@@ -1,0 +1,36 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Joint nonlinear rank 4,800 for three consecutive full Keccak-f[1600] state readouts",
+  "claim": "For arbitrary natural indices i,j,k, apply EthLib.Cryptography.Models.KeccakBits.round successively to an arbitrary full state. If XOR-additive Boolean masks on the input and each of the three successive states XOR to a constant for every input, all three output masks vanish identically. Thus the third state adds 1,600 independent coordinates even modulo affine functions of the input and both previous states. The joint nonlinear rank is 4,800.",
+  "novelty": "The proof pulls a putative relation back to the first output. Row-separated rectangles kill the inverse contribution. Paired bits cancel theta parity and separate again after pi. Moving the rectangle base isolates a single cross-row polar product of the last layer. A second paired-bit construction recovers every coordinate. No gate locality, depth bound or rank oracle is assumed.",
+  "prior_art": [
+    {
+      "reference": "keccak-proving: two-round-keccak-intermediate-readouts",
+      "relationship": "Extends the intermediate-readout question to three full states with arbitrary indices."
+    },
+    {
+      "reference": "keccak-proving: three-round-keccak-1907 and PR #671",
+      "relationship": "Final-output AND complexity and degree witnesses are different questions. Neither bound is used here."
+    }
+  ],
+  "research_direction": "I-B: nonlinear rank of shared Keccak state traces",
+  "provenance": {
+    "mode": "discovery",
+    "sources": [],
+    "discovery_basis": "Derived the two paired-bit constructions and the inverse rectangle argument directly from the pinned bit equations. Formalized the theta kernel recurrence and the full mask elimination independently."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-three-state-rank-4800.json",
+    "reproduce": "Replay TraceRank.independent in the pinned Lean 4.36 full Lean verifier and audit the exported theorem."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xFb5f4cbA651E91BA0C856a12E2692fb1BD290Fa2",
+    "contributions": "AI-assisted derivation, Lean proof and verifier testing.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "This is joint output independence, not a 4,800-AND lower bound for computing only the final state. The formal theorem is the mask criterion, not a circuit simulator or a digest restriction."
+}

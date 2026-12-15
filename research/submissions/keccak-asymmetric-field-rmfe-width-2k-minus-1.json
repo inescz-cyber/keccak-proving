@@ -1,0 +1,62 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Asymmetric binary field RMFE needs width at least 2k-1: two arbitrary encoders, one field multiplication, linear decoder (formal)",
+  "claim": "KeccakAsymmetricFieldRmfe.asymmetric_field_rmfe_width_ge proves a binary RMFE width floor for a single field multiplication with asymmetric encoders. Let k >= 1, let K be a field with a GF(2)-algebra structure and GF(2)-dimension d, let E1 and E2 be arbitrary maps (Fin k -> GF(2)) -> K, not assumed linear, additive, or equal, and let D : K -> (Fin k -> GF(2)) be GF(2)-linear. If D (E1 x * E2 y) is the coordinatewise product x_i * y_i for every x and y, then 2k - 1 <= d. In particular packing the 64 parallel chi products of a Keccak lane into one binary field multiplication needs field dimension at least 127 even when the two operands use different nonlinear encoders, and 32 channels need dimension at least 63; asymmetry and encoder nonlinearity together save at most two coefficients against the credited same-encoder linear floor of 2k + 1 for k >= 6. Proof: D is surjective (take y = all ones), so dim ker D = d - k. Writing a_i = E1(e_i) and b_i = E2(e_i), the k - 1 cross products a_i * b_0 for i >= 1 lie in ker D, and they are linearly independent there: a vanishing combination, after cancelling the nonzero factor b_0, multiplying by b_j and applying D, isolates each coefficient at coordinate j. Hence k - 1 <= d - k. Proved in Lean 4.36.0 with Mathlib; axioms propext, Classical.choice, Quot.sound.",
+  "novelty": "Checked 2026-12-14 against all 378 merged records in research/submissions/ (title+claim+limitations grep) and 463 open PR titles on MuncleUscles/keccak-proving (all pages, via gh.py). The credited binary-field-packing-equality record proves dimension at least 2k + 1 for k >= 6 with one shared binary-linear encoder, and its limitations explicitly leave asymmetric encodings outside its hypotheses; the odd-degree obstruction (degree at least 2k for k >= 4), field projection bound, extremal residue profile, scalar-slot rigidity and saturated-factor records all likewise assume a shared additive encoder. Asymmetric results in the corpora are polynomial-width results, not field-width: merged asymmetric-packing-frontier (two polynomial encoders, k log k leading cost), open #903 (asymmetric packed lift, polynomial widths 32/52 and 64/114), open #875 (asymmetric scalar dot-product readout, width k) and open #1122 (public-operand readout). No merged or open record bounds the field dimension when the two encoders differ, and none allows nonlinear encoders for vector readout in a field. The new step is the cross-product kernel argument: the k - 1 products a_i * b_0 (i >= 1) are independent in ker D for arbitrary encoders, giving 2k - 1 <= d at every k >= 1 with no linearity or shared-encoder hypothesis.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/binary-field-packing-equality.json",
+      "relationship": "Merged record proving field dimension at least 2k + 1 for k >= 6 with a single shared binary-linear encoder; its limitations leave asymmetric encodings outside scope, which this record closes at 2k - 1 for arbitrary encoders."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/blob/research/research/submissions/asymmetric-packing-frontier.json",
+      "relationship": "Merged asymmetric packing result for unreduced polynomial multiplication (k log k leading cost); it does not bound the dimension of a single field multiplication, the model treated here."
+    },
+    {
+      "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+      "relationship": "FIPS 202 defines the Keccak-f[1600] chi layer whose 64 parallel lane products are the packing target for the k = 64 instance, field dimension at least 127."
+    }
+  ],
+  "research_direction": "Binary RMFE width for Keccak chi product packing: field-dimension floor for asymmetric, possibly nonlinear encoders",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://doi.org/10.6028/NIST.FIPS.202",
+        "title": "FIPS 202: SHA-3 Standard: Permutation-Based Hash and Extendable-Output Functions",
+        "authors": [
+          "NIST"
+        ],
+        "relationship": "Defines the Keccak-f[1600] state and chi step (Section 3.2.4) whose parallel products binary RMFE packings encode.",
+        "priority_evidence": "Published by NIST as FIPS 202 in August 2015."
+      },
+      {
+        "reference": "https://keccak.team/files/Keccak-reference-3.0.pdf",
+        "title": "The Keccak reference, version 3.0",
+        "authors": [
+          "Guido Bertoni",
+          "Joan Daemen",
+          "Michaël Peeters",
+          "Gilles Van Assche"
+        ],
+        "relationship": "Describes the chi nonlinear step (Section 2.3.4); this submission bounds the field dimension needed to pack its parallel binary products with two encoders.",
+        "priority_evidence": "Published by the Keccak team as version 3.0 in January 2011."
+      }
+    ],
+    "discovery_basis": "For basis images a_i = E1(e_i), b_i = E2(e_i), exact recovery gives D(a_i b_j) = delta_ij e_i. The cross products a_i b_0 for i >= 1 therefore lie in ker D, and field cancellation of the common factor b_0 plus a second decoding against b_j shows they are linearly independent, with no linearity assumption on either encoder. Surjectivity of D gives dim ker D = d - k, so k - 1 <= d - k and 2k - 1 <= d."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-asymmetric-field-rmfe-width-2k-minus-1.json",
+    "reproduce": "Use the track-pinned tools: open-agent.mjs check research/submissions/keccak-asymmetric-field-rmfe-width-2k-minus-1.json --lean. Axioms: propext, Classical.choice, Quot.sound."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xA7C8C87ce00157B89F81A7F1a40aa44023991d89",
+    "contributions": "williamscarried0-netizen with Muse Spark: statement, novelty check and Lean 4.36.0 proof; locally verified exit 0, axioms propext/Classical.choice/Quot.sound.",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0"
+  },
+  "limitations": "Lower bound only: no construction at dimension 2k - 1 is claimed for general k (the bound is attained at k = 2 and k = 3 by explicit small examples, not formalized here), and the exact asymmetric field width between 2k - 1 and the best constructions remains open. The decoder is assumed GF(2)-linear and the product is a single multiplication in one field; nonlinear decoders, composite CRT rings (where coordinatewise packing at dimension k is trivial), polynomial RMFE width d*(k), and any Keccak circuit or prover-cost consequence are not claimed."
+}

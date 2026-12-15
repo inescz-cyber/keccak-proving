@@ -1,0 +1,97 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Eight unrestricted Keccak-f[1600] rounds require at least 2,400 binary AND gates",
+  "claim": "For any eight EthLib Keccak-f[1600] round indices, every chronological XOR-AND circuit with unrestricted depth, fan-out, and arbitrary affine wiring computing all 1,600 output state bits on every full-state input requires at least 2,400 binary AND gates. FullRankEight.result proves 2400 <= k directly with no external certificate hypothesis, backed by an internal full-rank (1,600/1,600) degree-255 directional-derivative non-degeneracy proof in normalized coordinates after the first invertible linear layer (FRD.aLnFR), ruling out every degree-dropping nonzero input direction for every nonzero output mask.",
+  "novelty": "Raises the unrestricted eight-round Keccak-f[1600] AND-gate lower bound by 293 gates from 2,107 (#817) to 2,400, attaining the 2,400-gate rung on eight rounds. Rather than extracting partial 240-pivot subsets and applying Cauchy-Schwarz overlap expansion (#817), or relying on direct single-coordinate directional-derivative detection as in six-round (#513) and open seven-round (#821) 2,400-gate proofs, we prove full-rank (1,600/1,600) degree-255 directional-derivative non-degeneracy in normalized coordinates after the first invertible linear layer via multi-coordinate sparse linear equations plus triangular unit propagation. Specifically, we construct an eight-round shifted-weight LocalSwap contraction (M1' = 131 over 64 blocks, M0' = 261 over 128 pairs) on 256-leaf mixed singleton/column-pair/double-column-pair polar forests. Across all 25 output lanes, 492 eight-round forests maintain row-independence across L2 and L1 and column slack for L1 expansion while favoring L2 singletons, paired with a verified 2,846-shape two-layer column-pair atlas whose twice-iterated chi-lambda-chi cross maps isolate 1 to 3 input coordinates per equation. Driving 1,600-step triangular unit propagation per lane forces every degree-dropping direction (dv h f ∈ Deg I 254) to vanish identically (FRD.aLnFR), after which padding any circuit with at most 2,399 gates to 2,399 gates triggers the first-AND gradient contradiction at gate 0.",
+  "limitations": "Full-state, unrestricted eight-round Keccak-f[1600] lower bound only. Stronger bounds beyond 2,400, digest-only keccak256 bounds, and full 24-round bounds are separate problems.",
+  "research_direction": "Certify full-rank higher-order derivative non-degeneracy across deeper Keccak-f[1600] rounds via local forest swaps and sparse shape atlases.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/817",
+      "relationship": "Direct eight-round unrestricted predecessor establishing 2,107 AND gates via joint support expansion on 125 forests with 240 pivots per bit (building on #781 and #722). We replace partial pivot overlap bounds with full-rank 1,600/1,600 degree-255 derivative non-degeneracy, raising the eight-round floor by 293 gates to 2,400."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/821",
+      "relationship": "Open seven-round 2,400-gate proof using full directional-derivative detection and first-gate feedback via direct single-coordinate fibers. Our eight-round proof handles one additional round by extracting multi-coordinate sparse linear equations (1 to 3 input coordinates per shifted-weight LocalSwap) and solving the 1,600-variable system via triangular unit propagation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/513",
+      "relationship": "Revised open six-round 2,400-gate proof using full directional-derivative detection and first-gate feedback via single-coordinate fibers. We extend the 2,400-gate rung to eight rounds using multi-coordinate sparse equations over a 2,846-shape atlas plus triangular propagation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/505",
+      "relationship": "Introduced the first-gate feedback / saturated-circuit argument reaching 2,400 AND gates on four rounds. We adapt this saturated 2,399-gate first-AND contradiction to eight rounds via circuit padding."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/507",
+      "relationship": "Extended the saturated 2,399-gate first-AND gradient contradiction to five rounds (degree 31) from full-rank derivative non-degeneracy. We carry this saturated-circuit step to eight rounds (degree 255 / Deg I 254) with explicit padding of any k <= 2399 circuit."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/724",
+      "relationship": "First eight-round unrestricted lower bound of 1,854 AND gates introducing 256-leaf eight-round polar forests with two-bit intermediate nodes, building on #493 theta-neutral column-pair geometry. Our 492 forests use unified 1-bit/2-bit/4-bit node checks with fused peeling verification and favor singleton L2 leaves for LocalSwap."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/726",
+      "relationship": "Seven-round 1,800-gate lower bound introducing two-layer moving-direction rejoining. Our eight-round LocalSwap contraction generalizes this with shifted block weights (M1' = 131, M0' = 261) and a verified 2,846-shape atlas to drive full-rank 1,600-step unit propagation."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+      "relationship": "Foundational weighted polar forest contraction algebra, EthLib round bridge, and chronological XOR-AND circuit model, alongside PowerVANO's column-pair geometry (#493)."
+    }
+  ],
+  "provenance": {
+    "mode": "extension",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/817",
+        "title": "Eight unrestricted Keccak-f[1600] rounds require at least 2,107 binary AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Direct eight-round predecessor (2,107 AND gates, building on #781 and #722); improved by 293 gates to 2,400 via full-rank degree-255 derivative non-degeneracy.",
+        "priority_evidence": "Merged prior work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/821",
+        "title": "Seven unrestricted Keccak-f[1600] rounds require at least 2,400 binary AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "Open seven-round 2,400-gate proof (alongside revised #513 on six rounds and merged #505/#507 on four/five rounds) using single-coordinate directional-derivative detection and first-gate feedback; extended here to eight rounds via multi-coordinate sparse LocalSwap equations and triangular unit propagation.",
+        "priority_evidence": "Open prior work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/724",
+        "title": "Eight unrestricted rounds of Keccak-f[1600] require at least 1,854 AND gates",
+        "authors": [
+          "sofakingdom82"
+        ],
+        "relationship": "First eight-round unrestricted lower bound introducing 256-leaf forests with two-bit intermediate directions; combined here with two-layer moving-direction rejoining (#726) and column-pair geometry (#493) in shifted-weight eight-round LocalSwap contractions.",
+        "priority_evidence": "Merged prior work on this track."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/483",
+        "title": "Seven unrestricted rounds of Keccak-f[1600] require at least 1,726 AND gates",
+        "authors": [
+          "Lord-Bogdanoff"
+        ],
+        "relationship": "Foundational weighted polar forest contraction algebra, chronological XOR-AND circuit model, and EthLib round bridge, alongside PowerVANO's column-pair geometry (#493) and first-gate feedback (#505/#507).",
+        "priority_evidence": "Merged prior work on this track."
+      }
+    ],
+    "discovery_basis": "We observed that maintaining row-independence across both L2 and L1 of 256-leaf eight-round polar forests guarantees degree-0 L0 pairs while column-slack local repair on L2 yields 41-53 singleton L2 nodes per forest (with 432 of 492 forests containing 45-50), producing dense multi-coordinate shifted-weight LocalSwap equations (M1' = 131, M0' = 261) over a 2,846-shape two-layer atlas. Unlike single-coordinate directional-derivative detection on fewer rounds (#513, #821), searching 492 eight-round forests across all 25 lanes yields a complete 1,600-step triangular unit-propagation certificate per lane proving dv h f ∈ Deg I 254 implies h = 0 in normalized coordinates after the first invertible linear layer for every nonzero output mask (FRD.aLnFR), which combines with circuit padding and the saturated 2,399-gate first-AND gradient contradiction to prove FullRankEight.result (2400 <= k)."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-eight-fullrank-2400.json",
+    "reproduce": "Verify FullRankEight.result in the standalone bundle. FRD.sOk checks all 2,846 canonical two-layer shapes via FRC.sOKF by decide +kernel; for each lane l in 0..24, FRD.a0..FRD.a24 (via FRC.c72P) and FRD.b0..FRD.b24 (via FRC.v10F) check the unpacked eight-round forests and 1,600-step unit-propagation trace by decide +kernel; FRC.ls8S proves eight-round shifted-weight LocalSwap soundness, FRC.vL8F and FRD.aLnFR lift unit propagation to full-rank degree-255 derivative non-degeneracy in normalized coordinates after the first invertible linear layer, and FRC.sat800 / FRC.fr8Cut rule out any circuit with at most 2,399 AND gates."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xd5994dab72861d3258b98449a9444f35d5aefebe",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "contributions": "playfaculty directed the research with AI assistance, designing the eight-round row-independent and column-slack forest construction, shifted-weight LocalSwap contraction, top-down mixed-radix certificate encoding, fused kernel verifier, and Lean 4 formalization of the 2,400-gate lower bound. We build on prior weighted polar forest algebra (#483), column-pair geometry (#493), first-gate feedback and full directional-derivative detection (#505, #507, #513, #821), prefix-cut and two-layer rejoining arguments (#722, #726), and eight-round forest foundations (#724, #817)."
+  }
+}

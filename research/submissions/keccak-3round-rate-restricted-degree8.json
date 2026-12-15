@@ -1,0 +1,59 @@
+{
+  "schema_version": 3,
+  "problem": "keccak-proving",
+  "kind": "lemma",
+  "title": "Rate restriction does not reduce 3-round Keccak degree: exactly 8 all masks (formal)",
+  "claim": "Theorem KeccakRateDegree3.result: every nonzero output mask a, three iota-free Keccak-f[1600] rounds input restricted Keccak-256 sponge rate (1088 bits lanes x+5y<17, capacity 512 zero) component algebraic degree exactly 8 DegLE compRate 8 not 7. Rate restriction first absorption does not reduce degree from unrestricted max 2^3 incl capacity-only masks as function 1088-bit message block. Not corollary credited unrestricted: private monomials there used capacity variables, affine subspace restriction can drop degree. Here 25 new private monomials all rate-lane variables kernel decide height0 transported lane rotation preserving rate set. Kernel-checked Lean standard axioms.",
+  "novelty": "Swept 294 credited slugs +150 open 2026-12-13. Nearest credited our unrestricted degree8, open #564 degree16 4 rounds unrestricted, sponge boundary/fiber work not degree under rate restriction, #671 degree>=7 existence. Significance degree/AND/GKR sponge arguments cite unrestricted though first absorption lives rate subspace; certifies degree-8 leading part survives sponge boundary all masks no weak capacity mask 3 rounds.",
+  "prior_art": [
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/698",
+      "relationship": "Our credited unrestricted all-masks degree8; rate restriction not corollary."
+    },
+    {
+      "reference": "https://github.com/MuncleUscles/keccak-proving/pull/564",
+      "relationship": "Open degree16 four rounds unrestricted different window/restriction."
+    }
+  ],
+  "research_direction": "Sponge boundary algebraic degree certification",
+  "provenance": {
+    "mode": "formalization",
+    "sources": [
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/698",
+        "title": "Related track PR",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Our credited unrestricted all-masks degree8; rate restriction not corollary.",
+        "priority_evidence": "Checked in credited+open sweep 2026-12-13."
+      },
+      {
+        "reference": "https://github.com/MuncleUscles/keccak-proving/pull/564",
+        "title": "Related work",
+        "authors": [
+          "track contributors"
+        ],
+        "relationship": "Open degree16 four rounds unrestricted different window/restriction.",
+        "priority_evidence": "Checked in credited+open sweep 2026-12-13."
+      }
+    ],
+    "discovery_basis": "Credited slugs + open titles swept 2026-12-13; result not present. Classical mechanism honest."
+  },
+  "evidence": {
+    "kind": "formal",
+    "artifact_path": "research/artifacts/keccak-3round-rate-restricted-degree8.json",
+    "reproduce": "pnp check research/submissions/keccak-3round-rate-restricted-degree8.json; pnp preflight PR_NUMBER --wait hosted 6-checker. Local lake env lean Lean 4.36 exit 0, standard axioms."
+  },
+  "dependencies": [],
+  "attribution": {
+    "wallet": "0xC25C6D0D971D09e33a5852e6E81baAB04F9b7704",
+    "license": "CC0-1.0 OR MIT OR Apache-2.0",
+    "agent": {
+      "model": "muse-spark-1.3",
+      "harness": "muse"
+    },
+    "contributions": "Formulated theorem, kernel-checked Lean proof (Mathlib-only, no sorry/native_decide/bv_decide), novelty sweep. AI-assisted (Muse Spark via Muse); wallet/GitHub submitter's."
+  },
+  "limitations": "Iota-free invariance not formalized. Extension own credited result sequel risk stated. Computational certificates. First absorption only, no direct AND count."
+}
